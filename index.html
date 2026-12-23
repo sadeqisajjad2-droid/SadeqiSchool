@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClassPulse | سامانه پایش و سنجش کلاس‌های غیرحضوری دبستان شهید عادل فرزانه</title>
+<style>
+:root{--primary:#176b87;--dark:#12465b;--green:#16865b;--red:#d64b4b;--bg:#f3f6f9;--card:#fff;--text:#263746;--muted:#718096;--border:#dce4eb;--shadow:0 3px 14px #17324d0d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 15px;background:var(--primary);color:white}
+button:hover{filter:brightness(.94)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-green{background:var(--green)}.btn-red{background:var(--red)}
+.btn-light{background:#e8f0f5;color:var(--dark)}
+.btn-gray{background:#667788}
+input,select,textarea{border:1px solid var(--border);border-radius:8px;padding:10px;background:white;color:var(--text);width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--primary)}
+textarea{min-height:130px;resize:vertical;line-height:2}
+header{background:linear-gradient(120deg,var(--dark),var(--primary));color:white;padding:16px 22px}
+header h1{font-family:"Vazirmatn","IRANSans",Tahoma,Arial,sans-serif;font-size:19px;font-weight:800;letter-spacing:-.4px;margin:0 0 5px;white-space:nowrap;text-shadow:0 2px 8px #001b2a55}
+.header-credit{display:block;font:10px/1.5 Arial,sans-serif;letter-spacing:.5px;opacity:.82;margin-bottom:3px}
+header small{opacity:.85}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.status{font-size:12px;background:#ffffff20;padding:7px 10px;border-radius:8px;display:none}
+.header-actions{display:flex;gap:7px;flex-wrap:wrap}
+.header-actions button{font-size:12px;padding:8px 11px;background:#ffffff20;border:1px solid #ffffff55}
+.app{display:flex;min-height:calc(100vh - 75px)}
+aside{width:225px;background:white;border-left:1px solid var(--border);padding:14px 10px;flex-shrink:0}
+.menu button{width:100%;text-align:right;background:transparent;color:#425466;margin:3px 0;padding:12px}
+.menu button.active,.menu button:hover{background:#eaf3f7;color:var(--dark)}
+main{padding:22px;flex:1;min-width:0;max-width:1500px;margin:auto;width:100%}
+.page{display:none}.page.active{display:block}
+h2{font-size:19px;margin:0 0 18px;color:var(--dark)}
+h3{font-size:15px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat{background:white;border:1px solid var(--border);padding:18px;border-radius:12px}
+.stat strong{display:block;font-size:26px;color:var(--primary);margin-bottom:7px}
+.stat span{font-size:12px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row>*{flex:1}
+.row .fit{flex:0 0 auto}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:9px}
+table{width:100%;border-collapse:collapse;min-width:0;background:white;table-layout:auto}
+th,td{padding:9px 7px;border-bottom:1px solid var(--border);text-align:right;white-space:normal;overflow-wrap:anywhere}
+th{background:#edf3f7;color:var(--dark);font-size:12px}
+tr:last-child td{border-bottom:0}
+.muted{color:var(--muted);font-size:12px;line-height:2}
+.notice{padding:12px 14px;border-radius:9px;background:#edf6fa;color:#24566a;line-height:2;margin-bottom:14px}
+.warning{background:#fff5e8;color:#8a5a18}
+.success{background:#eaf7f0;color:#176b48}
+.danger{background:#fff0f0;color:#a52e2e}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{font-size:12px;padding:7px 10px}
+.class-item{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid var(--border)}
+.class-item input{width:auto}
+.empty{text-align:center;color:var(--muted);padding:28px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+.jalali-wrap{position:relative}
+.jalali-input{cursor:pointer;background:white}
+.jalali-calendar{position:fixed;z-index:2147483000;top:0;left:0;width:290px;max-width:calc(100vw - 16px);max-height:min(430px,calc(100vh - 16px));overflow-y:auto;background:white;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 25px #0004;padding:12px}
+.jalali-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.jalali-head button{padding:6px 10px}
+.jalali-title{font-weight:bold;color:var(--dark)}
+.jalali-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.jalali-grid span{font-size:11px;color:var(--muted);padding:7px 0}
+.jalali-grid button{padding:8px 2px;background:white;color:var(--text);border-radius:6px}
+.jalali-grid button:hover{background:#eaf3f7}
+.jalali-grid button.selected{background:var(--primary);color:white}
+.jalali-grid button.today{border:1px solid var(--green)}
+.jalali-foot{display:flex;justify-content:space-between;margin-top:8px}
+.jalali-foot button{font-size:11px;padding:6px 9px}
+.menu-toggle{
+ display:none;
+ background:#ffffff20;
+ border:1px solid #ffffff55;
+ color:white;
+ font-size:20px;
+ padding:6px 12px;
+ border-radius:8px;
+ line-height:1;
+ cursor:pointer;
+}
+.drawer-backdrop{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0006;
+ z-index:999;
+}
+.drawer-backdrop.open{display:block}
+@media(max-width:760px){
+ .menu-toggle{display:inline-flex;align-items:center;justify-content:center;padding:4px 7px;font-size:16px;flex:0 0 auto}
+ .topline{gap:5px}
+ .header-title{flex:1;min-width:0}
+ .header-title{width:100%;flex:1}
+ .header-title h1{font-size:clamp(7px,2.5vw,13px);letter-spacing:-.7px;margin:0 0 3px;white-space:nowrap}
+ .header-credit{font-size:9px}
+ .header-actions{display:none}
+ .status{display:none}
+ .app{display:block}
+ aside{
+  position:fixed;
+  top:0;
+  right:0;
+  height:100vh;
+  width:240px;
+  max-width:82vw;
+  background:white;
+  border-left:1px solid var(--border);
+  padding:14px 10px;
+  z-index:1000;
+  transform:translateX(105%);
+  transition:transform .25s ease;
+  overflow-y:auto;
+  box-shadow:-4px 0 22px #0004;
+ }
+ aside.open{transform:translateX(0)}
+ .menu{display:block}
+ .menu button{width:100%;text-align:right;margin:3px 0;padding:12px;font-size:14px;white-space:normal}
+ main{padding:13px}
+ header{padding:10px 8px}
+ .card{padding:13px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat{padding:12px}
+ .stat strong{font-size:19px;margin-bottom:3px}
+ .stat span{font-size:10px;line-height:1.5;display:block}
+ .card{padding:10px;margin-bottom:10px}
+ h2{font-size:16px;margin-bottom:12px}
+ h3{font-size:13px;margin-bottom:9px}
+ main{padding:9px}
+ .table-wrap{overflow:visible}
+ table{min-width:0;font-size:11px;table-layout:fixed}
+ th,td{padding:7px 4px;white-space:normal;overflow-wrap:anywhere}
+ .actions{gap:4px}
+ .actions button{font-size:10px;padding:6px 7px}
+ .class-item{gap:7px;padding:8px;flex-wrap:wrap}
+ .class-item .teacher-input{flex:1 1 100%;width:100%;margin:3px 0 0}
+ .row{gap:7px}
+ .field{margin-bottom:8px}
+ .notice{padding:8px 10px;font-size:11px}
+}
+/* Compact phone-first manager views */
+.recent-list{display:grid;gap:6px}
+.recent-item{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 9px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:12px}
+.recent-item span{color:var(--muted);font-size:11px}
+.recent-item small{grid-column:1/-1;color:var(--muted);font-size:10px}
+.class-toolbar button{flex:0 0 auto}
+.teacher-input,.class-password-input{min-width:0;max-width:none;width:100%!important;padding:8px;font-size:12px}.class-password-input{border-color:#b6cbd6;background:#fbfdff}.class-secret-field label,.class-teacher-field label{display:block;font-size:10px;color:#526b79;margin:0 0 4px}.class-secret-field,.class-teacher-field{min-width:0}
+.student-filters{align-items:end}
+.student-filters .field{min-width:120px;margin-bottom:5px}
+#reportsTable table{table-layout:fixed}
+#reportsTable th,#reportsTable td{text-align:center}
+#absenceResult table{table-layout:fixed}
+#absenceResult th,#absenceResult td{white-space:normal}
+@media(max-width:760px){
+ .student-filters{display:grid;grid-template-columns:1fr 1fr}
+ .student-filters .field:last-child{grid-column:1/-1}
+ .class-item{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+ .class-item .class-secret-field,.class-item .class-teacher-field{grid-column:1/-1;width:100%}
+ .class-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .class-toolbar button{font-size:10px;padding:7px 4px}
+ #reportsTable th,#reportsTable td{font-size:10px;padding:6px 3px}
+ #reportsTable .actions{justify-content:center}
+}
+@media(max-width:760px){.created-file-item{align-items:flex-start;flex-direction:column}.created-file-item .actions{width:100%}.created-file-item .actions button{flex:1}}
+
+.dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.dashboard-stats .stat{padding:10px 12px;border-radius:9px}
+.dashboard-stats .stat strong{font-size:21px;margin-bottom:2px}
+.dashboard-stats .stat span{font-size:11px}
+/* Dashboard compact sizing for the three main counters */
+.dashboard-stats .stat:nth-child(-n+3){padding:5px 7px;border-radius:7px}
+.dashboard-stats .stat:nth-child(-n+3) strong{font-size:15px;margin-bottom:0}
+.dashboard-stats .stat:nth-child(-n+3) span{font-size:9px;line-height:1.35}
+.dashboard-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.chart-card{padding:11px;margin-bottom:9px;min-width:0}
+.chart-card h3{margin-bottom:8px;font-size:13px}
+.chart-bars{display:grid;gap:7px}
+.chart-line{display:grid;grid-template-columns:88px minmax(0,1fr) 25px;align-items:center;gap:6px;font-size:10px}
+.chart-line .bar-track{height:10px;background:#edf2f6;border-radius:8px;overflow:hidden}
+.chart-line .bar-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#176b87,#35a6a0)}
+.chart-line .bar-fill.alt{background:linear-gradient(90deg,#16865b,#72bd8c)}
+.chart-line b{font-size:10px;text-align:left}
+.recent-card{padding:11px;margin-bottom:8px}
+.student-actions{display:flex;gap:5px;flex-wrap:nowrap;white-space:nowrap}
+.student-actions button{font-size:10px;padding:6px 8px}
+.modal-backdrop,.wait-backdrop{position:fixed;inset:0;background:#10243399;z-index:3000;display:flex;align-items:center;justify-content:center;padding:12px}
+.modal-backdrop.hidden,.wait-backdrop.hidden{display:none!important}
+.modal-card{width:min(760px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:13px;padding:14px;box-shadow:0 12px 40px #0003}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.modal-head h2{font-size:16px;margin:0}
+.modal-head button{padding:7px 12px;font-size:11px}
+.student-period{background:#f4f7f9;border:1px solid var(--border);padding:10px;border-radius:9px;margin:12px 0}
+.student-period h3{margin-bottom:8px}
+.student-status-table{width:100%;table-layout:fixed;font-size:12px}
+.student-status-table th,.student-status-table td{text-align:center;padding:7px 4px}
+.status-ok{color:#16865b;font-weight:bold}.status-no{color:#d64b4b;font-weight:bold}
+.status-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.status-summary .stat{padding:8px;text-align:center}.status-summary .stat strong{font-size:19px;margin-bottom:1px}
+.wait-box{background:white;border-radius:12px;padding:22px 25px;text-align:center;max-width:360px;line-height:2;font-weight:bold;color:var(--dark);box-shadow:0 8px 30px #0003}
+@media(max-width:760px){
+ .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .dashboard-stats .stat{padding:8px}
+ .dashboard-stats .stat strong{font-size:18px}
+ .dashboard-stats .stat:nth-child(-n+3){padding:4px 6px}
+ .dashboard-stats .stat:nth-child(-n+3) strong{font-size:14px}
+ .dashboard-stats .stat:nth-child(-n+3) span{font-size:8px;line-height:1.3}
+ .dashboard-charts{grid-template-columns:1fr;gap:0}
+ .chart-card{padding:9px}
+ .chart-line{grid-template-columns:78px minmax(0,1fr) 22px}
+ .class-item{grid-template-columns:auto minmax(0,1fr)!important;gap:6px}
+ .class-item .class-secret-field,.class-item .class-teacher-field{grid-column:1/-1!important;width:100%}
+ .student-actions button{padding:5px 6px;font-size:10px}
+}
+
+
+/* Requested compact layout refinements */
+.compact-control{font-size:11px!important;padding:7px 10px!important;white-space:nowrap}
+input[type=file]::file-selector-button{font-size:11px;padding:5px 8px;margin-left:6px;border:0;border-radius:6px;background:#e8f0f5;color:#12465b;cursor:pointer}
+.student-search-row{max-width:360px;margin-bottom:9px}
+.student-search-row input{padding:8px 10px;font-size:12px}
+.class-filter-menu{display:inline-block;position:relative;vertical-align:middle;margin-right:4px}
+.class-filter-menu summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:#dceaf1;color:var(--dark);font-size:13px;cursor:pointer}
+.class-filter-menu summary::-webkit-details-marker{display:none}
+.class-filter-menu summary svg{width:12px;height:12px;fill:currentColor}
+.class-filter-menu select{position:absolute;z-index:20;right:0;top:23px;width:145px;min-width:145px;padding:6px;font-size:11px;box-shadow:0 5px 16px #0002}
+.trend-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin:0 0 7px}
+.trend-legend span{display:inline-flex;align-items:center;gap:4px}
+.trend-legend i{display:inline-block;width:9px;height:9px;border-radius:3px}
+.trend-absent{background:#d64b4b}.trend-inactive{background:#d69b32}.trend-homework{background:#16865b}
+.trend-chart{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.trend-day{min-width:0;display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:7px;border:1px solid var(--border);border-radius:7px;padding:4px 7px;background:#fbfdfe}
+.trend-day>strong{display:block;text-align:center;font-size:10px;color:var(--dark);white-space:nowrap}
+.trend-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.trend-values>div{display:grid;grid-template-columns:minmax(0,1fr) 18px;align-items:center;gap:4px;min-width:0}
+.trend-track{display:block;height:7px;background:#edf2f6;border-radius:5px;overflow:hidden}
+.trend-track i{display:block;height:100%;border-radius:5px}
+.trend-values b{font-size:9px;text-align:left}
+.report-count-chart .trend-values{grid-template-columns:minmax(0,1fr)}
+.report-count-chart .trend-values>div{grid-template-columns:minmax(0,1fr) 22px}
+.report-count-chart .trend-track i{background:linear-gradient(90deg,#176b87,#55a6c4)}
+.report-count-chart .trend-values b{font-size:10px}
+.recent-item{grid-template-columns:max-content minmax(0,1fr) auto;align-items:center;gap:3px 8px}
+.recent-item .recent-meta{grid-column:auto;color:var(--muted);font-size:10px;line-height:1.5;white-space:nowrap}
+.recent-item .recent-actions{display:flex;align-items:center;gap:6px;justify-content:flex-end;white-space:nowrap}
+.recent-item .recent-detail-btn{font-size:10px;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.recent-detail-backdrop{position:fixed;inset:0;z-index:1100;background:#0006;display:flex;align-items:center;justify-content:center;padding:14px}
+.recent-detail-box{background:#fff;border-radius:12px;width:min(560px,100%);max-height:85vh;overflow:auto;padding:15px;box-shadow:0 10px 35px #0003}
+.recent-detail-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.recent-detail-head h3{margin:0;color:var(--dark)}
+.recent-detail-body{font-size:12px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .trend-chart{gap:3px}
+ .trend-day{grid-template-columns:42px minmax(0,1fr);gap:5px;padding:4px 5px}
+ .trend-day>strong{font-size:9px}
+ .trend-values{gap:5px}
+ .trend-values>div{grid-template-columns:minmax(0,1fr) 15px;gap:2px}
+ .trend-values b{font-size:8px}
+ .report-count-chart .trend-values>div{grid-template-columns:minmax(0,1fr) 18px}
+ .recent-item{grid-template-columns:max-content minmax(0,1fr) auto;gap:3px 6px;padding:7px}
+ .recent-item .recent-meta{font-size:9px;white-space:nowrap}
+ .recent-item .recent-actions{gap:4px}
+ .student-search-row{max-width:none}
+}
+
+/* Glass visual theme — manager interface only */
+:root{--primary:#087f9b;--dark:#124b68;--bg:#eaf3f8;--card:rgba(255,255,255,.72);--border:rgba(111,157,181,.28);--shadow:0 10px 28px rgba(27,76,105,.10)}
+body{background:radial-gradient(ellipse at 12% 8%,rgba(89,190,208,.20),transparent 36%),radial-gradient(ellipse at 90% 85%,rgba(119,158,218,.17),transparent 38%),linear-gradient(135deg,#edf6fa,#e7eef8);background-attachment:fixed}
+header{background:linear-gradient(115deg,rgba(13,65,91,.96),rgba(8,127,155,.91),rgba(48,142,171,.88));box-shadow:0 7px 24px rgba(10,65,92,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+aside{background:rgba(255,255,255,.62);border-left:1px solid rgba(255,255,255,.75);box-shadow:0 8px 28px rgba(25,75,105,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.card,.stat,.chart-card,.recent-item,.created-file-item{background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.82);box-shadow:0 8px 24px rgba(29,78,107,.075);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.menu button{border:1px solid transparent;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.menu button.active,.menu button:hover{background:linear-gradient(110deg,rgba(29,151,177,.17),rgba(103,173,211,.13));border-color:rgba(45,145,174,.22);color:#075b78;box-shadow:inset 3px 0 0 rgba(8,127,155,.65)}
+input,select,textarea{background:rgba(255,255,255,.72);border:1px solid rgba(105,151,177,.35);box-shadow:inset 0 1px 2px rgba(31,75,101,.035);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+input:focus,select:focus,textarea:focus{border-color:rgba(8,127,155,.72);box-shadow:0 0 0 3px rgba(8,127,155,.12)}
+button{background:linear-gradient(135deg,#087f9b,#269bb2);box-shadow:0 4px 11px rgba(8,111,143,.16);transition:filter .18s ease,transform .18s ease,box-shadow .18s ease}
+button:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 6px 15px rgba(8,111,143,.19)}
+.btn-green{background:linear-gradient(135deg,#16865b,#28a879)}.btn-red{background:linear-gradient(135deg,#cf4b58,#e36a73)}.btn-light{background:linear-gradient(135deg,rgba(220,239,247,.95),rgba(235,246,250,.88));color:#15556c;border:1px solid rgba(75,145,173,.18);box-shadow:none}.btn-gray{background:linear-gradient(135deg,#637d91,#8299aa)}
+.table-wrap{border-color:rgba(111,157,181,.28);background:rgba(255,255,255,.48);box-shadow:0 5px 16px rgba(29,78,107,.045)}
+table{background:rgba(255,255,255,.45)}th{background:linear-gradient(110deg,rgba(218,237,245,.92),rgba(230,241,249,.9))}td{background:rgba(255,255,255,.25)}
+.notice{background:linear-gradient(120deg,rgba(219,242,248,.82),rgba(233,246,250,.72));border:1px solid rgba(93,165,190,.18);backdrop-filter:blur(10px)}
+.warning{background:rgba(255,242,218,.82)}.success{background:rgba(222,245,232,.82)}.danger{background:rgba(255,229,231,.82)}
+.jalali-calendar,.recent-detail-box,.class-filter-menu select{background:rgba(248,253,255,.94);border:1px solid rgba(105,151,177,.32);box-shadow:0 12px 32px rgba(25,75,105,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.drawer-backdrop{background:rgba(10,34,52,.34);backdrop-filter:blur(3px)}
+@media(max-width:760px){aside{background:rgba(244,251,254,.91);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}}
+
+
+/* Focused compact layout for class-package creation menu */
+.class-package-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin-bottom:9px;border:1px solid var(--border);border-radius:10px;background:rgba(239,248,251,.72)}
+.teacher-install-info{flex:1;min-width:0}
+.teacher-install-heading{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px}
+.teacher-install-heading strong{color:var(--dark);white-space:nowrap}
+.teacher-install-heading a{direction:ltr;color:#075b9a;text-decoration:underline;font-weight:800;overflow-wrap:anywhere}
+.teacher-install-info p{margin:4px 0 0;font-size:10px;line-height:1.65;color:var(--muted)}
+.package-create-button{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:9px 14px}
+.class-select-toolbar{justify-content:flex-start}
+.class-select-toolbar button{font-size:10px;padding:6px 9px}
+.class-item.package-ready{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px;padding:8px 10px}
+.package-ready-heading{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.package-ready-heading strong{font-size:12px;color:var(--dark)}
+.package-ready-heading small{font-size:10px;color:var(--muted)}
+.package-ready-actions{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}
+.package-ready-actions button{font-size:10px;padding:6px 9px;white-space:nowrap}
+.package-ready-path{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;font-size:10px;line-height:1.5;color:#28634b}
+.package-ready-path b{direction:ltr;text-align:left;font-size:10px;font-weight:600;overflow-wrap:anywhere;color:#245b43}
+.class-item.package-new{display:grid!important;grid-template-columns:auto minmax(100px,1fr) minmax(130px,1fr) minmax(130px,1fr);gap:8px;align-items:center}
+@media(max-width:760px){
+ .class-package-topline{align-items:stretch;flex-direction:column}
+ .package-create-button{width:100%}
+ .class-item.package-ready{grid-template-columns:minmax(0,1fr) auto!important;gap:6px;padding:8px}
+ .package-ready-heading{grid-column:1;gap:4px}
+ .package-ready-actions{grid-column:2;justify-content:flex-end;gap:3px}
+ .package-ready-actions button{font-size:9px;padding:5px 5px}
+ .package-ready-path{grid-column:1/-1}
+ .class-item.package-new{grid-template-columns:auto minmax(0,1fr)!important}
+ .class-item.package-new .class-secret-field,.class-item.package-new .class-teacher-field{grid-column:1/-1!important;width:100%}
+}
+
+
+.daily-class-grid{display:grid;gap:8px}.daily-class-row{display:grid;grid-template-columns:92px minmax(0,1fr) 65px;align-items:center;gap:9px;padding:9px 10px;border:1px solid #dceaf0;border-radius:12px;background:linear-gradient(110deg,#f7fcfd,#eef7fa)}.daily-class-row>strong{font-size:11px;color:#164d63}.daily-class-pills{display:flex;gap:5px;flex-wrap:wrap}.daily-class-pill{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:4px 7px;font-size:10px}.daily-class-pill i{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;font-style:normal;font-weight:900}.daily-class-pill.is-done{background:#e1f6eb;color:#087647}.daily-class-pill.is-done i{background:#18a56b;color:#fff}.daily-class-pill.is-missing{background:#f0f3f5;color:#73818b}.daily-class-pill.is-missing i{border:1px solid #aebbc3}.daily-total{font-size:9px;color:#69808d;text-align:left;white-space:nowrap}.dashboard-pies{display:flex;justify-content:space-around;gap:18px;flex-wrap:wrap;padding:12px}.pie-item{display:flex;align-items:center;flex-direction:column;gap:6px;min-width:125px;text-align:center}.pie-ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pie) var(--pct),#e8eef1 0);position:relative}.pie-ring:before{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff}.pie-ring span{position:relative;font-weight:900;color:#17495d;font-size:17px}.pie-item strong{font-size:12px}.pie-item small{font-size:10px;color:#71828b}#recentDetailBody .status-ok{color:#0b9660;font-weight:900}#recentDetailBody .status-no{color:#d64a4a;font-weight:900}#recentDetailBody table{width:100%;table-layout:fixed}#recentDetailBody th,#recentDetailBody td{padding:7px 4px;text-align:center;font-size:11px}@media(max-width:600px){.daily-class-row{grid-template-columns:70px minmax(0,1fr)}.daily-total{grid-column:2;text-align:right}.daily-class-pill{font-size:9px}}
+
+.header-title{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:1;min-width:0}
+.header-main-title{min-width:0}.header-main-title h1{margin:0;font-size:clamp(13px,1.4vw,18px);line-height:1.5}.brand-heading{display:flex;align-items:center;gap:7px;white-space:nowrap}.brand-icon{width:34px;height:34px;object-fit:contain;flex:0 0 34px;border-radius:8px}.brand-heading span{min-width:0}@media(max-width:650px){.brand-icon{width:27px;height:27px;flex-basis:27px}.brand-heading{gap:5px}}
+.header-main-title small{display:block;margin-top:1px}
+.header-credit{position:static!important;white-space:nowrap;align-self:flex-end;font-size:10px;order:2}
+.dashboard-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(165px,190px);gap:9px;align-items:start;direction:ltr}.dashboard-main-column{grid-column:1;direction:rtl}.dashboard-side-column{grid-column:2;direction:rtl}.dashboard-main-column,.dashboard-side-column{display:grid;gap:9px;min-width:0}.dashboard-stats-compact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:start}.dashboard-stats-compact .stat{min-height:62px;padding:8px 10px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:7px}.dashboard-stats-compact .stat strong{font-size:22px}.dashboard-stats-compact .stat span{font-size:11px}.dashboard-class-picker{padding:9px;margin:0}.dashboard-class-picker select{width:100%;min-width:0;font-size:12px;padding:8px 6px}.dashboard-trend-card{margin:0;min-width:0}.dashboard-trend-card h3{margin-top:0}.dashboard-performance-card{margin:0;min-width:0;padding:7px}.dashboard-performance-card .dashboard-pies{padding:8px 4px;gap:10px;flex-direction:column}.dashboard-performance-card .pie-item{min-width:90px;flex:1}.daily-expand-btn{display:block;margin:9px auto 0;width:34px;height:30px;border:0;border-radius:9px;background:#e5f3f6;color:#14556a;font-size:23px;font-weight:800;line-height:1;cursor:pointer}.daily-class-row.single-class{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:7px 3px;min-width:0;text-align:center}.daily-class-row.single-class>strong{font-size:10px;white-space:nowrap}.daily-class-row.single-class .daily-class-pills{justify-content:center}.daily-class-row.single-class .daily-total{display:none}.daily-class-grid.selected-class-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;direction:rtl}.daily-class-grid.selected-class-days .daily-class-row{border-radius:9px;background:linear-gradient(110deg,#f7fcfd,#eef7fa)}@media(max-width:650px){.daily-class-grid.selected-class-days{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.daily-class-grid.selected-class-days .daily-class-row{padding:5px 1px}.daily-class-grid.selected-class-days .daily-class-row>strong{font-size:8px}.daily-class-grid.selected-class-days .daily-class-check{width:17px;height:17px}}.daily-class-check{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid #aebbc3;border-radius:50%;color:transparent;font-style:normal}.daily-class-check.done{background:#18a56b;border-color:#18a56b;color:#fff;font-weight:900}@media(max-width:650px){.header-title{gap:8px;align-items:flex-start;flex-direction:column}.header-credit{align-self:flex-end;font-size:9px}.dashboard-layout{grid-template-columns:minmax(0,1fr);direction:rtl}.dashboard-main-column{grid-column:1;grid-row:1}.dashboard-side-column{grid-column:1;grid-row:2;grid-template-columns:1fr}.dashboard-performance-card .dashboard-pies{flex-direction:row;flex-wrap:wrap}.dashboard-stats-compact{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-stats-compact .stat{min-height:50px}}
+.daily-class-pill{direction:rtl}.daily-class-row.single-class{direction:rtl;flex-direction:row;align-items:center;justify-content:flex-start;text-align:right}.daily-class-row.single-class .daily-class-pills{justify-content:flex-start}@media(max-width:650px){.daily-class-grid.selected-class-days{grid-template-columns:repeat(4,minmax(0,1fr))}.daily-class-row.single-class{gap:4px;padding:5px 3px}.daily-class-row.single-class>strong{font-size:8px}.daily-class-row.single-class .daily-class-check{width:16px;height:16px;flex:0 0 16px}}
+/* نسخه 8790 - فقط کادر وضعیت دریافت گزارش داشبورد: چینش مطابق تصویر مرجع (دایره چک در سمت چپ نوشته، تیک سبز و نوشته بولد برای گزارش ثبت‌شده) */
+.daily-class-card{background:#f1f2f2;border-color:#b9b9b9}.daily-class-card .daily-class-row{background:transparent;border:0;border-radius:0;padding:7px 2px;grid-template-columns:78px minmax(0,1fr) 54px}.daily-class-card .daily-class-row>strong{font-size:11.5px;font-weight:800;color:#111}.daily-class-card .daily-class-pills{gap:4px}.daily-class-card .daily-class-pill{background:#fff;border:1px solid #8f979c;border-radius:7px;padding:4px 6px;font-size:10.5px;font-weight:400;color:#1c1c1c;gap:5px;white-space:nowrap}.daily-class-card .daily-class-pill i{width:17px;height:17px;flex:0 0 17px;background:#fff;border:1.5px solid #7d868c;color:transparent;font-size:12px}.daily-class-card .daily-class-pill.is-done{background:#fff;color:#111;font-weight:800}.daily-class-card .daily-class-pill.is-done i{background:#fff;border-color:#7d868c;color:#0a9b57;font-size:14px}.daily-class-card .daily-class-pill.is-missing{background:#fff;color:#1c1c1c;font-weight:400}.daily-class-card .daily-total{font-size:11px;color:#111}.daily-class-card .daily-class-grid.selected-class-days .daily-class-row{background:#fff;border:1px solid #8f979c;border-radius:8px;padding:7px 8px}.daily-class-card .daily-class-row.single-class{gap:7px}.daily-class-card .daily-class-row.single-class>strong{font-size:11.5px;font-weight:400;color:#222}.daily-class-card .daily-class-row.single-class.is-done>strong{font-weight:900;color:#087647}.daily-class-card .daily-class-check{width:20px;height:20px;flex:0 0 20px;background:#fff;border:1.5px solid #7d868c;font-size:14px}.daily-class-card .daily-class-check.done{background:#fff;border-color:#7d868c;color:#0a9b57}.daily-class-card .daily-expand-btn{background:transparent;border:0;box-shadow:none;color:#111;width:auto;height:28px;padding:2px 12px;font-size:26px;font-weight:400;margin:0 auto}@media(max-width:650px){.daily-class-card .daily-class-row{grid-template-columns:70px minmax(0,1fr)}.daily-class-card .daily-class-row.single-class>strong{font-size:9px}.daily-class-card .daily-class-check{width:17px;height:17px;flex-basis:17px}.daily-class-card .daily-class-pill{font-size:10px;padding:4px 7px}.daily-class-card .daily-class-pill i{width:17px;height:17px;flex-basis:17px}}
+
+/* ClassPulse visual refresh — presentation only; existing data and actions remain intact */
+:root{--primary:#087f9b;--dark:#10465b;--green:#15966b;--bg:#edf5f9;--card:#fff;--text:#183247;--muted:#718494;--border:#d9e7ee;--shadow:0 5px 18px rgba(16,70,91,.09)}
+body{font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#f5fafc,#eaf4f9);color:#183247}
+header{background:linear-gradient(110deg,#103f55 0%,#087f9b 70%,#0a6b80 100%);padding:13px 22px;box-shadow:0 3px 14px #103f5528}
+header h1{font-size:clamp(14px,1.3vw,18px);white-space:normal}
+.app{min-height:calc(100vh - 70px)}
+aside{width:218px;background:linear-gradient(180deg,#10465b,#073b53);border:0;padding:16px 12px;color:#fff;display:flex;flex-direction:column;gap:12px;box-shadow:-4px 0 18px #0b40501a}
+.sidebar-brand{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 6px 16px;border-bottom:1px solid #ffffff35;color:#fff}
+.sidebar-brand img{width:84px;height:84px;object-fit:contain;border-radius:50%;filter:drop-shadow(0 3px 8px #001c2a44)}
+.sidebar-brand strong{font:800 21px Arial,sans-serif;letter-spacing:.2px}.sidebar-brand small{font-size:10px;color:#c9e2e9}
+.menu{display:grid;gap:5px}.menu button{color:#e6f3f6;border-radius:11px;padding:12px 11px;font-size:12px;font-weight:700;margin:0;border:1px solid transparent;transition:.18s}
+.menu button.active,.menu button:hover{background:linear-gradient(100deg,#0795a7,#087b91);color:#fff;border-color:#28b8bd;box-shadow:0 4px 12px #001d2b35}
+.sadeqi-about-trigger{margin-top:auto;width:100%;border:1px solid #23c0c2;background:transparent;color:#fff;border-radius:13px;font:700 14px Arial,sans-serif;padding:12px 8px;box-shadow:inset 0 0 0 1px #ffffff12}
+main{max-width:none;padding:17px 18px}
+.card,.stat{border:1px solid #dceaf0;border-radius:15px;box-shadow:0 4px 14px rgba(17,66,85,.075);background:#fff}
+.card{padding:14px;margin-bottom:12px}.card h3{color:#124b62;font-size:13px;font-weight:800;padding-bottom:8px;border-bottom:1px solid #e6eef2}
+.dashboard-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,285px);gap:13px;align-items:stretch;direction:ltr}
+.dashboard-main-column{grid-column:1;direction:rtl;grid-template-rows:auto minmax(360px,1fr)}
+.dashboard-side-column{grid-column:2;direction:rtl;grid-template-rows:auto 1fr}
+.dashboard-student-count{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 15px;min-height:53px;margin:0 0 1px;background:linear-gradient(110deg,#fff,#f1f8fa)}
+.dashboard-student-count strong{font-size:23px;color:#087f9b}.dashboard-student-count span{font-size:12px;color:#456477;font-weight:700}
+.dashboard-class-picker{padding:12px;margin:0}.dashboard-class-picker h3{margin-bottom:10px}.dashboard-class-picker select{font-size:13px;padding:11px 12px;border:1px solid #cbdde6;border-radius:11px;background:#f9fcfd}
+.dashboard-performance-card{margin:0;padding:12px;min-height:0}.dashboard-performance-card .dashboard-pies{padding:5px 2px;gap:12px;flex-direction:column;justify-content:flex-start}
+.dashboard-performance-card .pie-item{display:grid;grid-template-columns:94px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;justify-items:start;gap:3px 12px;min-width:0;text-align:right;padding:10px;border-radius:13px;background:linear-gradient(110deg,#f4f9fb,#edf5f8)}
+.dashboard-performance-card .pie-ring{width:86px;height:86px;grid-row:1/3;grid-column:1}.dashboard-performance-card .pie-ring:before{inset:9px}.dashboard-performance-card .pie-ring span{font-size:17px}
+.dashboard-performance-card .pie-item strong{grid-column:2;grid-row:1;font-size:13px;color:#153e53}.dashboard-performance-card .pie-item small{grid-column:2;grid-row:2;font-size:9px;line-height:1.6}
+.dashboard-trend-card{margin:0;min-height:100%;padding:15px}.dashboard-trend-card h3{font-size:14px}
+.trend-legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:8px 0 12px}.trend-legend span{font-size:10px;font-weight:700;color:#25475a}
+.trend-chart{gap:7px}.trend-svg{display:block;width:100%;height:auto;min-height:220px;overflow:visible}.trend-day{grid-template-columns:56px minmax(0,1fr);gap:9px;padding:7px 9px;border-radius:9px;background:#fbfdfe}.trend-day>strong{font-size:10px}.trend-values{gap:10px}.trend-values>div{grid-template-columns:minmax(0,1fr) 22px;gap:5px}.trend-track{height:10px;background:#eaf0f3;border-radius:8px}.trend-values b{font-size:10px}
+.trend-absent{background:#ef4444!important}.trend-inactive{background:#0878c9!important}.trend-homework{background:#159b5c!important}
+.daily-class-card{margin-top:13px;padding:13px 15px}.daily-class-card h3{font-size:14px}.daily-class-grid{gap:7px}.daily-class-row{grid-template-columns:105px minmax(0,1fr) 75px;padding:9px 12px;border-radius:10px;background:#f7fbfd}.daily-class-row>strong{font-size:11px}.daily-class-pill{font-size:10px;padding:5px 8px}.daily-class-pill.is-done{background:#e2f5eb;color:#087647}.daily-expand-btn{width:38px;height:32px;margin:10px auto 0;background:#e5f3f6;color:#10536a;border:1px solid #cce3ea;font-size:24px}
+.menu button{min-height:42px}.modal-backdrop{z-index:5000}.sadeqi-about-card{text-align:center;max-width:420px;padding:22px}.sadeqi-about-card .modal-head{margin-bottom:18px}.sadeqi-about-card h2{color:#087f9b;font-size:24px;margin:5px}.sadeqi-credit{font:700 16px Arial,sans-serif;color:#12465b;margin:10px 0}
+@media(max-width:900px){.dashboard-layout{grid-template-columns:minmax(0,1fr) 240px}.dashboard-main-column{grid-template-rows:auto minmax(300px,1fr)}}
+@media(max-width:650px){aside{width:min(285px,84vw)}main{padding:10px}.dashboard-layout{grid-template-columns:minmax(0,1fr);direction:rtl}.dashboard-main-column{grid-column:1;grid-row:2;grid-template-rows:auto auto}.dashboard-side-column{grid-column:1;grid-row:1;grid-template-columns:1fr;grid-template-rows:auto auto}.dashboard-performance-card .dashboard-pies{flex-direction:row;flex-wrap:wrap;justify-content:center}.dashboard-performance-card .pie-item{flex:1 1 145px;grid-template-columns:68px minmax(0,1fr);padding:8px;gap:3px 8px}.dashboard-performance-card .pie-ring{width:62px;height:62px}.dashboard-performance-card .pie-ring:before{inset:7px}.dashboard-performance-card .pie-ring span{font-size:13px}.dashboard-performance-card .pie-item strong{font-size:11px}.dashboard-performance-card .pie-item small{font-size:8px}.dashboard-student-count{grid-row:1}.dashboard-trend-card{min-height:0}.trend-svg{min-height:180px}.trend-day{grid-template-columns:43px minmax(0,1fr);padding:5px}.trend-values{gap:4px}.trend-values>div{grid-template-columns:minmax(0,1fr) 17px;gap:2px}.daily-class-row{grid-template-columns:1fr;gap:7px}.daily-class-row>strong{text-align:right}.daily-class-pills{gap:4px}.daily-total{grid-column:1;text-align:right}.daily-class-grid.selected-class-days{grid-template-columns:repeat(7,minmax(0,1fr))}.daily-class-grid.selected-class-days .daily-class-row{padding:5px 1px}.daily-class-grid.selected-class-days .daily-class-row>strong{font-size:8px;text-align:center}}
+
+
+/* 8792 — اصلاحات محدود چیدمان داشبورد مدیر */
+.dashboard-layout{align-items:stretch;grid-template-rows:minmax(0,1fr);min-height:0}
+.dashboard-main-column{grid-template-rows:auto minmax(0,1.12fr) minmax(0,.88fr);min-height:0;gap:9px}
+.dashboard-side-column{grid-template-rows:auto minmax(0,1fr);min-height:0;gap:9px}
+.dashboard-stats-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.dashboard-stats-row .stat{min-width:0;min-height:50px;margin:0;padding:6px 10px;display:flex;align-items:center;justify-content:flex-start;gap:8px;border-radius:12px}
+.dashboard-stats-row .stat strong{font-size:20px;line-height:1;margin:0;order:2}
+.dashboard-stats-row .stat>span:last-child{font-size:10px;font-weight:800;line-height:1.35;color:#456477;order:3}
+.dashboard-stat-icon{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:9px;background:#e8f5f7;color:#087f9b;order:1}
+.dashboard-stat-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dashboard-trend-card,.daily-class-card,.dashboard-performance-card{min-height:0;height:100%;margin:0;overflow:hidden}
+.dashboard-trend-card{padding:10px 12px}
+.dashboard-trend-card h3{font-size:12px;margin-bottom:5px;padding-bottom:5px}
+.dashboard-trend-card .trend-legend{margin:4px 0 5px;gap:12px}
+.dashboard-trend-card .trend-legend span{font-size:9px}
+.dashboard-trend-card .trend-svg{min-height:0;max-height:190px;height:100%}
+.daily-class-card{padding:8px 11px;display:flex;flex-direction:column}
+.daily-class-card h3{font-size:12px;margin-bottom:4px;padding-bottom:5px}
+.daily-class-card .daily-class-grid{min-height:0;overflow:auto;gap:3px;flex:1}
+.daily-class-card .daily-class-row{padding:4px 6px;grid-template-columns:78px minmax(0,1fr) 52px;gap:5px}
+.daily-class-card .daily-class-pill{padding:2px 5px;font-size:9px}
+.daily-class-card .daily-class-pill i{width:15px;height:15px;flex-basis:15px}
+.daily-class-card .daily-expand-btn{flex:0 0 22px;height:22px;min-height:22px;margin:3px auto 0;font-size:20px;line-height:18px}
+.daily-class-card .daily-class-pill.is-done{background:#dff5e9;border-color:#70c99a;color:#086b43;font-weight:800;box-shadow:inset 0 0 0 1px #b4e6ca}
+.daily-class-card .daily-class-pill.is-done i{background:#15966b;border:1px solid #15966b;color:#fff;box-shadow:0 0 0 2px #c5eed7}
+.daily-class-card .daily-class-pill.is-missing{background:#f0f2f3;border-color:#d8dfe2;color:#8b969c;opacity:.72}
+.daily-class-card .daily-class-pill.is-missing i{background:#f7f8f8;border-color:#c5cdd1;color:transparent}
+.daily-class-card .daily-class-row.single-class.is-done{background:#effaf3;border:1px solid #c1e8d0;border-radius:8px}
+.daily-class-card .daily-class-row.single-class .daily-class-check.done{background:#15966b;border-color:#15966b;color:#fff;box-shadow:0 0 0 3px #d5f1e0}
+.dashboard-performance-card{padding:9px 10px;display:flex;flex-direction:column}
+.dashboard-performance-card h3{margin-bottom:5px;padding-bottom:5px}
+.dashboard-performance-card .dashboard-pies{min-height:0;overflow:auto;flex:1;gap:7px;padding:2px;justify-content:space-evenly}
+.dashboard-performance-card .pie-item{padding:6px;grid-template-columns:78px minmax(0,1fr);gap:2px 8px}
+.dashboard-performance-card .pie-ring{width:72px;height:72px}
+.dashboard-performance-card .pie-ring:before{inset:8px}
+.dashboard-performance-card .pie-item strong{font-size:11px}
+.dashboard-performance-card .pie-item small{font-size:8px}
+@media (min-width:901px) and (min-height:700px){body:has(#dashboard.active){height:100dvh;overflow:hidden}.app{height:calc(100dvh - 70px);min-height:0}main{min-height:0;overflow:auto}.page#dashboard.active{height:100%;min-height:0}.dashboard-layout{height:100%;max-height:100%}}
+@media (max-width:900px){.dashboard-layout{grid-template-rows:auto auto}.dashboard-main-column{grid-template-rows:auto minmax(260px,auto) auto}.dashboard-side-column{grid-template-rows:auto auto}.dashboard-trend-card,.daily-class-card,.dashboard-performance-card{height:auto}.dashboard-trend-card .trend-svg{height:auto;min-height:180px}.daily-class-card .daily-class-grid{overflow:visible}.dashboard-performance-card .dashboard-pies{overflow:visible}}
+@media (max-width:650px){.dashboard-stats-row .stat{min-height:46px;padding:5px 7px;gap:5px}.dashboard-stats-row .stat strong{font-size:17px}.dashboard-stats-row .stat>span:last-child{font-size:9px}.dashboard-stat-icon{width:23px;height:23px;flex-basis:23px}.dashboard-stat-icon svg{width:15px;height:15px}.daily-class-card .daily-class-row{grid-template-columns:1fr;gap:5px}.daily-class-card .daily-class-row>strong{text-align:center}.daily-class-card .daily-class-pills{justify-content:center}.daily-class-card .daily-total{display:none}}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#12465b">
+<script src="./vendor/xlsx-reader.js"></script>
+<script src="./vendor/sql-wasm-inline.js"></script>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header>
+ <div class="topline">
+  <button id="menuToggle" class="menu-toggle" aria-label="منو">☰</button>
+  <div class="header-title">
+   <div class="header-main-title"><h1 class="brand-heading"><img class="brand-icon" src="./icon-192.png" alt="ClassPulse"><span>سامانه پایش و سنجش کلاس‌های غیرحضوری دبستان شهید عادل فرزانه | ClassPulse</span></h1><small>پنل مدیریت مدرسه</small></div>
+   <span class="header-credit">Designer &amp; Developer: s.sadeqi</span>
+  </div>
+  <div id="dbStatus" class="hidden">در انتظار اتصال به پایگاه داده</div>
+ </div>
+</header>
+<div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+<section id="setupScreen" class="hidden" style="max-width:650px;margin:35px auto;padding:15px">
+ <div class="card">
+  <h2>شروع کار با سامانه</h2>
+  <div class="notice" id="setupIntro">
+   اطلاعات در حافظه همین مرورگر و روی همین دستگاه ذخیره می‌شود. در صورت پشتیبانی مرورگر، می‌توانید پوشه‌ای برای فایل‌های کلاس و پشتیبان هم تعیین کنید.
+  </div>
+  <button class="btn-green" id="reconnectDatabase" style="margin-top:4px;width:100%;min-height:54px;font-size:15px;font-weight:800">ادامه با پایگاه داده قبلی</button>
+  <div class="actions" style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+   <button class="btn-light" id="startSetup" style="font-size:12px">انتخاب دستی مسیر پایگاه داده</button>
+   <button class="btn-light" id="createNewDatabase" style="font-size:12px">ایجاد پوشه جدید پایگاه داده</button>
+  </div>
+  <p id="setupMessage" class="muted"></p>
+ </div>
+</section>
+<div class="app hidden" id="app">
+ <aside>
+  <div class="sidebar-brand"><img src="./classpulse-logo.png" alt="ClassPulse"><strong>ClassPulse</strong><small>سامانه پایش کلاس‌ها</small></div>
+  <nav class="menu">
+   <button class="active" data-page="dashboard">داشبورد</button>
+   <button data-page="students">دانش‌آموزان</button>
+   <button data-page="create">مدیریت کلاس‌ها</button>
+   <button data-page="reports">گزارش‌های دریافتی</button>
+   <button data-page="absence">گزارش‌های تحلیلی</button>
+   <button data-page="settings">تنظیمات و پشتیبان‌گیری</button>
+  </nav>
+  <button type="button" class="sadeqi-about-trigger" id="sadeqiAboutTrigger">SadeqiSchool</button>
+ </aside>
+
+ <main>
+  <section class="page active" id="dashboard">
+   <div class="dashboard-layout">
+    <div class="dashboard-main-column">
+     <div class="dashboard-stats-row">
+      <div class="dashboard-student-count stat"><span class="dashboard-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg></span><strong id="statStudents">۰</strong><span>تعداد دانش‌آموزان</span></div>
+      <div class="dashboard-class-count stat"><span class="dashboard-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V5l7-3 7 3v16M9 9h1m4 0h1m-6 4h1m4 0h1m-5 8v-4h4v4"/></svg></span><strong id="statClasses">۰</strong><span>تعداد کلاس‌ها</span></div>
+     </div>
+     <div class="card chart-card dashboard-trend-card"><h3>روند غیبت، عدم فعالیت و عدم ارسال تکالیف در ۷ روز اخیر</h3>
+      <div class="trend-legend"><span><i class="trend-absent"></i>غیبت</span><span><i class="trend-inactive"></i>عدم فعالیت</span><span><i class="trend-homework"></i>عدم ارسال تکالیف</span></div>
+      <div id="reportsTrendChart" class="trend-chart"></div>
+     </div>
+     <div class="card chart-card daily-class-card"><h3 id="dailyReportsTitle">وضعیت دریافت گزارش کلاس‌ها در ۷ روز اخیر</h3><div id="dailyReportsTrendChart" class="daily-class-grid"></div><button type="button" id="togglePastReportDays" class="daily-expand-btn" aria-expanded="false" aria-label="نمایش روزهای قبل">+</button></div>
+    </div>
+    <div class="dashboard-side-column">
+     <div class="card dashboard-class-picker"><h3>انتخاب کلاس</h3><select id="dashboardClassSelect" aria-label="انتخاب کلاس برای نمایش داشبورد"><option value="">گزارش میانگین مدرسه</option></select></div>
+     <div class="card chart-card dashboard-performance-card"><h3>شاخص‌های عملکرد کلاس</h3><div id="dashboardPieCharts" class="dashboard-pies"></div></div>
+    </div>
+   </div>
+  </section>
+  <div id="sadeqiAboutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sadeqiAboutTitle"><div class="modal-card sadeqi-about-card"><div class="modal-head"><h2 id="sadeqiAboutTitle">درباره برنامه</h2><button type="button" class="btn-gray" id="closeSadeqiAbout">بستن</button></div><h2>SadeqiSchool</h2><p class="sadeqi-credit">Designer &amp; Developer: S.Sadeqi</p><p class="muted">طراحی و توسعه سامانه ClassPulse</p></div></div>
+  <div id="recentReportDetail" class="recent-detail-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="recentDetailTitle">
+   <div class="recent-detail-box">
+    <div class="recent-detail-head"><h3 id="recentDetailTitle">جزئیات گزارش</h3><button type="button" class="btn-gray" onclick="closeRecentReportDetail()">بستن</button></div>
+    <div id="recentDetailBody" class="recent-detail-body"></div>
+   </div>
+  </div>
+
+  <section class="page" id="students">
+   <h2>فهرست دانش‌آموزان</h2>
+   <div class="card">
+    <div class="notice">فایل اکسل باید شامل ستون‌های نام و نام خانوادگی دانش‌آموز و نام کلاس باشد. فایل CSV نیز قابل بارگذاری است.</div>
+    <div class="row">
+     <div class="field">
+      <input type="file" id="excelFile" accept=".xlsx,.xls,.csv" aria-label="انتخاب فایل اکسل یا CSV">
+     </div>
+     <div class="fit" style="padding-top:18px">
+      <button id="importExcel" class="compact-control">بارگذاری فهرست</button>
+     </div>
+    </div>
+    <div class="actions">
+     <button class="btn-light" id="downloadTemplate">دریافت قالب نمونه</button>
+     <button class="btn-red" id="clearStudents">حذف همه دانش‌آموزان</button>
+    </div>
+    <p class="muted" id="importMessage"></p>
+   </div>
+   <div class="card">
+    <div class="student-search-row"><input id="studentSearch" placeholder="جستجوی نام و نام خانوادگی" aria-label="جستجوی نام و نام خانوادگی"></div>
+    <div id="studentTable"></div>
+   </div>
+  </section>
+
+  <section class="page" id="create">
+   <h2>فایل اختصاصی کلاس‌ها</h2>
+   <div class="card">
+    <div class="class-package-topline">
+     <div class="teacher-install-info">
+      <div class="teacher-install-heading"><strong>لینک نصب برنامه معلمان:</strong> <a href="./Teacher/" target="_blank" rel="noopener">ClassPulse/Teacher/</a></div>
+      <p>با این لینک در ابتدا معلمان برنامه را نصب می‌کنند. و برای مشاهده لیست دانش‌آموزان باید فایل اختصاصی هر کلاس ساخته شده و در اختیار معلم قرار بگیرد.</p>
+     </div>
+    </div>
+    <div class="actions class-toolbar class-select-toolbar" style="margin-bottom:10px">
+     <button class="btn-light" id="selectAllClasses">انتخاب همه</button>
+     <button class="btn-light" id="deselectClasses">لغو انتخاب</button>
+     <button id="makeSecurePackages" class="btn-green package-create-button" style="font-weight:800">ساخت فایل کلاس‌ها</button>
+    </div>
+    <div id="classList"></div>
+    <p id="securePackageMessage" class="muted"></p>
+    <p id="createMessage" class="muted"></p>
+   </div>
+  </section>
+
+  <section class="page" id="reports">
+   <h2>گزارش‌های دریافتی از معلمان</h2>
+   <div class="card">
+    <div class="notice">متن گزارش معلم را از شاد کپی و در کادر زیر وارد کنید؛ یا فایل گزارش رمزگذاری‌شده معلم با پسوند .sreport را دریافت کنید.</div>
+    <div class="actions" style="margin:10px 0">
+     <button type="button" class="btn-light" id="importSecureReport">دریافت فایل گزارش معلم (.sreport)</button>
+     <input type="file" id="secureReportFile" accept=".sreport,application/json" class="hidden">
+    </div>
+    <p id="secureReportMessage" class="muted"></p>
+    <div class="field">
+     <label>متن گزارش</label>
+     <textarea id="reportText" placeholder="متن گزارش معلم را اینجا وارد کنید..."></textarea>
+    </div>
+    <div class="actions"><button id="readReport">ثبت و پردازش گزارش</button></div>
+    <p id="reportMessage" class="muted"></p>
+   </div>
+   <div class="card">
+    <h3>گزارش‌های ثبت‌شده</h3>
+    <div id="reportsTable"></div>
+   </div>
+  </section>
+
+  <section class="page" id="absence">
+   <h2>گزارش وضعیت کلی عملکرد کلاس غیرحضوری</h2>
+   <div class="card">
+    <div class="row">
+     <div class="field"><label>از تاریخ شمسی</label><div class="jalali-wrap" id="fromDateWrap"></div></div>
+     <div class="field"><label>تا تاریخ شمسی</label><div class="jalali-wrap" id="toDateWrap"></div></div>
+     <div class="field"><label>کلاس</label><select id="absenceClass"><option value="">همه کلاس‌ها</option></select></div>
+    </div>
+    <button id="filterAbsence">نمایش گزارش</button>
+   </div>
+   <div class="card" id="absenceResult">
+    <div class="empty">برای مشاهده گزارش، بازه زمانی را انتخاب کنید.</div>
+   </div>
+  </section>
+
+  <section class="page" id="settings">
+   <h2>تنظیمات و پشتیبان‌گیری</h2>
+   <div class="card" id="databaseManagerCard">
+    <h3>محل پایگاه داده</h3>
+    <p id="databaseDetails" class="muted">پایگاه داده هنوز متصل نشده است.</p>
+    <div class="actions"><button class="btn-light" id="chooseDatabaseFolder">تغییر مسیر ذخیره‌سازی</button></div>
+    <p class="muted" id="databaseMessage"></p>
+   </div>
+   <div class="card">
+    <h3>پشتیبان‌گیری و بازیابی</h3>
+    <div class="actions">
+     <button id="createBackup">تهیه پشتیبان</button>
+     <button class="btn-light" id="restoreButton">بازیابی پشتیبان</button>
+     <input type="file" id="restoreFile" accept=".json" class="hidden">
+    </div>
+    <p id="backupInfo" class="muted"></p>
+   </div>
+  </section>
+  <div id="studentStatusModal" class="modal-backdrop hidden">
+   <div class="modal-card">
+    <div class="modal-head"><h2 id="studentStatusTitle">گزارش وضعیت عملکرد</h2><button class="btn-gray" id="closeStudentStatus">بستن</button></div>
+    <div id="studentStatusHistory"></div>
+    <div class="student-period">
+     <h3>فیلتر محدوده تاریخ</h3>
+     <div class="row"><div class="field"><label>از تاریخ شمسی</label><div id="studentFromWrap" class="jalali-wrap"></div></div><div class="field"><label>تا تاریخ شمسی</label><div id="studentToWrap" class="jalali-wrap"></div></div></div>
+     <button id="filterStudentStatus">اعمال فیلتر</button>
+    </div>
+    <div id="studentStatusSummary"></div>
+   </div>
+  </div>
+  <div id="buildWait" class="wait-backdrop hidden"><div class="wait-box">لطفاً منتظر بمانید؛ فایل کلاس‌ها در حال ساخته‌شدن است…</div></div>
+  <footer>ClassPulse — سامانه پایش و سنجش کلاس‌های غیرحضوری</footer>
+ </main>
+</div>
+
+<script>
+"use strict";
+
+const DB_FILE_NAME="ClassPulse.db";
+const SQLITE_META_TABLE="school_state";
+const BACKUP_FILE_PREFIX="ClassPulse_Backup_";
+const META_DB_NAME="ShadSchoolManager_Access";
+const META_STORE="handles";
+const APP_DATA_STORE="appData";
+const APP_DATA_KEY="main";
+const DIR_HANDLE_KEY="databaseDirectory";
+const CLASS_DIR_HANDLE_KEY="classDirectory";
+const SETUP_DONE_KEY="setupDone";
+
+let storageMode=null;
+const LS_PREFIX="ShadSchool_";
+let memoryMeta={};
+let memoryData=null;
+
+let metaDB=null;
+let databaseDirectoryHandle=null;
+let databaseFileHandle=null;
+let sqliteModule=null;
+let sqliteDatabase=null;
+let sqliteReady=false;
+let backupDirectoryHandle=null;
+let classDirectoryHandle=null;
+let data={roster:[],reports:[],folderName:"پایگاه داده دبستان شهید عادل فرزانه"};
+let classTeacherNames={};
+let classPasswords={};
+let saveQueue=Promise.resolve();
+
+const $=id=>document.getElementById(id);
+const faNumber=n=>Number(n||0).toLocaleString("fa-IR");
+const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toEnglish=s=>String(s??"").replace(/[۰-۹٠-٩]/g,d=>{
+ const a="۰۱۲۳۴۵۶۷۸۹",b="٠١٢٣٤٥٦٧٨٩";
+ return String(a.indexOf(d)>=0?a.indexOf(d):b.indexOf(d));
+});
+const pad=n=>String(n).padStart(2,"0");
+
+function storageLabel(){
+ return {indexeddb:"IndexedDB مرورگر",localstorage:"حافظه محلی مرورگر (localStorage)",memory:"حافظه موقت (بدون ذخیره دائمی)"}[storageMode]||"نامشخص";
+}
+
+function gregorianToJalali(date){
+ const parts=new Intl.DateTimeFormat("en-US-u-ca-persian",{year:"numeric",month:"numeric",day:"numeric"}).formatToParts(date);
+ const get=t=>Number(parts.find(p=>p.type===t)?.value);
+ return `${get("year")}/${pad(get("month"))}/${pad(get("day"))}`;
+}
+function todayJalali(){return gregorianToJalali(new Date());}
+function jalaliParts(str){
+ const p=toEnglish(str).replace(/-/g,"/").split("/");
+ if(p.length!==3)return null;
+ const y=+p[0],m=+p[1],d=+p[2];
+ if(!y||m<1||m>12||d<1||d>31)return null;
+ return {y,m,d};
+}
+function jalaliToGregorian(str){
+ const p=jalaliParts(str);
+ if(!p)return null;
+ const target=`${p.y}/${pad(p.m)}/${pad(p.d)}`;
+ const start=new Date(p.y+621,2,1);
+ for(let i=-100;i<500;i++){
+  const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
+  if(gregorianToJalali(d)===target)return d;
+ }
+ return null;
+}
+function jalaliValid(str){
+ const p=jalaliParts(str);
+ if(!p)return false;
+ const d=jalaliToGregorian(str);
+ return !!d&&gregorianToJalali(d)===`${p.y}/${pad(p.m)}/${pad(p.d)}`;
+}
+function dateFa(value){
+ if(!value)return "";
+ const s=String(value).replace(/-/g,"/");
+ if(jalaliValid(s))return s.replace(/\//g,"/");
+ const d=new Date(value);
+ return isNaN(d)?value:gregorianToJalali(d);
+}
+
+const jalaliMonths=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const weekDays=["ش","ی","د","س","چ","پ","ج"];
+function createJalaliPicker(containerId,inputId){
+ const host=$(containerId);
+ host.innerHTML=`<input id="${inputId}" class="jalali-input" readonly placeholder="انتخاب تاریخ شمسی">
+ <div class="jalali-calendar hidden">
+  <div class="jalali-head">
+   <button type="button" class="prev">‹</button>
+   <span class="jalali-title"></span>
+   <button type="button" class="next">›</button>
+  </div>
+  <div class="jalali-grid days"></div>
+  <div class="jalali-grid dates"></div>
+  <div class="jalali-foot">
+   <button type="button" class="today">امروز</button>
+   <button type="button" class="close">بستن</button>
+  </div>
+ </div>`;
+ const input=$(inputId),cal=host.querySelector(".jalali-calendar");
+ // Render the picker at document level so cards/filters cannot clip it.
+ document.body.appendChild(cal);
+ cal.style.position="fixed";
+ cal.style.zIndex="2147483000";
+ function placeCalendar(){
+  const r=input.getBoundingClientRect();
+  const width=Math.min(290,window.innerWidth-16);
+  const height=Math.min(cal.scrollHeight||360,window.innerHeight-16);
+  let left=Math.max(8,Math.min(r.right-width,window.innerWidth-width-8));
+  let top=r.bottom+5;
+  if(top+height>window.innerHeight-8 && r.top-height-5>=8) top=r.top-height-5;
+  top=Math.max(8,Math.min(top,window.innerHeight-height-8));
+  cal.style.left=left+"px";
+  cal.style.top=top+"px";
+  cal.style.right="auto";
+ }
+ window.addEventListener("resize",()=>{if(!cal.classList.contains("hidden"))placeCalendar();});
+ window.addEventListener("scroll",()=>{if(!cal.classList.contains("hidden"))placeCalendar();},true);
+ let current=jalaliParts(todayJalali());
+ let selected="";
+ function monthDates(y,m){
+  const first=`${y}/${pad(m)}/01`;
+  const g=jalaliToGregorian(first);
+  if(!g)return [];
+  const offset=(g.getDay()+1)%7;
+  const result=[];
+  for(let i=0;i<42;i++){
+   const date=new Date(g.getFullYear(),g.getMonth(),g.getDate()+i-offset);
+   const j=jalaliParts(gregorianToJalali(date));
+   result.push({date,j,inside:j.y===y&&j.m===m});
+  }
+  return result;
+ }
+ function render(){
+  cal.querySelector(".jalali-title").textContent=jalaliMonths[current.m-1]+" "+faNumber(current.y);
+  cal.querySelector(".days").innerHTML=weekDays.map(x=>`<span>${x}</span>`).join("");
+  cal.querySelector(".dates").innerHTML=monthDates(current.y,current.m).map(o=>{
+   const value=`${o.j.y}/${pad(o.j.m)}/${pad(o.j.d)}`;
+   const today=value===todayJalali();
+   const cls=[value===selected?"selected":"",today?"today":"",!o.inside?"muted":""].join(" ");
+   return `<button type="button" class="${cls}" data-date="${value}">${faNumber(o.j.d)}</button>`;
+  }).join("");
+  cal.querySelectorAll("[data-date]").forEach(b=>b.onclick=()=>{
+   selected=b.dataset.date;input.value=selected;cal.classList.add("hidden");
+  });
+ }
+ function move(n){
+  current.m+=n;
+  if(current.m>12){current.m=1;current.y++}
+  if(current.m<1){current.m=12;current.y--}
+  render();
+ }
+ input.onclick=()=>{
+  const opening=cal.classList.contains("hidden");
+  if(opening){
+   cal.classList.remove("hidden");
+   render();
+   placeCalendar();
+  }else cal.classList.add("hidden");
+ };
+ cal.querySelector(".prev").onclick=()=>move(-1);
+ cal.querySelector(".next").onclick=()=>move(1);
+ cal.querySelector(".today").onclick=()=>{
+  selected=todayJalali();input.value=selected;
+  current=jalaliParts(selected);render();cal.classList.add("hidden");
+ };
+ cal.querySelector(".close").onclick=()=>cal.classList.add("hidden");
+ document.addEventListener("click",e=>{
+  if(!host.contains(e.target)&&!cal.contains(e.target))cal.classList.add("hidden");
+ });
+ return {
+  get:()=>input.value,
+  set:value=>{
+   if(value&&jalaliValid(value)){
+    selected=value;input.value=value;current=jalaliParts(value);
+   }else{selected="";input.value=""}
+  }
+ };
+}
+const datePickers={};
+
+function openMetaDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(META_DB_NAME,2);
+  req.onupgradeneeded=()=>{
+   if(!req.result.objectStoreNames.contains(META_STORE))
+    req.result.createObjectStore(META_STORE);
+   if(!req.result.objectStoreNames.contains(APP_DATA_STORE))
+    req.result.createObjectStore(APP_DATA_STORE);
+  };
+  req.onsuccess=()=>{metaDB=req.result;resolve(metaDB)};
+  req.onerror=()=>reject(req.error||new Error("indexedDB.open failed"));
+  req.onblocked=()=>reject(new Error("indexedDB blocked"));
+ });
+}
+
+async function detectStorageMode(){
+ if(window.indexedDB){
+  try{
+   await openMetaDB();
+   await new Promise((resolve,reject)=>{
+    try{
+     const tx=metaDB.transaction(META_STORE,"readwrite");
+     tx.objectStore(META_STORE).put(1,"__verify__");
+     tx.oncomplete=resolve;
+     tx.onerror=()=>reject(tx.error||new Error("IDB write failed"));
+     tx.onabort=()=>reject(new Error("IDB write aborted"));
+    }catch(err){reject(err);}
+   });
+   try{
+    const tx=metaDB.transaction(META_STORE,"readwrite");
+    tx.objectStore(META_STORE).delete("__verify__");
+   }catch(e){}
+   storageMode="indexeddb";
+   return;
+  }catch(e){
+   console.warn("IndexedDB unavailable:",e);
+   try{metaDB&&metaDB.close();}catch(_){}
+   metaDB=null;
+  }
+ }
+ try{
+  localStorage.setItem(LS_PREFIX+"__verify__","1");
+  localStorage.removeItem(LS_PREFIX+"__verify__");
+  storageMode="localstorage";
+  return;
+ }catch(e){
+  console.warn("localStorage unavailable:",e);
+ }
+ storageMode="memory";
+}
+
+function lsGet(key){
+ try{
+  const v=localStorage.getItem(LS_PREFIX+key);
+  return v===null?undefined:JSON.parse(v);
+ }catch(e){return undefined;}
+}
+function lsSet(key,value){localStorage.setItem(LS_PREFIX+key,JSON.stringify(value));}
+function lsDel(key){try{localStorage.removeItem(LS_PREFIX+key);}catch(e){}}
+
+function metaGet(key){
+ if(storageMode==="indexeddb"){
+  return new Promise((resolve,reject)=>{
+   if(!metaDB)return reject(new Error("پایگاه داده باز نیست"));
+   const tx=metaDB.transaction(META_STORE,"readonly");
+   const req=tx.objectStore(META_STORE).get(key);
+   req.onsuccess=()=>resolve(req.result);
+   req.onerror=()=>reject(req.error);
+  });
+ }
+ if(storageMode==="localstorage")return Promise.resolve(lsGet("meta_"+key));
+ return Promise.resolve(memoryMeta[key]);
+}
+function metaPut(value,key){
+ if(storageMode==="indexeddb"){
+  return new Promise((resolve,reject)=>{
+   if(!metaDB)return reject(new Error("پایگاه داده باز نیست"));
+   const tx=metaDB.transaction(META_STORE,"readwrite");
+   tx.objectStore(META_STORE).put(value,key);
+   tx.oncomplete=resolve;
+   tx.onerror=()=>reject(tx.error);
+  });
+ }
+ if(value&&typeof value==="object"&&(value.kind==="directory"||value.kind==="file")){
+  return Promise.resolve();
+ }
+ if(storageMode==="localstorage"){
+  try{lsSet("meta_"+key,value);return Promise.resolve();}
+  catch(e){return Promise.reject(e);}
+ }
+ memoryMeta[key]=value;
+ return Promise.resolve();
+}
+function metaDelete(key){
+ if(storageMode==="indexeddb"){
+  return new Promise((resolve,reject)=>{
+   if(!metaDB)return reject(new Error("پایگاه داده باز نیست"));
+   const tx=metaDB.transaction(META_STORE,"readwrite");
+   tx.objectStore(META_STORE).delete(key);
+   tx.oncomplete=resolve;
+   tx.onerror=()=>reject(tx.error);
+  });
+ }
+ if(storageMode==="localstorage"){lsDel("meta_"+key);return Promise.resolve();}
+ delete memoryMeta[key];
+ return Promise.resolve();
+}
+async function migrateLegacyClassFiles(){
+ if(!databaseDirectoryHandle||!classDirectoryHandle)return;
+ for await(const [name,handle] of databaseDirectoryHandle.entries()){
+  if(handle.kind!=="file"||! /\.class$/i.test(name))continue;
+  try{const file=await handle.getFile();const target=await classDirectoryHandle.getFileHandle(name,{create:true});const w=await target.createWritable();await w.write(file);await w.close();await databaseDirectoryHandle.removeEntry(name);}
+  catch(err){console.warn("Legacy class package migration failed:",name,err);}
+ }
+}
+async function ensureSqlite(){
+ if(sqliteReady)return;
+ if(!databaseDirectoryHandle)throw new Error("پوشه پایگاه داده انتخاب نشده است.");
+ if(typeof initSqlJs!=="function")throw new Error("کتابخانه SQLite بارگذاری نشده است.");
+ const dbDir=await databaseDirectoryHandle.getDirectoryHandle("db",{create:true});
+ backupDirectoryHandle=await databaseDirectoryHandle.getDirectoryHandle("backup",{create:true});
+ classDirectoryHandle=await databaseDirectoryHandle.getDirectoryHandle("کلاس ها",{create:true});
+ await metaPut(classDirectoryHandle,CLASS_DIR_HANDLE_KEY);
+ await migrateLegacyClassFiles();
+ await databaseDirectoryHandle.getDirectoryHandle("خروجی اکسل",{create:true});
+ databaseFileHandle=await dbDir.getFileHandle(DB_FILE_NAME,{create:true});
+ const newDbFile=await databaseFileHandle.getFile();
+ if(newDbFile.size===0){
+  try{
+   const legacyHandle=await dbDir.getFileHandle("school.db");
+   const legacyFile=await legacyHandle.getFile();
+   if(legacyFile.size>0){const legacyBytes=await legacyFile.arrayBuffer();const writer=await databaseFileHandle.createWritable();await writer.write(legacyBytes);await writer.close();}
+  }catch(migrationError){if(migrationError.name!=="NotFoundError")console.warn("Legacy database migration skipped:",migrationError);}
+ }
+ if(!sqliteModule)sqliteModule=await initSqlJs();
+ const file=await databaseFileHandle.getFile();
+ const bytes=new Uint8Array(await file.arrayBuffer());
+ sqliteDatabase=bytes.length?new sqliteModule.Database(bytes):new sqliteModule.Database();
+ sqliteDatabase.run("CREATE TABLE IF NOT EXISTS "+SQLITE_META_TABLE+" (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL, updated_at TEXT NOT NULL)");
+ sqliteReady=true;
+}
+async function persistSqlite(){
+ if(!sqliteReady||!sqliteDatabase||!databaseFileHandle)throw new Error("SQLite آماده نیست.");
+ const bytes=sqliteDatabase.export();
+ const writable=await databaseFileHandle.createWritable();
+ await writable.write(bytes);await writable.close();
+}
+function readSqliteState(){
+ const r=sqliteDatabase.exec("SELECT payload FROM "+SQLITE_META_TABLE+" WHERE id=1");
+ if(!r.length||!r[0].values.length)return null;
+ return JSON.parse(r[0].values[0][0]);
+}
+async function writeSqliteState(value){
+ const payload=JSON.stringify(value);
+ const stmt=sqliteDatabase.prepare("INSERT INTO "+SQLITE_META_TABLE+"(id,payload,updated_at) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,updated_at=excluded.updated_at");
+ stmt.run([payload,new Date().toISOString()]);stmt.free();await persistSqlite();
+}
+async function migrateLegacyData(){
+ const existing=readSqliteState();
+ if(existing)return existing;
+ let legacy=null;
+ try{legacy=await new Promise((resolve,reject)=>{const tx=metaDB.transaction(APP_DATA_STORE,"readonly");const q=tx.objectStore(APP_DATA_STORE).get(APP_DATA_KEY);q.onsuccess=()=>resolve(q.result||null);q.onerror=()=>reject(q.error);});}catch(e){}
+ if(!legacy)legacy={roster:[],reports:[],folderName:"پایگاه داده دبستان شهید عادل فرزانه"};
+ await writeSqliteState(legacy);
+ return legacy;
+}
+async function connectSqliteFolder(handle,saveHandle=true){
+ databaseDirectoryHandle=handle;
+ const permission=await handle.queryPermission({mode:"readwrite"});
+ if(permission!=="granted")throw new Error("مجوز دسترسی پوشه هنوز صادر نشده است.");
+ await ensureSqlite();
+ const migrated=await migrateLegacyData();
+ data=migrated;
+ if(saveHandle)await metaPut(handle,DIR_HANDLE_KEY);
+ await metaPut(true,SETUP_DONE_KEY);
+ return migrated;
+}
+
+async function appDataGet(){
+ if(sqliteReady)return readSqliteState();
+ return null;
+}
+async function appDataPut(value){
+ await writeSqliteState(value);
+}
+
+function showSetup(message){
+ $("app").classList.add("hidden");
+ $("setupScreen").classList.remove("hidden");
+ $("dbStatus").textContent="اتصال به پایگاه داده برقرار نیست";
+ $("setupMessage").textContent=message||"برای شروع، دکمه سبز را بزنید.";
+}
+
+async function initialize(){
+ try{
+  await detectStorageMode();
+  if(!metaDB)await openMetaDB();
+  try{databaseDirectoryHandle=await metaGet(DIR_HANDLE_KEY);}catch(e){}
+  let setupDone=false;try{setupDone=await metaGet(SETUP_DONE_KEY);}catch(e){}
+  if(databaseDirectoryHandle){
+   try{
+    const permission=await databaseDirectoryHandle.queryPermission({mode:"readwrite"});
+    if(permission==="granted"){
+     data=await connectSqliteFolder(databaseDirectoryHandle,false);
+     showApp();
+     return;
+    }
+   }catch(e){console.warn("Automatic database reconnect:",e);}
+  }
+  $("reconnectDatabase").textContent=databaseDirectoryHandle?"ادامه با پایگاه داده قبلی":"انتخاب مسیر پایگاه داده";
+  $("reconnectDatabase").classList.remove("hidden");
+  if(!databaseDirectoryHandle){$("reconnectDatabase").onclick=chooseExistingDatabaseManually;}else{$("reconnectDatabase").onclick=connectToExisting;}
+  showSetup(databaseDirectoryHandle?"در صورت نیاز به مجوز مجدد، گزینه ادامه با پایگاه داده قبلی را بزنید. در غیر این صورت انتخاب دستی یا ایجاد پوشه جدید در دسترس است.":"برای شروع، مسیر پایگاه داده را انتخاب کنید یا پوشه جدید بسازید.");
+ }catch(e){console.error(e);showSetup("خطا در آماده‌سازی سامانه: "+e.message);}
+}
+
+async function saveData(){
+ data.classTeacherNames=classTeacherNames;
+ delete data.classPasswords; // رمزهای اختصاصی در پایگاه داده ذخیره نمی‌شوند.
+ saveQueue=saveQueue.then(()=>appDataPut(data));
+ await saveQueue;
+ refreshAll();
+}
+
+async function chooseDirectoryAndStart(isChange=false){
+ try{
+  if(!window.showDirectoryPicker)throw new Error("برای انتخاب پوشه از Chrome یا Edge به‌روز استفاده کنید.");
+  const selected=await window.showDirectoryPicker({mode:"readwrite"});
+  const permission=await selected.requestPermission({mode:"readwrite"});
+  if(permission!=="granted")throw new Error("مجوز دسترسی به پوشه داده نشد.");
+  if(isChange&&databaseDirectoryHandle&&!confirm("مسیر پایگاه داده تغییر کند؟ اطلاعات قبلی حذف نمی‌شود و پایگاه داده قبلی در مسیر قبلی باقی می‌ماند."))return;
+  const previous=data;
+  databaseDirectoryHandle=selected;
+  sqliteReady=false;sqliteDatabase=null;databaseFileHandle=null;
+  await metaPut(selected,DIR_HANDLE_KEY);
+  await ensureSqlite();
+  let state=readSqliteState();
+  if(!state){
+   state=isChange&&previous&&Array.isArray(previous.roster)?previous:await migrateLegacyData();
+   await writeSqliteState(state);
+  }
+  data=state;await metaPut(true,SETUP_DONE_KEY);
+  showApp();
+  $("databaseMessage").textContent="پایگاه داده SQLite در پوشه db با نام ClassPulse.db آماده است.";
+ }catch(e){if(e.name!=="AbortError")alert("اتصال پایگاه داده انجام نشد: "+e.message);}
+}
+async function connectToExisting(){
+ try{
+  const handle=databaseDirectoryHandle||await metaGet(DIR_HANDLE_KEY);
+  if(!handle)throw new Error("مسیر ذخیره‌سازی قبلی ثبت نشده است.");
+  let permission=await handle.queryPermission({mode:"readwrite"});
+  if(permission!=="granted")permission=await handle.requestPermission({mode:"readwrite"});
+  if(permission!=="granted")throw new Error("مجوز دسترسی صادر نشد.");
+  data=await connectSqliteFolder(handle,false);showApp();
+ }catch(e){alert("اتصال به پایگاه داده انجام نشد: "+e.message);}
+}
+
+async function chooseExistingDatabaseManually(){
+ try{
+  if(!window.showDirectoryPicker)throw new Error("برای انتخاب مسیر از Chrome یا Edge به‌روز استفاده کنید.");
+  const selected=await window.showDirectoryPicker({mode:"readwrite"});
+  const permission=await selected.requestPermission({mode:"readwrite"});
+  if(permission!=="granted")throw new Error("مجوز دسترسی به پوشه صادر نشد.");
+  let hasDb=false;try{const d=await selected.getDirectoryHandle("db");try{await d.getFileHandle(DB_FILE_NAME);hasDb=true;}catch(e){await d.getFileHandle("school.db");hasDb=true;}}catch(e){}
+  if(!hasDb&&!confirm("در این پوشه پایگاه داده قبلی پیدا نشد. یک پایگاه داده جدید در همین مسیر ساخته شود؟"))return;
+  databaseDirectoryHandle=selected;sqliteReady=false;sqliteDatabase=null;databaseFileHandle=null;
+  await metaPut(selected,DIR_HANDLE_KEY);data=await connectSqliteFolder(selected,false);showApp();
+ }catch(e){if(e.name!=="AbortError")alert("انتخاب مسیر انجام نشد: "+e.message);}
+}
+async function createNewDatabaseFolder(){
+ try{
+  if(!window.showDirectoryPicker)throw new Error("برای انتخاب پوشه از Chrome یا Edge به‌روز استفاده کنید.");
+  const parent=await window.showDirectoryPicker({mode:"readwrite"});
+  const permission=await parent.requestPermission({mode:"readwrite"});
+  if(permission!=="granted")throw new Error("مجوز دسترسی به پوشه صادر نشد.");
+  const name=(prompt("نام پوشه جدید پایگاه داده:","ClassPulse-Database")||"").trim();if(!name)return;
+  const selected=await parent.getDirectoryHandle(name,{create:true});
+  databaseDirectoryHandle=selected;sqliteReady=false;sqliteDatabase=null;databaseFileHandle=null;
+  await metaPut(selected,DIR_HANDLE_KEY);data={roster:[],reports:[],folderName:name,classTeacherNames:{},};
+  await ensureSqlite();await writeSqliteState(data);await metaPut(true,SETUP_DONE_KEY);showApp();
+ }catch(e){if(e.name!=="AbortError")alert("ساخت پوشه پایگاه داده انجام نشد: "+e.message);}
+}
+$("startSetup").onclick=chooseExistingDatabaseManually;
+$("createNewDatabase").onclick=createNewDatabaseFolder;
+$("reconnectDatabase").onclick=connectToExisting;
+const localShadSchoolHost=["localhost","127.0.0.1"].includes(location.hostname);
+const githubPagesHost=location.protocol==="https:"&&(location.hostname==="github.io"||location.hostname.endsWith(".github.io"));
+/* بازکردن Explorer از صفحه وب به مسیر واقعی پوشه انتخاب‌شده دسترسی مستقیم ندارد. */
+async function openClassesFolderFromWindows(button){
+ if(!localShadSchoolHost&&!githubPagesHost){alert("برای بازکردن پوشه در ویندوز، برنامه کمکی ShadSchool لازم است.");return;}
+ button.disabled=true;
+ try{
+  // The helper runs on this PC. On GitHub Pages, the user must start it with Start-ShadSchool.bat.
+  const helperUrl="http://127.0.0.1:8785/__open_classes_folder";
+  const response=await fetch(helperUrl,{method:"POST",headers:{"X-ShadSchool-Local":"1"},cache:"no-store",mode:"cors"});
+  let result={};try{result=await response.json();}catch{}
+  if(!response.ok||!result.ok)throw new Error(result.message||"کمک‌برنامه محلی نتوانست پوشه را باز کند.");
+  if(result.selected){const hint=$("openClassesFolderHint");if(hint)hint.textContent="مسیر پوشه ذخیره شد؛ دفعات بعد پوشه مستقیماً باز می‌شود.";}
+ }catch(error){
+  const remote=githubPagesHost?"\nبرای نسخه گیت‌هاب، فایل Start-ShadSchool.bat را در همین رایانه اجرا و پنجره سیاه آن را باز نگه دارید.":"\nمطمئن شوید فایل Start-ShadSchool.bat را اجرا کرده‌اید و پنجره سرور باز است.";
+  alert("باز کردن پوشه ویندوز ناموفق بود: "+error.message+remote+"\nاگر Chrome اجازه دسترسی به شبکه محلی خواست، آن را تأیید کنید.");
+ }finally{button.disabled=false;}
+}
+
+$("chooseDatabaseFolder").onclick=()=>{
+ if(storageMode!=="indexeddb"){
+  alert("در این حالت انتخاب پوشه پشتیبانی نمی‌شود. فایل‌ها به‌صورت دانلود دریافت می‌شوند.");
+  return;
+ }
+ chooseDirectoryAndStart(true);
+};
+
+function showApp(){
+ classTeacherNames=data.classTeacherNames||classTeacherNames||{};
+ classPasswords={}; // برای امنیت، رمز کلاس پس از بارگذاری مجدد باید دوباره وارد شود.
+ $("setupScreen").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("dbStatus").textContent="متصل — "+storageLabel();
+ refreshAll();
+}
+
+function goPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(name).classList.add("active");
+ document.querySelectorAll(".menu button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ if(name==="reports")renderReports();
+ if(name==="create")renderClasses();
+ if(name==="absence")renderAbsence();
+ if(name==="settings")renderSettings();
+}
+const __menuToggle=document.getElementById("menuToggle");
+const __drawerBackdrop=document.getElementById("drawerBackdrop");
+const __asideEl=document.querySelector("aside");
+function __closeDrawer(){
+ if(__asideEl)__asideEl.classList.remove("open");
+ if(__drawerBackdrop)__drawerBackdrop.classList.remove("open");
+}
+function __openDrawer(){
+ if(__asideEl)__asideEl.classList.add("open");
+ if(__drawerBackdrop)__drawerBackdrop.classList.add("open");
+}
+if(__menuToggle){
+ __menuToggle.onclick=()=>{
+  if(__asideEl&&__asideEl.classList.contains("open"))__closeDrawer();
+  else __openDrawer();
+ };
+}
+if(__drawerBackdrop){
+ __drawerBackdrop.onclick=__closeDrawer;
+}
+document.querySelectorAll(".menu button").forEach(b=>b.onclick=()=>{
+ goPage(b.dataset.page);
+ __closeDrawer();
+});
+function backupObject(){
+ return {application:"ClassPulseManager",version:6.1,exportedAt:new Date().toISOString(),data};
+}
+$("createBackup").onclick=async()=>{
+ try{
+  if(!sqliteReady)throw new Error("پایگاه داده متصل نیست.");
+  const stamp=todayJalali().replace(/\//g,"-")+"-"+Date.now();
+  const file=await backupDirectoryHandle.getFileHandle("ClassPulse-"+stamp+".db",{create:true});
+  const writable=await file.createWritable();await writable.write(sqliteDatabase.export());await writable.close();
+  const json=JSON.stringify(backupObject(),null,2);
+  const jf=await backupDirectoryHandle.getFileHandle("ClassPulse-"+stamp+".json",{create:true});
+  const jw=await jf.createWritable();await jw.write(json);await jw.close();
+  $("backupInfo").textContent="پشتیبان SQLite و JSON در پوشه backup ذخیره شد.";
+  alert("پشتیبان با موفقیت تهیه شد.");
+ }catch(e){alert("تهیه پشتیبان انجام نشد: "+e.message);}
+}
+
+function downloadBackup(){
+ downloadBlob(new Blob(["\uFEFF"+JSON.stringify(backupObject(),null,2)],{type:"application/json;charset=utf-8"}),
+ "پشتیبان-سامانه-شاد-"+todayJalali().replace(/\//g,"-")+".json");
+}
+
+$("restoreButton").onclick=()=>$("restoreFile").click();
+$("restoreFile").onchange=async()=>{
+ const file=$("restoreFile").files[0];if(!file)return;
+ if(!confirm("اطلاعات فعلی با اطلاعات فایل پشتیبان جایگزین شود؟"))return;
+ try{
+  const obj=JSON.parse(await file.text()),restored=obj.data||obj;
+  if(!Array.isArray(restored.roster)||!Array.isArray(restored.reports))throw Error("ساختار فایل پشتیبان معتبر نیست.");
+  data=restored;await saveData();alert("اطلاعات با موفقیت بازیابی شد.");
+ }catch(e){alert("خطا در بازیابی: "+e.message)}
+ $("restoreFile").value="";
+};
+
+function classes(){
+ return [...new Set(data.roster.map(s=>String(s.className||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fa"));
+}
+function refreshAll(){
+ renderDashboard();renderStudents();renderClasses();renderReports();renderAbsence();renderSettings();
+}
+$("togglePastReportDays").onclick=()=>{const box=$("dailyReportsTrendChart");box.dataset.expanded=box.dataset.expanded!=="true"?"true":"false";renderDashboard()};
+let dashboardClassFilter="";
+$("dashboardClassSelect").onchange=()=>{dashboardClassFilter=$("dashboardClassSelect").value;renderDashboard()};
+$("sadeqiAboutTrigger").onclick=()=>$("sadeqiAboutModal").classList.remove("hidden");
+$("closeSadeqiAbout").onclick=()=>$("sadeqiAboutModal").classList.add("hidden");
+$("sadeqiAboutModal").addEventListener("click",e=>{if(e.target.id==="sadeqiAboutModal")$("sadeqiAboutModal").classList.add("hidden")});
+function renderDashboard(){
+ const cls=classes();
+ const picker=$("dashboardClassSelect");
+ if(picker){const previous=dashboardClassFilter;picker.innerHTML='<option value="">گزارش میانگین مدرسه</option>'+cls.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");dashboardClassFilter=cls.includes(previous)?previous:"";picker.value=dashboardClassFilter;}
+ const selected=dashboardClassFilter;
+ const selectedRoster=selected?data.roster.filter(s=>String(s.className||"").trim()===selected):data.roster;
+ $("statStudents").textContent=faNumber(selectedRoster.length);
+ $("statClasses").textContent=faNumber(cls.length);
+ const expanded=$("dailyReportsTrendChart").dataset.expanded==="true";
+ const trendDays=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);trendDays.push(gregorianToJalali(d));}
+ const statusDays=[];const statusDayCount=selected?(expanded?14:7):(expanded?7:1);
+ for(let i=0;i<statusDayCount;i++){const d=new Date();d.setDate(d.getDate()-i);statusDays.push(gregorianToJalali(d));}
+ const relevantReports=data.reports.filter(r=>!selected||r.className===selected);
+ const daily=trendDays.map(day=>{const reports=relevantReports.filter(r=>r.date===day);return {day,absent:reports.reduce((n,r)=>n+(r.absent?.length||0),0),inactive:reports.reduce((n,r)=>n+(r.inactive?.length||0),0),homework:reports.reduce((n,r)=>n+(r.homeworkUnsent?.length||0),0)}});
+ const maxStatus=Math.max(1,...daily.flatMap(x=>[x.absent,x.inactive,x.homework]));
+ const chartW=760,chartH=270,plotL=42,plotR=18,plotT=18,plotB=38,plotW=chartW-plotL-plotR,plotH=chartH-plotT-plotB;const chartMax=Math.max(5,Math.ceil(maxStatus/5)*5);const series=[{key:"absent",color:"#ef4444"},{key:"inactive",color:"#0878c9"},{key:"homework",color:"#159b5c"}];const xAt=i=>plotL+(daily.length<2?plotW/2:i*plotW/(daily.length-1));const yAt=v=>plotT+plotH-(v/chartMax)*plotH;let svg=`<svg class="trend-svg" viewBox="0 0 ${chartW} ${chartH}" role="img" aria-label="نمودار روند غیبت، عدم فعالیت و تکالیف در هفت روز اخیر">`;for(let tick=0;tick<=4;tick++){const val=Math.round(chartMax*tick/4),y=yAt(val);svg+=`<line x1="${plotL}" y1="${y}" x2="${chartW-plotR}" y2="${y}" stroke="#dce7ed" stroke-width="1"/><text x="${plotL-10}" y="${y+4}" text-anchor="end" font-size="11" fill="#526b79">${faNumber(val)}</text>`;}daily.forEach((d,i)=>{svg+=`<text x="${xAt(i)}" y="${chartH-10}" text-anchor="middle" font-size="11" fill="#25475a">${escapeHTML(d.day.slice(5))}</text>`});series.forEach(ser=>{const pts=daily.map((d,i)=>`${xAt(i)},${yAt(d[ser.key])}`).join(" ");svg+=`<polyline points="${pts}" fill="none" stroke="${ser.color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;daily.forEach((d,i)=>{svg+=`<circle cx="${xAt(i)}" cy="${yAt(d[ser.key])}" r="5.5" fill="${ser.color}" stroke="#fff" stroke-width="2"><title>${faNumber(d[ser.key])}</title></circle>`})});svg+='</svg>';$("reportsTrendChart").innerHTML=svg;
+ const dailyTitle=$("dailyReportsTitle");if(dailyTitle)dailyTitle.textContent=selected?`وضعیت دریافت گزارش کلاس: ${selected} در ۷ روز اخیر`:"وضعیت دریافت گزارش کلاس‌ها در ۷ روز اخیر";
+ const dailyBox=$("dailyReportsTrendChart");dailyBox.classList.toggle("selected-class-days",!!selected);const gradeWordOrder={"اول":1,"دوم":2,"سوم":3,"چهارم":4,"پنجم":5,"ششم":6,"هفتم":7,"هشتم":8,"نهم":9,"دهم":10,"یازدهم":11,"دوازدهم":12};const displayCls=[...cls].sort((a,b)=>{const key=c=>{const t=String(c).trim().split(/\s+/);const faNum=s=>{const n=parseInt(String(s||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)),10);return isNaN(n)?null:n;};return {g:gradeWordOrder[t[0]]??faNum(t[0])??999,n:faNum(t[1])??999};};const ka=key(a),kb=key(b);return ka.g-kb.g||ka.n-kb.n||a.localeCompare(b,"fa");});
+ dailyBox.innerHTML=statusDays.map(day=>{const reports=relevantReports.filter(r=>r.date===day);if(selected){const done=reports.length>0;return `<div class="daily-class-row single-class ${done?'is-done':''}"><strong>${escapeHTML(dateFa(day))}</strong><div class="daily-class-pills"><i class="daily-class-check ${done?'done':''}">${done?'✓':''}</i></div></div>`;}const done=new Set(reports.map(r=>r.className));return `<div class="daily-class-row"><strong>${escapeHTML(dateFa(day))}</strong><div class="daily-class-pills">${displayCls.length?displayCls.map(c=>`<span class="daily-class-pill ${done.has(c)?'is-done':'is-missing'}">${escapeHTML(c)}<i>${done.has(c)?'✓':' '}</i></span>`).join(''):'<small>کلاسی ثبت نشده است</small>'}</div><small class="daily-total">${faNumber(reports.length)} گزارش</small></div>`}).join("");
+ const expandButton=$("togglePastReportDays");if(expandButton){expandButton.textContent=expanded?"−":"+";expandButton.setAttribute("aria-expanded",String(expanded));}
+ const statuses=relevantReports.flatMap(r=>getReportStudentStatuses(r)),total=statuses.length;
+ const pie=(label,yes,color)=>`<div class="pie-item"><div class="pie-ring" style="--pct:${total?Math.round(yes/total*100):0}%;--pie:${color}"><span>${total?Math.round(yes/total*100):0}%</span></div><strong>${label}</strong><small>موفق: ${faNumber(yes)} | نیازمند پیگیری: ${faNumber(total-yes)}</small></div>`;
+ $("dashboardPieCharts").innerHTML=total?pie("حضور",statuses.filter(x=>x.present).length,"#15966b")+pie("فعالیت",statuses.filter(x=>x.active).length,"#1686ad")+pie("ارسال تکالیف",statuses.filter(x=>x.homework).length,"#8b70c9"):'<div class="empty">برای نمایش نمودارها هنوز گزارش دارای جزئیات ثبت نشده است.</div>';
+}
+window.openReportDetails=id=>{const r=data.reports.find(x=>x.id===id);if(!r)return;const rows=getReportStudentStatuses(r);$("recentDetailTitle").textContent="جزئیات گزارش — "+r.className+" — "+dateFa(r.date);$("recentDetailBody").innerHTML=rows.length?`<div class="table-wrap"><table><thead><tr><th>نام دانش‌آموز</th><th>حضور</th><th>فعالیت</th><th>تکالیف</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${escapeHTML(x.name||'—')}</td><td class="${x.present?'status-ok':'status-no'}">${x.present?'✓':'✕'}</td><td class="${x.active?'status-ok':'status-no'}">${x.active?'✓':'✕'}</td><td class="${x.homework?'status-ok':'status-no'}">${x.homework?'✓':'✕'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">جزئیات اسامی در این گزارش موجود نیست.</div>';$("recentReportDetail").classList.remove("hidden")};
+window.closeRecentReportDetail=()=>$("recentReportDetail").classList.add("hidden");
+window.openRecentReportDetail=id=>openReportDetails(id);
+
+function gradeOf(className){
+ const value=String(className||"").trim();
+ return value.split(/[\s‌]+/)[0]||"نامشخص";
+}
+let studentClassFilterValue="";
+function normalizeStudentSearch(value){
+ return String(value||"").normalize("NFC").replace(/[\u064A\u0649]/g,"\u06CC").toLowerCase().trim();
+}
+function renderStudents(){
+ const q=normalizeStudentSearch($("studentSearch").value);
+ const cls=classes();
+ if(studentClassFilterValue&&!cls.includes(studentClassFilterValue))studentClassFilterValue="";
+ const list=data.roster.filter(s=>normalizeStudentSearch(s.name).includes(q)&&(!studentClassFilterValue||s.className===studentClassFilterValue));
+ const classOptions='<option value="">همه کلاس‌ها</option>'+cls.map(x=>`<option value="${escapeHTML(x)}" ${studentClassFilterValue===x?"selected":""}>${escapeHTML(x)}</option>`).join("");
+ $("studentTable").innerHTML=list.length?`<div class="table-wrap"><table><tr><th>نام دانش‌آموز</th><th>کلاس <details class="class-filter-menu"><summary title="فیلتر کلاس" aria-label="فیلتر کلاس"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12L9.5 8v4l-3 1V8L2 3z"/></svg></summary><select id="studentClassFilter">${classOptions}</select></details></th><th>عملیات</th></tr>${list.map(s=>`<tr><td>${escapeHTML(s.name)}</td><td>${escapeHTML(s.className)}</td><td><div class="student-actions"><button class="btn-light" onclick="openStudentStatus('${s.id}')">گزارش وضعیت</button><button class="btn-red" onclick="deleteStudent('${s.id}')">حذف</button></div></td></tr>`).join("")}</table></div>`:`<div class="table-wrap"><table><tr><th>نام دانش‌آموز</th><th>کلاس <details class="class-filter-menu"><summary title="فیلتر کلاس" aria-label="فیلتر کلاس"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12L9.5 8v4l-3 1V8L2 3z"/></svg></summary><select id="studentClassFilter">${classOptions}</select></details></th><th>عملیات</th></tr></table><div class="empty">دانش‌آموزی یافت نشد.</div></div>`;
+ const filter=$("studentClassFilter");
+ if(filter)filter.onchange=()=>{studentClassFilterValue=filter.value;renderStudents()};
+}
+$("studentSearch").oninput=renderStudents;
+window.deleteStudent=async id=>{
+ if(!confirm("این دانش‌آموز حذف شود؟"))return;
+ data.roster=data.roster.filter(s=>s.id!==id);await saveData();
+};
+$("clearStudents").onclick=async()=>{
+ if(!confirm("تمام فهرست دانش‌آموزان حذف شود؟"))return;
+ data.roster=[];await saveData();
+};
+
+
+let activeStudentForStatus=null;
+function getReportStudentStatuses(report){
+ if(Array.isArray(report.studentStatuses)&&report.studentStatuses.length)return report.studentStatuses;
+ return parseStudentStatusLines(report.raw||"");
+}
+function renderStudentStatus(){
+ const student=activeStudentForStatus;
+ if(!student)return;
+ const from=datePickers.studentFrom?.get()||"",to=datePickers.studentTo?.get()||"";
+ const reports=data.reports.filter(r=>r.className===student.className&&(!from||r.date>=from)&&(!to||r.date<=to))
+  .sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+ const records=[];
+ reports.forEach(r=>{
+  const found=getReportStudentStatuses(r).find(x=>x.name===student.name);
+  if(found)records.push({date:r.date,...found});
+ });
+ $("studentStatusHistory").innerHTML=records.length?`<div class="table-wrap"><table class="student-status-table"><tr><th>تاریخ</th><th>حضور</th><th>فعالیت</th><th>ارسال تکالیف</th></tr>${records.map(r=>`<tr><td>${escapeHTML(dateFa(r.date))}</td><td class="${r.present?'status-ok':'status-no'}">${r.present?'✓':'✕'}</td><td class="${r.active?'status-ok':'status-no'}">${r.active?'✓':'✕'}</td><td class="${r.homework?'status-ok':'status-no'}">${r.homework?'✓':'✕'}</td></tr>`).join("")}</table></div>`:`<div class="empty">برای این دانش‌آموز در محدوده انتخاب‌شده گزارشی دارای وضعیت جزئی ثبت نشده است.</div>`;
+ const absent=records.filter(r=>!r.present).length;
+ const inactive=records.filter(r=>!r.active).length;
+ const homework=records.filter(r=>!r.homework).length;
+ $("studentStatusSummary").innerHTML=`<div class="status-summary">
+  <div class="stat"><strong>${faNumber(absent)}</strong><span>تعداد غیبت‌ها</span></div>
+  <div class="stat"><strong>${faNumber(inactive)}</strong><span>عدم فعالیت</span></div>
+  <div class="stat"><strong>${faNumber(homework)}</strong><span>عدم انجام تکالیف</span></div>
+ </div>
+ <div class="chart-bars">${[
+  ["غیبت",absent],["عدم فعالیت",inactive],["عدم انجام تکالیف",homework]
+ ].map(([label,value],i)=>`<div class="chart-line"><span>${label}</span><div class="bar-track"><div class="bar-fill ${i===1?'alt':''}" style="width:${records.length?value/records.length*100:0}%"></div></div><b>${faNumber(value)}</b></div>`).join("")}</div>
+ <div class="muted">تعداد گزارش‌های دارای وضعیت: ${faNumber(records.length)}</div>`;
+}
+window.openStudentStatus=id=>{
+ const student=data.roster.find(x=>x.id===id);
+ if(!student)return;
+ activeStudentForStatus=student;
+ $("studentStatusTitle").textContent="گزارش وضعیت عملکرد — "+student.name;
+ datePickers.studentFrom.set("");datePickers.studentTo.set("");
+ $("studentStatusModal").classList.remove("hidden");
+ renderStudentStatus();
+};
+$("closeStudentStatus").onclick=()=>$("studentStatusModal").classList.add("hidden");
+$("studentStatusModal").addEventListener("click",e=>{if(e.target.id==="studentStatusModal")$("studentStatusModal").classList.add("hidden")});
+$("filterStudentStatus").onclick=renderStudentStatus;
+
+async function renderClasses(){
+ const cs=classes();
+ $("absenceClass").innerHTML='<option value="">همه کلاس‌ها</option>'+cs.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+ const checkedValues=new Set([...document.querySelectorAll(".classCheck:checked")].map(el=>el.value));
+ document.querySelectorAll(".teacher-input").forEach(el=>classTeacherNames[el.dataset.class]=el.value);
+ const packageMap=new Map();
+ if(databaseDirectoryHandle){
+  try{
+   let permission=await databaseDirectoryHandle.queryPermission({mode:"readwrite"});
+   if(permission!=="granted")permission=await databaseDirectoryHandle.requestPermission({mode:"readwrite"});
+   if(permission==="granted"){
+    classDirectoryHandle=await databaseDirectoryHandle.getDirectoryHandle("کلاس ها",{create:true});
+    await metaPut(classDirectoryHandle,CLASS_DIR_HANDLE_KEY);
+    for await(const [name,handle] of classDirectoryHandle.entries())if(handle.kind==="file"&&/\.class$/i.test(name))packageMap.set(normalizeClassName(name.replace(/\.class$/i,"")),name);
+   }
+  }catch(err){console.warn("Class package index:",err);}
+ }
+ const folderName=databaseDirectoryHandle?.name||data.folderName||"ClassPulse-Database";
+ $("classList").innerHTML=cs.length?cs.map(c=>{
+  const count=data.roster.filter(st=>String(st.className||"").trim()===c).length;
+  const existing=packageMap.get(normalizeClassName(c));
+  if(existing){
+   const teacher=String(classTeacherNames[c]||"").trim()||"ثبت نشده";
+   const locationText=`${folderName}\\کلاس ها\\${existing}`;
+   return `<div class="class-item package-ready" data-package-class="${escapeHTML(c)}">
+    <div class="package-ready-heading"><strong>${escapeHTML(c)}</strong><small>(${faNumber(count)} دانش‌آموز — نام معلم: ${escapeHTML(teacher)})</small></div>
+    <div class="package-ready-actions">
+     <button type="button" class="btn-light" data-package-action="download" data-package-file="${escapeHTML(existing)}">دریافت فایل</button>
+     <button type="button" class="btn-green" data-package-action="share" data-package-file="${escapeHTML(existing)}">اشتراک</button>
+     <button type="button" class="btn-red" data-package-action="delete" data-package-file="${escapeHTML(existing)}">حذف</button>
+    </div>
+    <div class="package-ready-path"><span>در صورت مشکل در اشتراک‌گذاری فایل، به این مسیر مراجعه نمایید:</span><b dir="ltr">${escapeHTML(locationText)}</b></div>
+   </div>`;
+  }
+  const fields=`<div class="class-secret-field"><label>رمز اختصاصی کلاس (حداقل ۵ کاراکتر)</label><input class="class-password-input" type="password" minlength="5" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-class="${escapeHTML(c)}" placeholder="رمز را وارد کنید" value="${escapeHTML(classPasswords[c]||"")}"></div><div class="class-teacher-field"><label>نام معلم</label><input class="teacher-input" data-class="${escapeHTML(c)}" placeholder="نام معلم" value="${escapeHTML(classTeacherNames[c]||"")}"></div>`;
+  return `<div class="class-item package-new"><input type="checkbox" class="classCheck" value="${escapeHTML(c)}" ${checkedValues.has(c)?"checked":""}><span class="package-new-name"><strong>${escapeHTML(c)}</strong> <small class="muted">(${faNumber(count)} دانش‌آموز)</small></span>${fields}</div>`;
+ }).join(""):'<div class="empty">ابتدا فهرست دانش‌آموزان را بارگذاری کنید.</div>';
+ document.querySelectorAll(".teacher-input").forEach(el=>{el.oninput=()=>classTeacherNames[el.dataset.class]=el.value;el.onchange=()=>saveData().catch(e=>console.warn(e));});
+ document.querySelectorAll(".class-password-input").forEach(el=>{el.oninput=()=>classPasswords[el.dataset.class]=el.value;});
+ document.querySelectorAll("[data-package-action]").forEach(btn=>btn.onclick=async()=>{
+  const fileName=btn.dataset.packageFile,action=btn.dataset.packageAction;
+  try{
+   if(!classDirectoryHandle)throw new Error("پوشه کلاس‌ها متصل نیست.");
+   if(action==="delete"){
+    if(!confirm(`فایل «${fileName}» حذف شود؟`))return;
+    await classDirectoryHandle.removeEntry(fileName);
+    await renderClasses();
+    $("securePackageMessage").textContent="فایل بسته کلاس حذف شد.";
+    return;
+   }
+   const handle=await classDirectoryHandle.getFileHandle(fileName),file=await handle.getFile();
+   if(action==="download"){downloadBlob(file,fileName);return;}
+   if(action==="share"){
+    if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"فایل کلاس "+fileName.replace(/\.class$/i,""),text:"فایل رمزگذاری‌شده فهرست کلاس"});
+    else{downloadBlob(file,fileName);alert("اشتراک مستقیم فایل در این مرورگر پشتیبانی نمی‌شود؛ فایل دانلود شد تا آن را از پیام‌رسان ارسال کنید.");}
+   }
+  }catch(err){if(err.name!=="AbortError")alert("انجام عملیات ناموفق بود: "+err.message);}
+ });
+}
+
+$("selectAllClasses").onclick=()=>document.querySelectorAll(".classCheck").forEach(x=>x.checked=true);
+$("deselectClasses").onclick=()=>document.querySelectorAll(".classCheck").forEach(x=>x.checked=false);
+
+function parseCSV(text){
+ const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(x=>x.trim());
+ return lines.map(line=>{
+  const out=[];let cur="",quote=false;
+  for(let i=0;i<line.length;i++){
+   const ch=line[i];
+   if(ch==='"'&&line[i+1]==='"'&&quote){cur+='"';i++}
+   else if(ch==='"')quote=!quote;
+   else if((ch===","||ch===";"||ch==="\t")&&!quote){out.push(cur.trim());cur=""}
+   else cur+=ch;
+  }
+  out.push(cur.trim());return out;
+ });
+}
+function normalizeHeader(s){
+ return String(s||"").replace(/\s/g,"").replace(/ي/g,"ی").replace(/ك/g,"ک").toLowerCase();
+}
+function findColumn(headers,terms){
+ return headers.findIndex(h=>terms.some(t=>normalizeHeader(h).includes(normalizeHeader(t))));
+}
+async function importRows(rows){
+ if(!rows.length)throw Error("فایل فاقد اطلاعات است.");
+ const headers=rows[0].map(x=>String(x||""));
+ const normHeaders=headers.map(normalizeHeader);
+
+ let nameCol=-1,surnameCol=-1;
+ const combinedTerms=["نامونامخانوادگی","نامکامل","نامدانشآموز"];
+ for(let i=0;i<normHeaders.length;i++){
+  if(combinedTerms.some(t=>normHeaders[i].includes(normalizeHeader(t)))){nameCol=i;break;}
+ }
+ if(nameCol<0){
+  for(let i=0;i<normHeaders.length;i++){
+   if(normHeaders[i]==="نام"){nameCol=i;break;}
+  }
+  if(nameCol>=0){
+   for(let i=0;i<normHeaders.length;i++){
+    if(i!==nameCol&&(normHeaders[i].includes("خانوادگ")||normHeaders[i].includes("فامیل"))){surnameCol=i;break;}
+   }
+  }
+ }
+ if(nameCol<0)nameCol=findColumn(headers,["نامخانوادگی","نام"]);
+
+ let classCol=findColumn(headers,["کلاس"]);
+ if(classCol<0)classCol=findColumn(headers,["پایه"]);
+
+ let start=0;
+ if(nameCol>=0&&classCol>=0)start=1;else{
+  if(nameCol<0)nameCol=0;
+  if(classCol<0)classCol=(surnameCol>=0)?2:1;
+ }
+
+ const incoming=[];
+ for(let i=start;i<rows.length;i++){
+  let name;
+  if(surnameCol>=0){
+   const first=String(rows[i][nameCol]||"").trim();
+   const last=String(rows[i][surnameCol]||"").trim();
+   name=(first+" "+last).trim();
+  }else{
+   name=String(rows[i][nameCol]||"").trim();
+  }
+  const className=String(rows[i][classCol]||"").trim();
+  if(name&&className)incoming.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),name,className});
+ }
+ if(!incoming.length)throw Error("هیچ ردیف معتبر دانش‌آموزی پیدا نشد. ستون نام و کلاس را بررسی کنید.");
+ const normalizeStudentKey=value=>String(value||"").normalize("NFC").replace(/[\u064A\u0649]/g,"\u06CC").replace(/\u0643/g,"\u06A9").replace(/[\u200c\s]+/g," ").trim().toLowerCase();
+ const known=new Set(data.roster.map(x=>normalizeStudentKey(x.name)+"|"+normalizeStudentKey(x.className)));
+ const added=[],classCounts={};let duplicates=0;
+ for(const student of incoming){
+  const key=normalizeStudentKey(student.name)+"|"+normalizeStudentKey(student.className);
+  if(known.has(key)){duplicates++;continue;}
+  known.add(key);added.push(student);classCounts[student.className]=(classCounts[student.className]||0)+1;
+ }
+ if(added.length){data.roster.push(...added);await saveData();}
+ return {added:added.length,duplicates,byClass:classCounts};
+}
+$("importExcel").onclick=async()=>{
+ const file=$("excelFile").files[0];
+ if(!file){$("importMessage").textContent="ابتدا فایل را انتخاب کنید.";return}
+ try{
+  let rows;
+  if(file.name.toLowerCase().endsWith(".csv"))rows=parseCSV(await file.text());
+  else{
+   if(!window.SadeqiXlsxReader)throw Error("ماژول داخلی خواندن Excel بارگذاری نشده است. پوشه vendor را بررسی کنید.");
+   if(file.name.toLowerCase().endsWith(".xls"))throw Error("این نسخه فایل‌های XLSX و CSV را مستقیماً می‌خواند؛ فایل XLS قدیمی را ابتدا با Excel به XLSX ذخیره کنید.");
+   rows=await window.SadeqiXlsxReader.read(await file.arrayBuffer());
+  }
+  const result=await importRows(rows);
+  const classSummary=Object.entries(result.byClass).map(([name,count])=>`${name}: ${faNumber(count)} نفر`).join("، ")||"دانش‌آموز جدیدی اضافه نشد";
+  const message=`بارگذاری فهرست پایان یافت.\nدانش‌آموزان جدید: ${faNumber(result.added)} نفر\nکلاس‌ها: ${classSummary}\nموارد تکراری و از قبل موجود که بارگذاری نشدند: ${faNumber(result.duplicates)} نفر`;
+  $("importMessage").textContent=message.replace(/\n/g," | ");
+  alert(message);
+ }catch(e){$("importMessage").textContent="خطا: "+e.message}
+};
+$("downloadTemplate").onclick=()=>{
+ const csv="\uFEFFنام و نام خانوادگی,کلاس\nعلی احمدی,چهارم الف\nرضا محمدی,چهارم الف\nمریم رضایی,پنجم ب";
+ downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),"قالب-دانش‌آموزان.csv");
+};
+
+function utf8ToBase64(str){
+ const bytes=new TextEncoder().encode(str);let binary="";
+ bytes.forEach(b=>binary+=String.fromCharCode(b));
+ return btoa(binary);
+}
+
+function bytesToB64(bytes){let bin="";for(const b of bytes)bin+=String.fromCharCode(b);return btoa(bin);}
+function b64ToBytes(value){const bin=atob(value);return Uint8Array.from(bin,c=>c.charCodeAt(0));}
+async function encryptSadeqiPackage(format,payload,password){
+ if(!window.crypto?.subtle)throw new Error("رمزگذاری امن در این مرورگر در دسترس نیست؛ برنامه را از HTTPS یا localhost اجرا کنید.");
+ const enc=new TextEncoder(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const material=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveKey"]);
+ const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["encrypt"]);
+ const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(payload)));
+ return {format,version:1,kdf:"PBKDF2-SHA256",iterations:250000,cipher:"AES-256-GCM",salt:bytesToB64(salt),iv:bytesToB64(iv),data:bytesToB64(new Uint8Array(cipher))};
+}
+async function decryptSadeqiPackage(envelope,password,expected){
+ if(!envelope||!(envelope.format===expected||(expected==="ShadSchoolReport"&&envelope.format==="SadeqiSchoolReport")||(expected==="ShadSchoolClass"&&envelope.format==="SadeqiSchoolClass"))||envelope.version!==1||envelope.kdf!=="PBKDF2-SHA256"||envelope.cipher!=="AES-256-GCM")throw new Error("ساختار فایل یا نسخه بسته معتبر نیست.");
+ const enc=new TextEncoder(),material=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveKey"]);
+ const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64ToBytes(envelope.salt),iterations:envelope.iterations,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["decrypt"]);
+ const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64ToBytes(envelope.iv)},key,b64ToBytes(envelope.data));
+ return JSON.parse(new TextDecoder().decode(plain));
+}
+function saveJsonPackage(obj,name){downloadBlob(new Blob([JSON.stringify(obj)],{type:"application/vnd.sadeqischool.package+json"}),name);}
+
+function normalizeClassName(value){
+ return String(value??"")
+  .normalize("NFC")
+  .replace(/ي/g,"ی")
+  .replace(/ك/g,"ک")
+  .replace(/[\u200c\u200f\u200e]/g,"")
+  .replace(/\s+/g,"")
+  .trim();
+}
+
+$("makeSecurePackages").onclick=async()=>{
+ const chosen=[...document.querySelectorAll(".classCheck:checked")].map(x=>x.value);
+ const btn=$("makeSecurePackages"),msg=$("securePackageMessage");
+ if(!chosen.length){msg.textContent="خطا: کلاس‌های موردنظر را انتخاب کنید.";alert("لطفاً کلاس‌های موردنظر را انتخاب کنید.");return;}
+ if(!databaseDirectoryHandle){msg.textContent="خطا: مسیر پایگاه داده متصل نیست.";alert("ابتدا پایگاه داده را متصل کنید.");return;}
+ let madeNames=[],skipped=[];
+ try{
+  const perm=await databaseDirectoryHandle.requestPermission({mode:"readwrite"});
+  if(perm!=="granted")throw Error("مجوز دسترسی به پوشه داده صادر نشد.");
+  classDirectoryHandle=await databaseDirectoryHandle.getDirectoryHandle("کلاس ها",{create:true});
+  await metaPut(classDirectoryHandle,CLASS_DIR_HANDLE_KEY);
+  const existingNames=new Set();
+  for await(const [name,handle] of classDirectoryHandle.entries())if(handle.kind==="file"&&/\.class$/i.test(name))existingNames.add(normalizeClassName(name.replace(/\.class$/i,"")));
+  const toCreate=chosen.filter(c=>!existingNames.has(normalizeClassName(c)));
+  if(!toCreate.length){msg.textContent="برای تمام کلاس‌های انتخاب‌شده فایل وجود دارد؛ فایل جدیدی ساخته نشد.";alert("برای تمام کلاس‌های انتخاب‌شده قبلاً فایل ساخته شده است.");await renderClasses();return;}
+  let invalid=toCreate.find(c=>String(classPasswords[c]||"").trim().length<5);
+  if(invalid){msg.textContent=`خطا: رمز اختصاصی کلاس «${invalid}» باید حداقل ۵ کاراکتر باشد.`;const field=[...document.querySelectorAll(".class-password-input")].find(x=>x.dataset.class===invalid);field?.focus();alert(`رمز اختصاصی کلاس «${invalid}» باید حداقل ۵ کاراکتر باشد. رمز را وارد کنید.`);return;}
+  btn.disabled=true;msg.textContent="لطفاً منتظر بمانید؛ فایل کلاس‌های انتخاب‌شده در حال ساخته‌شدن است...";
+  for(const className of toCreate){
+   const normalized=normalizeClassName(className),students=data.roster.filter(st=>normalizeClassName(st.className)===normalized).map(st=>({name:String(st.name||"").trim()})).filter(st=>st.name);
+   if(!students.length){skipped.push(className);continue;}
+   const ti=[...document.querySelectorAll(".teacher-input")].find(el=>el.dataset.class===className),teacher=(ti?.value||classTeacherNames[className]||"").trim(),password=(classPasswords[className]||"").trim();
+   const envelope=await encryptSadeqiPackage("ShadSchoolClass",{className,teacher,students,createdAt:new Date().toISOString(),school:"دبستان شهید عادل فرزانه"},password);
+   const safe=className.replace(/[\\/:*?"<>|]/g,"-").trim(),fileName=safe+".class",blob=new Blob([JSON.stringify(envelope)],{type:"application/vnd.shadschool.class+json"});
+   const h=await classDirectoryHandle.getFileHandle(fileName,{create:true}),w=await h.createWritable();await w.write(blob);await w.close();madeNames.push(fileName);
+  }
+  await saveData();await renderClasses();
+  const relativePath=(databaseDirectoryHandle.name||"ClassPulse-Database")+"\\کلاس ها\\";
+  const detail=madeNames.map(n=>n+" — "+relativePath+n).join("\n");
+  const result=(madeNames.length?`ساخت ${faNumber(madeNames.length)} فایل کلاس با موفقیت پایان یافت.\n${detail}`:"فایلی ساخته نشد.")+(skipped.length?"\nفهرست این کلاس‌ها خالی بود: "+skipped.join("، "):"");
+  msg.textContent=result;
+  alert(result);
+ }catch(e){msg.textContent="خطا در ساخت فایل کلاس‌ها: "+e.message;alert("ساخت فایل کلاس‌ها ناموفق بود: "+e.message);}finally{btn.disabled=false;}
+};
+
+$("importSecureReport").onclick=()=>$("secureReportFile").click();
+$("secureReportFile").onchange=async()=>{
+ const file=$("secureReportFile").files?.[0];if(!file)return;
+ try{
+  const password=prompt("رمز عبور بسته گزارش را وارد کنید:");if(password===null)return;
+  const envelope=JSON.parse(await file.text());
+  const report=await decryptSadeqiPackage(envelope,password,"ShadSchoolReport");
+  if(!report||!report.className||!jalaliValid(report.date)||!Array.isArray(report.studentStatuses))throw new Error("محتوای گزارش معتبر نیست.");
+  const absent=report.studentStatuses.filter(x=>!x.present).map(x=>x.name);
+  const inactive=report.studentStatuses.filter(x=>!x.active).map(x=>x.name);
+  const homeworkUnsent=report.studentStatuses.filter(x=>!x.homework).map(x=>x.name);
+  const raw=report.raw||"";
+  const normalized={id:Date.now()+"-"+Math.random(),className:report.className,date:report.date,absent,inactive,homeworkUnsent,studentStatuses:report.studentStatuses,total:report.studentStatuses.length,present:report.studentStatuses.filter(x=>x.present).length,active:report.studentStatuses.filter(x=>x.active).length,raw,createdAt:new Date().toISOString()};
+  const duplicate=data.reports.find(r=>r.className===normalized.className&&r.date===normalized.date);
+  if(duplicate){if(!confirm("برای این کلاس و تاریخ گزارش ثبت شده است. گزارش دریافتی جایگزین شود؟"))return;data.reports=data.reports.filter(r=>!(r.className===normalized.className&&r.date===normalized.date));}
+  data.reports.push(normalized);await saveData();$("secureReportMessage").textContent="گزارش رمزگشایی و با موفقیت در پایگاه داده ثبت شد.";
+ }catch(e){$("secureReportMessage").textContent="دریافت گزارش ناموفق بود: "+(e.name==="OperationError"?"رمز عبور اشتباه است یا فایل آسیب دیده است.":e.message);}
+ finally{$("secureReportFile").value="";}
+};
+
+function downloadBlob(blob,name){
+ const a=document.createElement("a"),url=URL.createObjectURL(blob);
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+
+function parseStudentStatusLines(raw){
+ const lines=String(raw||"").replace(/\r/g,"").split("\n");
+ const start=lines.findIndex(x=>x.includes("وضعیت هر دانش‌آموز"));
+ if(start<0)return [];
+ const result=[];
+ for(let i=start+1;i<lines.length;i++){
+  const line=lines[i].trim();
+  if(!line||/^حاضر\s*:/.test(line))break;
+  const m=line.match(/^(.+?)([✅❌])([✅❌])([✅❌])$/);
+  if(!m)continue;
+  result.push({name:m[1].trim(),present:m[2]==="✅",active:m[3]==="✅",homework:m[4]==="✅"});
+ }
+ return result;
+}
+function parseTeacherReport(text){
+ const lines=text.replace(/\r/g,"").split("\n");
+ const classLine=lines.find(x=>/کلاس\s*:/i.test(x))||"";
+ const dateMatch=classLine.match(/تاریخ\s*:\s*([0-9۰-۹٠-٩/.-]+)/);
+ const classMatch=classLine.match(/کلاس\s*:\s*(.*?)(?:\s*\|\s*تاریخ|$)/);
+ const date=dateMatch?toEnglish(dateMatch[1]).replace(/-/g,"/"):todayJalali();
+ const className=classMatch?classMatch[1].trim():"نامشخص";
+ const getSection=(title,next)=>{
+  const start=lines.findIndex(x=>x.includes(title));
+  if(start<0)return [];
+  let end=next?lines.findIndex((x,i)=>i>start&&x.includes(next)):-1;
+  if(end<0)end=lines.length;
+  return lines.slice(start+1,end)
+   .map(x=>x.replace(/^\s*\d+[.،\-]\s*/,"").trim())
+   .filter(x=>x&&x!=="موردی ثبت نشده است");
+ };
+ const count=regex=>{
+  const m=text.match(regex);
+  return m?parseInt(toEnglish(m[1]),10):null;
+ };
+ return {
+  id:Date.now()+"-"+Math.random(),
+  className,date,
+  absent:getSection("غایبان","دانش‌آموزان فاقد فعالیت"),
+  inactive:getSection("دانش‌آموزان فاقد فعالیت","تکالیف ارسال نشده دیروز"),
+  homeworkUnsent:getSection("تکالیف ارسال نشده دیروز",null),
+  studentStatuses:parseStudentStatusLines(text),
+  total:count(/تعداد دانش‌آموزان\s*:\s*([0-9۰-۹٠-٩]+)/),
+  present:count(/حاضر\s*:\s*([0-9۰-۹٠-٩]+)/),
+  active:count(/فعال\s*:\s*([0-9۰-۹٠-٩]+)/),
+  raw:text,
+  createdAt:new Date().toISOString()
+ };
+}
+$("readReport").onclick=async()=>{
+ const text=$("reportText").value.trim();
+ if(!text){$("reportMessage").textContent="متن گزارش را وارد کنید.";return;}
+ const report=parseTeacherReport(text);
+ if(report.className==="نامشخص"||!jalaliValid(report.date)){
+  $("reportMessage").textContent="ساختار گزارش یا تاریخ شمسی شناسایی نشد.";
+  return;
+ }
+ if(data.reports.some(r=>r.className===report.className&&r.date===report.date)){
+  if(!confirm("برای این کلاس و تاریخ قبلاً گزارشی ثبت شده است. گزارش جدید جایگزین شود؟"))return;
+  data.reports=data.reports.filter(r=>!(r.className===report.className&&r.date===report.date));
+ }
+ data.reports.push(report);
+ await saveData();
+ $("reportMessage").textContent="گزارش با موفقیت ثبت شد.";
+ alert("گزارش روز "+dateFa(report.date)+" کلاس «"+report.className+"» با موفقیت دریافت و ثبت شد.");
+ $("reportText").value="";
+};
+
+function renderReports(){
+ const list=data.reports.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ $("reportsTable").innerHTML=list.length?`<div class="table-wrap"><table><tr><th>کلاس</th><th>تاریخ</th><th>غایب</th><th>فاقد فعالیت</th><th>ارسال نکرده تکالیف دیروز</th><th>عملیات</th></tr>${list.map(r=>`<tr><td>${escapeHTML(r.className)}</td><td>${escapeHTML(dateFa(r.date))}</td><td>${faNumber(r.absent?.length||0)}</td><td>${faNumber(r.inactive?.length||0)}</td><td>${faNumber(r.homeworkUnsent?.length||0)}</td><td><div class="actions"><button onclick="openReportDetails('${r.id}')">جزئیات</button><button class="btn-red" onclick="deleteReport('${r.id}')">حذف</button></div></td></tr>`).join("")}</table></div>`:`<div class="empty">گزارشی ثبت نشده است.</div>`;
+}
+window.viewReport=id=>{
+ const r=data.reports.find(x=>x.id===id);
+ if(!r)return;
+ alert(r.raw||("کلاس: "+r.className+"\nتاریخ: "+r.date));
+};
+window.deleteReport=async id=>{
+ if(!confirm("این گزارش حذف شود؟"))return;
+ data.reports=data.reports.filter(r=>r.id!==id);
+ await saveData();
+};
+
+function renderAbsence(){
+ const from=datePickers.from.get(),to=datePickers.to.get(),cl=$("absenceClass").value;
+ const list=data.reports.filter(r=>
+  (!from||r.date>=from)&&(!to||r.date<=to)&&(!cl||r.className===cl)
+ );
+ const absentMap=new Map(),inactiveMap=new Map(),homeworkMap=new Map();
+ list.forEach(r=>{
+  (r.absent||[]).forEach(n=>absentMap.set(r.className+"|"+n,(absentMap.get(r.className+"|"+n)||0)+1));
+  (r.inactive||[]).forEach(n=>inactiveMap.set(r.className+"|"+n,(inactiveMap.get(r.className+"|"+n)||0)+1));
+  (r.homeworkUnsent||[]).forEach(n=>homeworkMap.set(r.className+"|"+n,(homeworkMap.get(r.className+"|"+n)||0)+1));
+ });
+ const makeTable=(title,map)=>{
+  const rows=[...map.entries()].sort((a,b)=>b[1]-a[1]);
+  return `<h3>${title}</h3>`+(rows.length?`<div class="table-wrap"><table><tr><th>نام دانش‌آموز</th><th>کلاس</th><th>تعداد دفعات</th></tr>${rows.map(([key,n])=>{const p=key.split("|");return `<tr><td>${escapeHTML(p[1])}</td><td>${escapeHTML(p[0])}</td><td>${faNumber(n)}</td></tr>`;}).join("")}</table></div>`:`<div class="empty">موردی ثبت نشده است.</div>`);
+ };
+ $("absenceResult").innerHTML=`<p class="muted">تعداد گزارش‌های بررسی‌شده: ${faNumber(list.length)}</p>${makeTable("فراوانی غیبت",absentMap)}<br>${makeTable("فراوانی عدم فعالیت",inactiveMap)}<br>${makeTable("فراوانی انجام‌ندادن تکالیف",homeworkMap)}`;
+}
+$("filterAbsence").onclick=renderAbsence;
+
+async function countBackupFiles(){
+ if(!databaseDirectoryHandle)return 0;
+ let count=0;
+ try{
+  for await(const [name] of databaseDirectoryHandle.entries()){
+   if((name.startsWith(BACKUP_FILE_PREFIX)||name.startsWith("ShadSchoolManager_Backup_")||name.startsWith("ClassPulse-")||name.startsWith("school-"))&&(name.endsWith(".json")||name.endsWith(".db")))count++;
+  }
+ }catch(e){}
+ return count;
+}
+async function renderSettings(){
+ $("databaseDetails").textContent=`محل ذخیره‌سازی: ${databaseDirectoryHandle?.name||"نامشخص"} / db / ClassPulse.db | دانش‌آموزان: ${faNumber(data.roster.length)} | گزارش‌ها: ${faNumber(data.reports.length)}`;
+ if($("outputFolderInfo"))$("outputFolderInfo").textContent=databaseDirectoryHandle
+  ?"پوشه‌های خروجی: «کلاس ها» و «خروجی اکسل» داخل پوشه انتخاب‌شده"
+  :"در این حالت فایل‌های خروجی تا اتصال پوشه به‌صورت دانلود دریافت می‌شوند.";
+ if(databaseDirectoryHandle){
+  try{
+   const permission=await databaseDirectoryHandle.queryPermission({mode:"readwrite"});
+   if($("backupFolderInfo"))$("backupFolderInfo").textContent=permission==="granted"?"پوشه خروجی متصل است.":"برای دسترسی مجدد باید اتصال را تأیید کنید.";
+  }catch(e){if($("backupFolderInfo"))$("backupFolderInfo").textContent="وضعیت دسترسی پوشه قابل بررسی نیست.";}
+ }else{
+  if($("backupFolderInfo"))$("backupFolderInfo").textContent="پوشه خروجی متصل نیست؛ فایل‌ها از طریق دانلود دریافت می‌شوند.";
+ }
+ const count=await countBackupFiles();
+ $("backupInfo").textContent=count?`تعداد فایل‌های پشتیبان موجود در پوشه: ${faNumber(count)}`:"هنوز فایل پشتیبان در پوشه انتخابی وجود ندارد.";
+}
+
+datePickers.from=createJalaliPicker("fromDateWrap","fromDate");
+datePickers.to=createJalaliPicker("toDateWrap","toDate");
+datePickers.studentFrom=createJalaliPicker("studentFromWrap","studentFrom");
+datePickers.studentTo=createJalaliPicker("studentToWrap","studentTo");
+
+initialize();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(err=>console.error("Service Worker:",err)));}
+</script>
+</body>
+</html>
