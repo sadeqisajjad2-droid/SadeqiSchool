@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12465b"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon-192.png"><title>ClassPulse | برنامه معلمان</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f9;color:#263746;font-family:Tahoma,Arial,sans-serif;padding:12px}
+.wrap{max-width:850px;margin:auto}
+header{background:linear-gradient(120deg,#12465b,#176b87);color:white;padding:18px;border-radius:12px;margin-bottom:14px}
+h1{font-family:Tahoma,Arial,sans-serif;font-size:clamp(9px,2.8vw,17px);font-weight:800;letter-spacing:-.5px;white-space:nowrap;margin:0 0 7px;line-height:1.8;text-shadow:0 2px 8px #001b2a55}
+.header-credit{display:block;font:10px/1.5 Arial,sans-serif;letter-spacing:.5px;opacity:.82;margin-bottom:3px}
+h2{font-size:16px;color:#12465b}
+.brand-heading{display:flex;align-items:center;gap:7px;white-space:normal;min-width:0}.brand-heading span{min-width:0}.brand-icon{display:block;width:28px;height:28px;max-width:28px;max-height:28px;object-fit:contain;flex:0 0 28px;border-radius:6px}
+
+.card{background:white;border:1px solid #dce4eb;border-radius:11px;padding:14px;margin-bottom:13px}
+input{padding:10px;border:1px solid #dce4eb;border-radius:8px;font:inherit;width:100%}
+label{font-size:12px;color:#64748b}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.teacher-datebox{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f4f7f9;border:1px solid #dce4eb;border-radius:9px;padding:8px}
+button{border:0;border-radius:8px;padding:10px 13px;background:#176b87;color:white;font:inherit;cursor:pointer;font-size:12px}
+.green{background:#16865b}.gray{background:#657788}.light{background:#e8f0f5;color:#12465b}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{padding:10px 6px;border-bottom:1px solid #e1e7ed;text-align:center}
+th{background:#edf3f7;color:#12465b;font-size:12px}
+td:first-child,th:first-child{text-align:right;width:40%;overflow-wrap:anywhere}
+.table{overflow:visible;max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:520px){body{padding:7px}.card{padding:9px}header{padding:12px}table{font-size:12px}th,td{padding:7px 2px}th:first-child,td:first-child{width:42%;overflow-wrap:anywhere}th:not(:first-child),td:not(:first-child){width:14.5%}input[type=checkbox]{width:20px;height:20px}th label{margin-top:2px}}
+input[type=checkbox]{width:19px;height:19px;accent-color:#16865b;vertical-align:middle}
+th label{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-weight:normal;color:#12465b}
+th label input{width:17px;height:17px}
+#date{cursor:pointer;background:#fff}
+.bulk{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.bulk button{font-size:12px;padding:8px}
+.hint,.muted{font-size:12px;line-height:2;color:#64748b}
+textarea{width:100%;min-height:190px;padding:10px;border:1px solid #dce4eb;border-radius:8px;font:13px Tahoma;line-height:2}
+.jalali-calendar{position:absolute;z-index:9999;background:white;border:1px solid #ddd;border-radius:10px;padding:10px;width:280px;box-shadow:0 5px 20px #0002;top:100%;right:0}
+.jhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.jgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.jgrid span{padding:6px 0;font-size:11px;color:#777}
+.jgrid button{padding:7px 2px;background:white;color:#333}
+.jgrid button.sel{background:#176b87;color:white}
+.jgrid button.today{border:1px solid #16865b}
+.empty{padding:20px;text-align:center;color:#64748b;font-size:13px}
+.hidden{display:none!important}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}.notice{background:#f1f7fa;padding:9px;border-radius:8px;font-size:11px;line-height:1.8}
+/* همان تم شیشه‌ای فرم معلم نسخه مرجع */
+body{background:radial-gradient(ellipse at 10% 5%,rgba(89,190,208,.18),transparent 38%),linear-gradient(135deg,#edf6fa,#e7eef8)}
+header{background:linear-gradient(115deg,rgba(13,65,91,.96),rgba(8,127,155,.91),rgba(48,142,171,.88));box-shadow:0 7px 24px rgba(10,65,92,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.card,.table-wrap{background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.82);box-shadow:0 8px 24px rgba(29,78,107,.075);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+input,select,textarea{background:rgba(255,255,255,.76);border:1px solid rgba(105,151,177,.35);box-shadow:inset 0 1px 2px rgba(31,75,101,.035)}
+input:focus,select:focus,textarea:focus{border-color:rgba(8,127,155,.72);box-shadow:0 0 0 3px rgba(8,127,155,.12)}
+button{background:linear-gradient(135deg,#087f9b,#269bb2);box-shadow:0 4px 11px rgba(8,111,143,.16)}
+button.green{background:linear-gradient(135deg,#16865b,#28a879)}button.gray{background:linear-gradient(135deg,#657788,#7f91a0)}button.light{background:linear-gradient(135deg,rgba(220,239,247,.95),rgba(235,246,250,.88));color:#15556c;border:1px solid rgba(75,145,173,.18);box-shadow:none}
+th{background:linear-gradient(110deg,rgba(218,237,245,.92),rgba(230,241,249,.9))}
+.jalali-calendar{background:rgba(248,253,255,.97);border:1px solid rgba(105,151,177,.32);box-shadow:0 12px 32px rgba(25,75,105,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.teacher-datebox>div{min-width:0}.teacher-datebox input{font-size:12px}.teacher-meta{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media(max-width:550px){body{padding:8px}.row{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding:11px 9px}h1{font-size:clamp(9px,2.5vw,12px);letter-spacing:-.5px;line-height:1.55}.brand-heading{display:flex;align-items:center;gap:5px;white-space:normal}.brand-icon{width:22px;height:22px;max-width:22px;max-height:22px;flex-basis:22px;border-radius:5px}.brand-heading span{min-width:0;overflow-wrap:anywhere}.header-credit{font-size:9px}.teacher-meta{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:7px}.teacher-datebox{gap:5px;padding:6px}.teacher-meta input{padding:8px 6px;font-size:12px}.teacher-meta label{font-size:10px}}
+
+.teacher-datebox{position:relative;z-index:10020}
+#reportCard{position:relative;z-index:20;overflow:visible}
+#rosterCard,#reportActionsCard{position:relative;z-index:1}
+.jalali-calendar{z-index:10050;max-height:min(70vh,420px);overflow:auto}
+.archive-row,.performance-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;margin:7px 0;border:1px solid #dceaf0;border-radius:10px;background:rgba(248,252,254,.9)}
+.archive-row small{display:block;color:#6b7f8a;font-size:10px;margin-top:4px}
+.performance-list{display:grid;gap:5px}.performance-row span{font-size:12px}
+.modal-overlay{position:fixed;inset:0;z-index:20000;background:rgba(12,35,48,.48);display:flex;align-items:center;justify-content:center;padding:12px}
+.modal-overlay.hidden{display:none!important}
+.modal-panel{width:min(680px,100%);max-height:85vh;overflow:auto;background:#fff;border-radius:14px;padding:13px;box-shadow:0 18px 55px #001b2a44}
+.modal-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:#12465b}
+.compact-status-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.compact-status-table th,.compact-status-table td{padding:7px 4px;text-align:center;font-size:11px;border-bottom:1px solid #e4edf1}
+.compact-status-table td:first-child,.compact-status-table th:first-child{text-align:right;width:46%}
+.compact-status-table .ok{color:#0b9660;font-weight:900}.compact-status-table .no{color:#d64a4a;font-weight:900}
+.performance-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.performance-summary div{background:#eef7fa;border-radius:9px;padding:9px;text-align:center}
+.performance-summary strong,.performance-summary small{display:block}.performance-summary strong{font-size:19px;color:#145b70}.performance-summary small{font-size:10px;color:#637d89}
+#reportCard,#rosterCard{scroll-margin-top:10px}
+@media(max-width:550px){
+ body{padding:6px}.wrap{width:100%}.card{padding:9px;margin-bottom:9px}
+ header{padding:11px 9px}header .actions{display:grid;grid-template-columns:1fr 1fr}
+ header .actions button{font-size:10px;padding:8px 4px;min-height:40px}
+ h1{white-space:normal;line-height:1.7;font-size:12px}
+ .teacher-meta{grid-template-columns:minmax(0,1fr);gap:7px}
+ .teacher-datebox{grid-template-columns:1fr 1fr}
+ .table{overflow-x:auto;overflow-y:visible}
+ table{min-width:560px;font-size:11px}
+ .modal-panel{padding:9px;max-height:90vh}
+ .compact-status-table{min-width:0}
+ .compact-status-table th,.compact-status-table td{font-size:10px;padding:6px 2px}
+ .performance-summary{grid-template-columns:repeat(2,1fr)}
+ textarea{min-height:150px}
+}
+
+.teacher-page-overlay{position:fixed;inset:0;z-index:15000;background:rgba(10,31,43,.62);display:flex;align-items:stretch;justify-content:center;padding:12px;overflow:auto}
+.teacher-page-overlay.hidden{display:none!important}
+.teacher-page-card{width:min(850px,100%);max-height:100%;overflow:auto;margin:auto;padding:14px;background:#fff;border-radius:16px;box-shadow:0 18px 60px #001b2a55}
+.teacher-page-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:#fff;padding:4px 0 10px;z-index:2;border-bottom:1px solid #e6eef1;margin-bottom:10px}
+.teacher-page-heading h2{margin:0;font-size:15px}
+.archive-edit-notice{border:1px solid #e6c46a;background:#fff8df;color:#72510b;font-weight:800;padding:10px 12px;border-radius:10px;margin-bottom:10px}
+@media(max-width:550px){.teacher-page-overlay{padding:5px}.teacher-page-card{padding:9px;border-radius:12px}.teacher-page-heading h2{font-size:13px}}
+
+/* Reference-matched teacher composition */
+.wrap{max-width:1000px}
+.teacher-header{padding:10px 14px 9px;margin-bottom:10px;border-radius:0 0 10px 10px}
+.teacher-header-top{display:flex;direction:rtl;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.teacher-header-top .brand-heading{flex:1;min-width:0;white-space:normal;gap:7px}
+.teacher-header-top .brand-heading span{white-space:normal;line-height:1.5}
+.teacher-header-top .brand-icon{width:32px;height:32px;max-width:32px;max-height:32px;flex:0 0 32px}
+.teacher-header-top .header-credit{margin:0;white-space:nowrap;flex:0 0 auto;font-size:10px}
+.teacher-header-context{display:flex;direction:rtl;align-items:center;justify-content:flex-start;gap:24px;margin-top:4px;min-height:26px}
+.teacher-header-context #headerClass{font-size:14px;font-weight:700;white-space:nowrap}
+.teacher-header-context h2{margin:0;color:#fff;font-size:18px;font-weight:800;white-space:nowrap}
+.teacher-meta{direction:rtl;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:10px}
+.teacher-datebox{grid-column:1;grid-row:1;grid-template-columns:1fr 1fr}
+.teacher-meta>div:last-child{grid-column:2;grid-row:1}
+#reportCard{padding:12px 16px}
+#reportActionsCard #teacherHeaderActions{margin:0 0 10px;display:flex}
+#reportActionsCard #teacherHeaderActions.hidden{display:none!important}
+@media(max-width:650px){
+ body{padding:6px}.wrap{max-width:100%;width:100%}
+ .teacher-header{padding:9px 8px;margin-bottom:8px}
+ .teacher-header-top{gap:5px;align-items:flex-start}
+ .teacher-header-top .brand-heading{gap:4px;font-size:11px;line-height:1.4}
+ .teacher-header-top .brand-icon{width:25px;height:25px;max-width:25px;max-height:25px;flex-basis:25px}
+ .teacher-header-top .header-credit{font-size:8px;letter-spacing:0}
+ .teacher-header-context{gap:12px;flex-wrap:wrap;margin-top:5px}
+ .teacher-header-context #headerClass{font-size:11px}
+ .teacher-header-context h2{font-size:13px}
+ .teacher-meta{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6px}
+ .teacher-datebox{grid-column:1;grid-row:1;grid-template-columns:1fr 1fr}
+ .teacher-meta>div:last-child{grid-column:2;grid-row:1}
+ #reportCard{padding:8px}
+ #reportActionsCard #teacherHeaderActions{display:grid;grid-template-columns:1fr 1fr}
+ #reportActionsCard #teacherHeaderActions button{font-size:10px;padding:7px 4px}
+}
+.teacher-top-row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:10px;align-items:stretch;direction:rtl}.teacher-top-row #teacherHeaderActions{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:stretch}.teacher-top-row #teacherHeaderActions.hidden{display:none!important}.teacher-top-row #teacherHeaderActions button{height:100%;min-height:44px}@media(max-width:650px){.teacher-top-row{grid-template-columns:1fr}.teacher-top-row #teacherHeaderActions button{font-size:10px;padding:7px 4px}}
+
+/* ClassPulse teacher visual refresh — mobile-first styling only */
+:root{--primary:#087f9b;--dark:#10465b;--green:#15966b;--bg:#edf5f9;--border:#d9e7ee;--shadow:0 4px 15px rgba(16,70,91,.08)}
+body{background:linear-gradient(145deg,#f4fafc,#eaf4f8);font-family:Tahoma,Arial,sans-serif;color:#183247}
+.wrap{max-width:980px;padding:12px;margin:0 auto}
+.teacher-header{background:linear-gradient(110deg,#103f55,#087f9b);border-radius:16px;padding:15px 17px;box-shadow:0 5px 16px #10465b22;color:#fff}
+.teacher-header-top .brand-heading{font-size:14px;line-height:1.6}.teacher-header-top .brand-icon{width:36px;height:36px;flex-basis:36px}
+.teacher-header-context h2{font-size:18px}.teacher-header-context #headerClass{font-size:13px;color:#e0f3f5}
+.card{border:1px solid #dceaf0;border-radius:15px;box-shadow:0 4px 14px rgba(17,66,85,.07);padding:14px;background:#fff}
+.card h2{font-size:16px;color:#124b62}.muted,.hint{color:#718494;line-height:1.8}
+button{border-radius:10px;min-height:42px;font-weight:700}input,select,textarea{border-radius:10px;min-height:42px;border-color:#d3e2e9}
+.teacher-meta{gap:9px}.teacher-datebox input{font-size:13px;font-weight:700}
+#teacherHeaderActions button{font-size:12px;min-height:48px}
+#rosterCard .table{overflow-x:auto;border-radius:11px}#rosterCard table{min-width:520px;border-collapse:separate;border-spacing:0}
+#rosterCard th{background:#eaf3f7;color:#12465b;font-size:12px;position:sticky;top:0;z-index:1}
+#rosterCard td,#rosterCard th{padding:10px 7px;border-bottom:1px solid #e5edf1;text-align:center}
+#rosterCard td:first-child,#rosterCard th:first-child{text-align:right;min-width:145px}
+#rosterCard input[type=checkbox]{width:22px;height:22px;accent-color:#15966b;cursor:pointer}
+#makeReport{width:100%;min-height:49px;font-size:15px;background:linear-gradient(100deg,#11875f,#159f76)}
+#copyReport{min-height:43px}.teacher-page-card,.modal-panel{border-radius:16px}
+@media(max-width:600px){.wrap{padding:8px}.teacher-header{padding:12px;border-radius:13px}.teacher-header-top{align-items:flex-start;gap:8px}.teacher-header-top .brand-heading{font-size:11px;white-space:normal}.teacher-header-top .brand-icon{width:29px;height:29px;flex-basis:29px}.teacher-header-top .header-credit{font-size:8px;white-space:nowrap}.teacher-header-context{margin-top:8px;gap:5px}.teacher-header-context h2{font-size:15px}.card{padding:11px;margin:9px 0}.teacher-top-row{grid-template-columns:1fr;gap:8px}.teacher-meta{display:grid;grid-template-columns:1fr;gap:8px}.teacher-datebox{grid-template-columns:1fr 1fr;gap:7px}.teacher-top-row #teacherHeaderActions{grid-template-columns:1fr 1fr;gap:6px}.teacher-top-row #teacherHeaderActions button{font-size:10px;min-height:46px;padding:6px 4px}#rosterCard{padding:8px}#rosterCard table{min-width:490px}#rosterCard td,#rosterCard th{padding:9px 5px;font-size:11px}#rosterCard td:first-child,#rosterCard th:first-child{min-width:130px}#reportActionsCard textarea{min-height:150px}}
+
+</style></head><body><main class="wrap">
+<header class="teacher-header"><div class="teacher-header-top"><h1 class="brand-heading"><img class="brand-icon" src="./icon-192.png" alt="ClassPulse"><span>سامانه پایش و سنجش کلاس‌های غیرحضوری دبستان شهید عادل فرزانه | ClassPulse</span></h1><span class="header-credit">Designer &amp; Developer: s.sadeqi</span></div><div class="teacher-header-context"><div id="headerClass">برنامه معلمان ClassPulse</div><h2 id="reportHeading">ثبت گزارش روزانه</h2></div></header>
+<section class="card" id="importCard"><h2>دریافت یا بروزرسانی فایل کلاس</h2><p class="muted">فایل رمزگذاری‌شده کلاس با پسوند .class را انتخاب کنید. رمز عبور را جداگانه از مدیر دریافت کنید.</p><label>فایل بسته کلاس</label><input id="classFile" type="file" accept=".class,.clas,application/json"><label>رمز عبور بسته</label><input id="password" type="password" autocomplete="off" placeholder="رمز دریافتی از مدیر"><div class="actions"><button id="loadClass">بارگذاری فایل کلاس</button><button type="button" class="light hidden" id="cancelUpdate">انصراف</button></div><p id="loadMessage" class="muted"></p></section>
+<section class="card hidden" id="savedWelcome"><h2>کلاس ذخیره‌شده</h2><p id="savedClassInfo" class="muted">اطلاعات کلاس قبلی روی همین دستگاه ذخیره شده است.</p><div class="actions"><button type="button" class="green" id="showRoster">مشاهده لیست دانش‌آموزان</button><button type="button" class="light" id="updateRoster">بروزرسانی لیست دانش‌آموزان</button></div></section>
+<section class="card hidden" id="reportCard"><div id="archiveEditNotice" class="notice archive-edit-notice hidden"></div><span class="sr-only" id="classLabel"></span><span class="sr-only" id="teacherLabel"></span><div class="teacher-top-row"><div class="row teacher-meta"><div class="teacher-datebox"><div style="position:relative"><input id="date" readonly placeholder="انتخاب تاریخ" aria-label="تاریخ گزارش شمسی"><div id="cal" class="jalali-calendar hidden"><div class="jhead"><button id="prev" type="button">‹</button><b id="month"></b><button id="next" type="button">›</button></div><div class="jgrid" id="week"></div><div class="jgrid" id="days"></div><div style="display:flex;justify-content:space-between;margin-top:8px"><button id="today" type="button">امروز</button><button id="close" type="button">بستن</button></div></div></div><div><input id="weekday" readonly aria-label="روز هفته"></div></div><div><label>نام معلم</label><input id="teacher" autocomplete="off"></div></div><div class="actions hidden" id="teacherHeaderActions"><button class="light" type="button" id="openArchiveMenu">بایگانی گزارش‌های قبلی</button><button class="light" type="button" id="openClassPerformance">وضعیت کلی عملکرد دانش‌آموزان</button></div></div></section>
+<section class="card hidden" id="rosterCard"><div class="table"><table><thead><tr><th>نام دانش‌آموز</th><th>حاضر<br><label><input type="checkbox" id="allPresent"><span class="sr-only">همه حاضر</span></label></th><th>غایب<br><label><input type="checkbox" id="allAbsent"><span class="sr-only">همه غایب</span></label></th><th>فعالیت<br><label><input type="checkbox" id="allActive"><span class="sr-only">همه فعال</span></label></th><th>ارسال تکالیف دیروز<br><label><input type="checkbox" id="allHomework"><span class="sr-only">همه ارسال کرده</span></label></th></tr></thead><tbody id="students"></tbody></table></div><div id="studentMessage" class="empty hidden"></div></section>
+<section class="card hidden" id="reportActionsCard"><button class="green" type="button" id="makeReport">تهیه گزارش روزانه</button><p class="hint">پس از تهیه گزارش، متن را کپی کرده و در گروه شاد ارسال کنید و متن گزارش را برای مدیر ارسال کنید.</p><textarea id="result" placeholder="گزارش آماده‌شده در این قسمت نمایش داده می‌شود..."></textarea><div class="actions"><button type="button" id="copyReport">کپی متن</button></div><p id="reportMessage" class="muted"></p></section>
+<div class="teacher-page-overlay hidden" id="archiveCard" role="dialog" aria-modal="true"><section class="card teacher-page-card"><div class="teacher-page-heading"><h2>بایگانی گزارش‌های قبلی</h2><button type="button" class="light" id="closeArchivePage">بازگشت</button></div><div id="archiveList"></div></section></div>
+<div class="modal-overlay hidden" id="archiveDetailModal" role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-heading"><strong id="archiveDetailTitle">جزئیات گزارش</strong><button type="button" class="light" id="closeArchiveDetail">بستن</button></div><div id="archiveDetailBody"></div><div class="actions"><button type="button" class="green" id="editArchivedReport">ویرایش</button></div></div></div>
+<div class="teacher-page-overlay hidden" id="performanceCard" role="dialog" aria-modal="true"><section class="card teacher-page-card"><div class="teacher-page-heading"><h2>وضعیت کلی عملکرد دانش‌آموزان</h2><button type="button" class="light" id="closePerformancePage">بازگشت</button></div><div id="performanceList"></div></section></div>
+<div class="modal-overlay hidden" id="studentPerformanceModal" role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-heading"><strong id="studentPerformanceTitle">گزارش عملکرد دانش‌آموز</strong><button type="button" class="light" id="closeStudentPerformance">بستن</button></div><div id="studentPerformanceBody"></div></div></div>
+<footer class="muted" style="text-align:center;padding:12px">ClassPulse — گزارش‌های روزانه در بایگانی همین دستگاه نگهداری می‌شوند.</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);let config=null,students=[],lastReport=null;
+const STORAGE_KEY='ShadSchool_teacher_class_v2';
+const toFa=s=>String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);const toEn=s=>String(s).replace(/[۰-۹٠-٩]/g,d=>{let a='۰۱۲۳۴۵۶۷۸۹',b='٠١٢٣٤٥٦٧٨٩';return String(a.indexOf(d)>=0?a.indexOf(d):b.indexOf(d))});
+function todayJalali(){let p=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value;return `${g('year')}/${g('month').padStart(2,'0')}/${g('day').padStart(2,'0')}`}
+function pad(n){return String(n).padStart(2,'0')}
+function g2j(d){let p=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d),v=t=>p.find(x=>x.type===t).value;return `${v('year')}/${pad(v('month'))}/${pad(v('day'))}`}
+function parts(s){let p=toEn(s).replace(/-/g,'/').split('/').map(Number);return p.length===3&&p[0]&&p[1]>=1&&p[1]<=12&&p[2]>=1&&p[2]<=31?{y:p[0],m:p[1],d:p[2]}:null}
+function j2g(s){let p=parts(s);if(!p)return null;let target=p.y+'/'+pad(p.m)+'/'+pad(p.d),start=new Date(p.y+621,2,1);for(let i=-100;i<500;i++){let d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);if(g2j(d)===target)return d}return null}
+function validJalali(s){return !!j2g(toEn(s).replace(/-/g,'/'))}
+const months=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],weeks=['ش','ی','د','س','چ','پ','ج'];
+let selected=todayJalali(),current=parts(selected);
+function updateWeekday(){let d=j2g($('date').value);$('weekday').value=d?new Intl.DateTimeFormat('fa-IR',{weekday:'long'}).format(d):''}
+function applySelectedDate(s){const gd=j2g(s);const weekday=gd?new Intl.DateTimeFormat('fa-IR',{weekday:'long'}).format(gd):'';if(!confirm('می‌خواهید برای '+weekday+'، تاریخ '+toFa(s)+' گزارش تنظیم کنید؟'))return false;selected=s;$('date').value=s;current=parts(s);updateWeekday();document.querySelectorAll('#students input[type=checkbox]').forEach(x=>x.checked=false);syncMaster();$('result').value='';$('reportMessage').textContent='';lastReport=null;selectedArchivedReport=null;$('makeReport').textContent='تهیه گزارش روزانه';$('archiveEditNotice').classList.add('hidden');$('cal').classList.add('hidden');return true;}
+function renderCal(){if(!current)return;$('month').textContent=months[current.m-1]+' '+toFa(current.y);$('week').innerHTML=weeks.map(x=>'<span>'+x+'</span>').join('');let g=j2g(current.y+'/'+pad(current.m)+'/01');if(!g){$('days').innerHTML='';return}let offset=(g.getDay()+1)%7,html='';for(let i=0;i<42;i++){let d=new Date(g.getFullYear(),g.getMonth(),g.getDate()+i-offset),s=g2j(d),p=parts(s);if(!p)continue;let cls=[s===selected?'sel':'',s===todayJalali()?'today':''].join(' ');html+='<button type="button" data-date="'+s+'" class="'+cls+'" style="'+(p.m!==current.m?'opacity:.3':'')+'">'+toFa(p.d)+'</button>'}$('days').innerHTML=html;$('days').querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>applySelectedDate(b.dataset.date))}
+$('date').onclick=()=>{$('cal').classList.toggle('hidden');if(!$('cal').classList.contains('hidden'))renderCal()};$('prev').onclick=()=>{current.m--;if(current.m<1){current.m=12;current.y--}renderCal()};$('next').onclick=()=>{current.m++;if(current.m>12){current.m=1;current.y++}renderCal()};$('today').onclick=()=>{applySelectedDate(todayJalali());renderCal()};$('close').onclick=()=>$('cal').classList.add('hidden');
+function b64bytes(s){let b=atob(s);return Uint8Array.from(b,c=>c.charCodeAt(0))}function b64(bytes){let s='';bytes.forEach(x=>s+=String.fromCharCode(x));return btoa(s)}
+async function decryptPackage(e,password,expected){if(!e||!(e.format===expected||(expected==='ShadSchoolClass'&&e.format==='SadeqiSchoolClass'))||e.version!==1||e.kdf!=='PBKDF2-SHA256'||e.cipher!=='AES-256-GCM')throw Error('قالب بسته معتبر نیست.');let enc=new TextEncoder(),mat=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64bytes(e.salt),iterations:e.iterations,hash:'SHA-256'},mat,{name:'AES-GCM',length:256},false,['decrypt']),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64bytes(e.iv)},key,b64bytes(e.data));return JSON.parse(new TextDecoder().decode(plain))}
+async function encryptPackage(format,payload,password){let enc=new TextEncoder(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),mat=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},mat,{name:'AES-GCM',length:256},false,['encrypt']),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(payload)));return {format,version:1,kdf:'PBKDF2-SHA256',iterations:250000,cipher:'AES-256-GCM',salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(cipher))}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showSavedState(){if(!config||!config.className||!Array.isArray(config.students)||!config.students.length)return;$('teacherHeaderActions').classList.add('hidden');$('importCard').classList.add('hidden');$('savedWelcome').classList.remove('hidden');$('reportCard').classList.add('hidden');$('rosterCard').classList.add('hidden');$('reportActionsCard').classList.add('hidden');$('headerClass').textContent='کلاس: '+config.className;$('savedClassInfo').textContent='فایل کلاس «'+config.className+'» روی این دستگاه ذخیره شده است. برای نمایش فهرست، دکمه مشاهده لیست دانش‌آموزان را بزنید.'}
+function showTeacherForm(){if(!config||!config.className||!Array.isArray(config.students)||!config.students.length)return;$('teacherHeaderActions').classList.remove('hidden');students=(config.students||[]).map(x=>({name:String(x.name||'').trim()})).filter(x=>x.name);$('savedWelcome').classList.add('hidden');$('importCard').classList.add('hidden');$('classLabel').textContent='کلاس: '+config.className;$('teacherLabel').textContent=config.teacher?'معلم: '+config.teacher:'پنل معلم';$('teacher').value=config.teacher||'';$('reportCard').classList.remove('hidden');$('rosterCard').classList.remove('hidden');$('reportActionsCard').classList.remove('hidden');$('date').value=todayJalali();selected=$('date').value;current=parts(selected);updateWeekday();render();$('reportCard').scrollIntoView({behavior:'smooth',block:'start'})}
+function render(){const body=$('students'),message=$('studentMessage');body.innerHTML='';if(!students.length){message.classList.remove('hidden');message.textContent='فهرست دانش‌آموزی برای این کلاس در فایل ثبت نشده است. لطفاً فایل جدید را از مدیر دریافت کنید.';return}message.classList.add('hidden');body.innerHTML=students.map((s,i)=>'<tr data-index="'+i+'"><td>'+esc(s.name)+'</td><td><input type="checkbox" class="present"></td><td><input type="checkbox" class="absent"></td><td><input type="checkbox" class="active"></td><td><input type="checkbox" class="homework"></td></tr>').join('');const sync=()=>{let rows=[...body.querySelectorAll('tr')];$('allPresent').checked=rows.length>0&&rows.every(r=>r.querySelector('.present').checked);$('allAbsent').checked=rows.length>0&&rows.every(r=>r.querySelector('.absent').checked);$('allActive').checked=rows.length>0&&rows.every(r=>r.querySelector('.active').checked);$('allHomework').checked=rows.length>0&&rows.every(r=>r.querySelector('.homework').checked)};body.querySelectorAll('.present').forEach(el=>el.onchange=()=>{let r=el.closest('tr');if(el.checked)r.querySelector('.absent').checked=false;sync()});body.querySelectorAll('.absent').forEach(el=>el.onchange=()=>{let r=el.closest('tr');if(el.checked){r.querySelector('.present').checked=false;r.querySelector('.active').checked=false}sync()});body.querySelectorAll('.active').forEach(el=>el.onchange=()=>{if(el.checked){let r=el.closest('tr');r.querySelector('.absent').checked=false;r.querySelector('.present').checked=true}sync()});body.querySelectorAll('.homework').forEach(el=>el.onchange=sync);sync()}
+function bulkPresence(kind,v){document.querySelectorAll('#students tr').forEach(r=>{let p=r.querySelector('.present'),a=r.querySelector('.absent');if(kind==='present'){p.checked=v;if(v)a.checked=false}else{a.checked=v;if(v){p.checked=false;r.querySelector('.active').checked=false}}});syncMaster()}
+function bulkActivity(v){document.querySelectorAll('#students .active').forEach(x=>{x.checked=v;if(v){let r=x.closest('tr');r.querySelector('.absent').checked=false;r.querySelector('.present').checked=true}});syncMaster()}
+function bulkHomework(v){document.querySelectorAll('#students .homework').forEach(x=>x.checked=v);syncMaster()}
+function syncMaster(){let rows=[...document.querySelectorAll('#students tr')];if(!rows.length)return;$('allPresent').checked=rows.every(r=>r.querySelector('.present').checked);$('allAbsent').checked=rows.every(r=>r.querySelector('.absent').checked);$('allActive').checked=rows.every(r=>r.querySelector('.active').checked);$('allHomework').checked=rows.every(r=>r.querySelector('.homework').checked)}
+$('allPresent').onchange=e=>bulkPresence('present',e.target.checked);$('allAbsent').onchange=e=>bulkPresence('absent',e.target.checked);$('allActive').onchange=e=>bulkActivity(e.target.checked);$('allHomework').onchange=e=>bulkHomework(e.target.checked);
+function makeRaw(date,rows){let absent=rows.filter(x=>x.absent).map(x=>x.name),inactive=rows.filter(x=>!x.active).map(x=>x.name),hw=rows.filter(x=>!x.homework).map(x=>x.name),present=rows.length-absent.length,active=rows.filter(x=>x.active).length,home=rows.filter(x=>x.homework).length;let list=rows.map(x=>x.name+(x.present?'✅':'❌')+(x.active?'✅':'❌')+(x.homework?'✅':'❌')).join('\n'),section=(title,a)=>title+'\n'+(a.length?a.map((x,i)=>(i+1)+'. '+x).join('\n'):'موردی ثبت نشده است');return `ClassPulse | سامانه پایش و سنجش کلاس‌های غیرحضوری دبستان شهید عادل فرزانه\nکلاس: ${config.className} | تاریخ: ${date}\nتعداد دانش‌آموزان: ${rows.length}\nوضعیت هر دانش‌آموز (حضور، فعالیت، تکالیف دیروز):\n${list}\n\nحاضر: ${present} نفر | غایب: ${absent.length} نفر\nفعال: ${active} نفر | فاقد فعالیت: ${inactive.length} نفر\nتکالیف دیروز ارسال شده: ${home} نفر | ارسال نکرده: ${hw.length} نفر\n\n${section('غایبان',absent)}\n\n${section('دانش‌آموزان فاقد فعالیت',inactive)}\n\n${section('تکالیف ارسال نشده دیروز',hw)}`}
+function archiveKey(){return 'ShadSchool_teacher_archive_'+encodeURIComponent(config?.className||'unknown')}
+function readArchive(){try{return JSON.parse(localStorage.getItem(archiveKey())||'[]')}catch(e){return []}}
+function saveArchive(r){let a=readArchive().filter(x=>x.date!==r.date);a.push(r);a.sort((x,y)=>y.date.localeCompare(x.date));localStorage.setItem(archiveKey(),JSON.stringify(a));renderArchive()}
+let selectedArchivedReport=null;
+function renderArchive(){
+ if(!config)return;let a=readArchive();
+ $('archiveList').innerHTML=a.length?a.map((r,i)=>`<div class="archive-row"><div><strong>${esc(r.date)}</strong><small>${esc(r.className)} — ${r.studentStatuses?.length||0} دانش‌آموز</small></div><button type="button" class="light" data-archive-detail="${i}">جزئیات</button></div>`).join(''):'<p class="muted">هنوز گزارشی برای این کلاس در بایگانی ثبت نشده است.</p>';
+ $('archiveList').querySelectorAll('[data-archive-detail]').forEach(b=>b.onclick=()=>openArchiveDetails(+b.dataset.archiveDetail));
+}
+function reportRowsHtml(r){
+ const rows=r?.studentStatuses||[];
+ return rows.length?`<div class="table-wrap"><table class="compact-status-table"><thead><tr><th>نام دانش‌آموز</th><th>حضور</th><th>فعالیت</th><th>تکالیف</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.name||'—')}</td><td class="${x.present?'ok':'no'}">${x.present?'✓':'✕'}</td><td class="${x.active?'ok':'no'}">${x.active?'✓':'✕'}</td><td class="${x.homework?'ok':'no'}">${x.homework?'✓':'✕'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">جزئیات اسامی در این گزارش موجود نیست.</p>';
+}
+function openArchiveDetails(i){
+ const a=readArchive();selectedArchivedReport=a[i];if(!selectedArchivedReport)return;
+ $('archiveDetailTitle').textContent='جزئیات گزارش — '+selectedArchivedReport.date;
+ $('archiveDetailBody').innerHTML=reportRowsHtml(selectedArchivedReport);
+ $('archiveDetailModal').classList.remove('hidden');
+}
+$('closeArchiveDetail').onclick=()=>$('archiveDetailModal').classList.add('hidden');
+$('closeArchivePage').onclick=()=>{$('archiveCard').classList.add('hidden');$('archiveDetailModal').classList.add('hidden')};
+$('editArchivedReport').onclick=()=>{
+ const r=selectedArchivedReport;if(!r)return;
+ lastReport=r;showTeacherForm();$('date').value=r.date;selected=r.date;current=parts(selected);updateWeekday();
+ $('archiveEditNotice').textContent='گزارش تاریخ '+r.date+' برای ویرایش بارگذاری شده است.';
+ $('archiveEditNotice').classList.remove('hidden');
+ const savedRows=new Map((r.studentStatuses||[]).map(x=>[String(x.name||'').trim(),x]));
+ document.querySelectorAll('#students tr').forEach(tr=>{const name=students[Number(tr.dataset.index)]?.name;const x=savedRows.get(String(name||'').trim());if(!x)return;const present=typeof x.present==='boolean'?x.present:!x.absent;tr.querySelector('.present').checked=present;tr.querySelector('.absent').checked=!present;tr.querySelector('.active').checked=!!x.active;tr.querySelector('.homework').checked=!!x.homework;});
+ syncMaster();$('result').value='';$('reportMessage').textContent='وضعیت حضور، فعالیت و تکالیف دانش‌آموزان بارگذاری شد. پس از اصلاح، دکمه ویرایش گزارش را بزنید.';
+ $('makeReport').textContent='ویرایش گزارش روز: '+toFa(r.date);
+ $('archiveDetailModal').classList.add('hidden');$('archiveCard').classList.add('hidden');$('reportActionsCard').scrollIntoView({behavior:'smooth',block:'start'});
+};
+function renderPerformanceList(){
+ const names=[...new Set(students.map(s=>s.name))];
+ $('performanceList').innerHTML=names.length?`<div class="performance-list">${names.map((s,i)=>`<div class="performance-row"><span>${esc(s)}</span><button type="button" class="light" data-performance-index="${i}">گزارش عملکرد</button></div>`).join('')}</div>`:'<p class="muted">فهرست دانش‌آموزان در دسترس نیست.</p>';
+ $('performanceList').querySelectorAll('[data-performance-index]').forEach(b=>b.onclick=()=>openStudentPerformance(names[+b.dataset.performanceIndex]));
+}
+function openStudentPerformance(name){
+ const a=readArchive().slice().sort((x,y)=>x.date.localeCompare(y.date));
+ const rows=a.flatMap(r=>(r.studentStatuses||[]).filter(x=>x.name===name).map(x=>({date:r.date,...x})));
+ const count=rows.length,abs=rows.filter(x=>!x.present).length,inactive=rows.filter(x=>!x.active).length,hw=rows.filter(x=>!x.homework).length;
+ $('studentPerformanceTitle').textContent='گزارش عملکرد — '+name;
+ $('studentPerformanceBody').innerHTML=`<div class="performance-summary"><div><strong>${count}</strong><small>گزارش</small></div><div><strong>${abs}</strong><small>غیبت</small></div><div><strong>${inactive}</strong><small>عدم فعالیت</small></div><div><strong>${hw}</strong><small>عدم ارسال تکالیف</small></div></div>${rows.length?`<div class="table-wrap"><table class="compact-status-table"><thead><tr><th>تاریخ</th><th>حضور</th><th>فعالیت</th><th>تکالیف</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.date)}</td><td class="${x.present?'ok':'no'}">${x.present?'✓':'✕'}</td><td class="${x.active?'ok':'no'}">${x.active?'✓':'✕'}</td><td class="${x.homework?'ok':'no'}">${x.homework?'✓':'✕'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">برای این دانش‌آموز گزارشی در بایگانی ثبت نشده است.</p>'}`;
+ $('studentPerformanceModal').classList.remove('hidden');
+}
+$('closeStudentPerformance').onclick=()=>$('studentPerformanceModal').classList.add('hidden');
+$('closePerformancePage').onclick=()=>{$('studentPerformanceModal').classList.add('hidden');$('performanceCard').classList.add('hidden')};
+$('openClassPerformance').onclick=()=>{
+ if(!config){$('loadMessage').textContent='ابتدا فایل کلاس را بارگذاری کنید.';return}
+ if(!students.length)students=(config.students||[]).map(x=>({name:String(x.name||'').trim()})).filter(x=>x.name);
+ renderPerformanceList();$('performanceCard').classList.remove('hidden');
+};
+$('makeReport').onclick=()=>{let date=toEn($('date').value).replace(/-/g,'/');if(!validJalali(date)){alert('تاریخ شمسی را انتخاب کنید.');return}if(!students.length){alert('فهرست دانش‌آموزان این کلاس خالی است.');return}let rows=[...document.querySelectorAll('#students tr')].map((r,i)=>({name:students[i].name,present:!r.querySelector('.absent').checked,absent:r.querySelector('.absent').checked,active:r.querySelector('.active').checked,homework:r.querySelector('.homework').checked}));lastReport={className:config.className,teacher:$('teacher').value.trim(),date,studentStatuses:rows,raw:makeRaw(date,rows),createdAt:new Date().toISOString()};$('result').value=lastReport.raw;try{saveArchive(lastReport);$('reportMessage').textContent='گزارش تاریخ '+toFa(date)+' با موفقیت ساخته و در بایگانی ذخیره شد.';$('makeReport').textContent='تهیه گزارش روزانه';$('archiveEditNotice').classList.add('hidden');alert('گزارش تاریخ '+toFa(date)+' با موفقیت '+(selectedArchivedReport&&selectedArchivedReport.date===date?'ویرایش و ذخیره شد.':'تهیه و ذخیره شد.')) ;selectedArchivedReport=null}catch(e){$('reportMessage').textContent='گزارش ساخته شد، اما ذخیره در بایگانی ناموفق بود: '+e.message;alert('ذخیره گزارش ناموفق بود: '+e.message)}}
+$('copyReport').onclick=async()=>{if(!$('result').value){alert('ابتدا گزارش روزانه را تهیه کنید.');return}let copied=false;try{await navigator.clipboard.writeText($('result').value);copied=true}catch(e){$('result').select();copied=document.execCommand('copy')}if(copied){$('reportMessage').textContent='متن گزارش در کلیپ‌بورد کپی شد.';alert('متن گزارش در کلیپ‌بورد کپی شد.')}else{alert('کپی گزارش انجام نشد؛ لطفاً متن را دستی انتخاب و کپی کنید.')}}
+$('showRoster').onclick=showTeacherForm;$('updateRoster').onclick=()=>{$('savedWelcome').classList.add('hidden');$('reportCard').classList.add('hidden');$('rosterCard').classList.add('hidden');$('reportActionsCard').classList.add('hidden');$('importCard').classList.remove('hidden');$('cancelUpdate').classList.remove('hidden');$('importCard').scrollIntoView({behavior:'smooth',block:'start'})};$('cancelUpdate').onclick=()=>{if(config)showSavedState();else $('importCard').classList.remove('hidden');$('cancelUpdate').classList.add('hidden');$('loadMessage').textContent=''};
+$('loadClass').onclick=async()=>{try{let f=$('classFile').files[0],pw=$('password').value;if(!f)throw Error('فایل کلاس را انتخاب کنید.');if(!pw)throw Error('رمز عبور را وارد کنید.');$('loadMessage').textContent='در حال بررسی و بارگذاری فایل کلاس...';let env=JSON.parse(await f.text()),next=await decryptPackage(env,pw,'ShadSchoolClass');if(!next.className||!Array.isArray(next.students)||!next.students.length)throw Error('اطلاعات کلاس معتبر نیست یا فهرست خالی است.');next.students=next.students.map(x=>({name:String(x.name||'').trim()})).filter(x=>x.name);if(!next.students.length)throw Error('فهرست دانش‌آموزان خالی است.');config=next;selectedArchivedReport=null;$('makeReport').textContent='تهیه گزارش روزانه';$('archiveEditNotice').classList.add('hidden');$('result').value='';localStorage.setItem(STORAGE_KEY,JSON.stringify(config));$('password').value='';$('classFile').value='';$('loadMessage').textContent='';$('headerClass').textContent='کلاس: '+config.className;showTeacherForm();$('cancelUpdate').classList.add('hidden')}catch(e){$('loadMessage').textContent=e.name==='OperationError'?'رمز عبور اشتباه است یا فایل آسیب دیده است.':e.message}}
+$('openArchiveMenu').onclick=()=>{if(!config){$('loadMessage').textContent='ابتدا فایل کلاس را بارگذاری کنید.';$('importCard').scrollIntoView({behavior:'smooth'});return}$('archiveCard').classList.toggle('hidden');if(!$('archiveCard').classList.contains('hidden'))renderArchive()}
+try{let saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved&&saved.className&&Array.isArray(saved.students)&&saved.students.length){config=saved;showSavedState()}}catch(e){localStorage.removeItem(STORAGE_KEY)}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
+</script></body></html>
