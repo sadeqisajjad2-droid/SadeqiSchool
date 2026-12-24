@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 HOST = "127.0.0.1"
-PORT = 8790
+PORT = 8798
 ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / ".shadschool_classes_folder.json"
 
