@@ -153,22 +153,110 @@ button{border-radius:10px;min-height:42px;font-weight:700}input,select,textarea{
 #copyReport{min-height:43px}.teacher-page-card,.modal-panel{border-radius:16px}
 @media(max-width:600px){.wrap{padding:8px}.teacher-header{padding:12px;border-radius:13px}.teacher-header-top{align-items:flex-start;gap:8px}.teacher-header-top .brand-heading{font-size:11px;white-space:normal}.teacher-header-top .brand-icon{width:29px;height:29px;flex-basis:29px}.teacher-header-top .header-credit{font-size:8px;white-space:nowrap}.teacher-header-context{margin-top:8px;gap:5px}.teacher-header-context h2{font-size:15px}.card{padding:11px;margin:9px 0}.teacher-top-row{grid-template-columns:1fr;gap:8px}.teacher-meta{display:grid;grid-template-columns:1fr;gap:8px}.teacher-datebox{grid-template-columns:1fr 1fr;gap:7px}.teacher-top-row #teacherHeaderActions{grid-template-columns:1fr 1fr;gap:6px}.teacher-top-row #teacherHeaderActions button{font-size:10px;min-height:46px;padding:6px 4px}#rosterCard{padding:8px}#rosterCard table{min-width:490px}#rosterCard td,#rosterCard th{padding:9px 5px;font-size:11px}#rosterCard td:first-child,#rosterCard th:first-child{min-width:130px}#reportActionsCard textarea{min-height:150px}}
 
-</style></head><body><main class="wrap">
-<header class="teacher-header"><div class="teacher-header-top"><h1 class="brand-heading"><img class="brand-icon" src="./icon-192.png" alt="ClassPulse"><span>سامانه پایش و سنجش کلاس‌های غیرحضوری دبستان شهید عادل فرزانه | ClassPulse</span></h1><span class="header-credit">Designer &amp; Developer: s.sadeqi</span></div><div class="teacher-header-context"><div id="headerClass">برنامه معلمان ClassPulse</div><h2 id="reportHeading">ثبت گزارش روزانه</h2></div></header>
+
+/* راهنمای تصویری مرحله‌ای معلم */
+.help-launch-row{display:flex;justify-content:flex-start;margin-top:12px}.help-launch{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.38);box-shadow:none!important;color:#fff!important;padding:8px 13px;font-size:12px}
+.visual-guide-overlay{position:fixed;inset:0;z-index:30000;background:rgba(7,28,40,.68);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}.visual-guide-overlay.hidden{display:none!important}
+.visual-guide-panel{width:min(560px,100%);max-height:94vh;overflow:auto;background:#f8fbfd;border-radius:18px;padding:15px;box-shadow:0 20px 70px #00131f66}
+.visual-guide-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.visual-guide-head small{color:#16829a;font-size:11px}.visual-guide-head h2{margin:3px 0 0;font-size:17px}.visual-guide-head button{min-width:38px;padding:8px}
+.guide-progress{height:6px;border-radius:9px;background:#dce9ef;margin:13px 0 6px;overflow:hidden}.guide-progress span{display:block;width:20%;height:100%;background:#159a79;border-radius:9px;transition:width .2s}.guide-step-count{font-size:10px;color:#6b7f8a;text-align:left}
+.guide-slide h3{font-size:15px;color:#12465b;margin:12px 0 5px}.guide-slide p{font-size:12px;line-height:2;color:#435965;margin:0 0 8px}.guide-illustration{min-height:190px;background:linear-gradient(135deg,#e4f2f6,#edf2fb);border:1px solid #d5e7ee;border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:center;margin-top:10px}
+.mock-window{position:relative;width:min(330px,100%);background:#fff;border:1px solid #cbdde5;border-radius:11px;padding:12px;box-shadow:0 7px 18px #12465b14}.mock-top{background:#124e66;color:white;border-radius:7px;padding:8px;text-align:center;font-size:11px;margin-bottom:10px}.mock-field{border:1px solid #d8e4e9;border-radius:7px;padding:7px;margin:6px 0;text-align:right}.mock-field b,.mock-field span{display:block;font-size:10px}.mock-field b{color:#58717d;margin-bottom:4px}.mock-field span{color:#12465b;background:#f3f8fa;padding:5px;border-radius:5px}.mock-button,.mock-green-button{border-radius:7px;text-align:center;padding:9px;color:white;font-size:11px;background:#1385a0;margin-top:8px}.mock-green-button{background:#16865b;font-weight:bold}.mock-two{display:grid;grid-template-columns:1fr 1fr;gap:5px}.guide-callout{position:absolute;top:-9px;right:-9px;width:27px;height:27px;border-radius:50%;background:#f59e0b;color:#fff;font-weight:bold;display:grid;place-items:center;border:3px solid white;box-shadow:0 2px 8px #0002}.mock-table{display:grid;grid-template-columns:1.6fr repeat(4,.65fr);gap:3px;align-items:center;text-align:center}.mock-table>*{font-size:9px;padding:6px 2px;background:#f0f6f8;border-radius:4px}.mock-table b{color:#14556c}.mock-table i{font-style:normal;color:#15966b;font-weight:bold}.mock-note{font-size:9px;color:#627986;margin-top:8px}.mock-report{font-size:10px;line-height:2;background:#f1f7f9;padding:9px;border-radius:7px;margin-top:8px;color:#385663}
+.guide-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.guide-controls button{min-width:88px}.guide-controls button:disabled{opacity:.4;cursor:default}.guide-dots{display:flex;gap:6px;align-items:center}.guide-dots span{width:7px;height:7px;border-radius:50%;background:#c5d5dc}.guide-dots span.active{width:19px;border-radius:8px;background:#159a79}
+@media(max-width:550px){.visual-guide-overlay{padding:6px;align-items:center}.visual-guide-panel{padding:11px;border-radius:14px}.guide-illustration{min-height:170px;padding:10px}.guide-slide h3{font-size:14px}.guide-slide p{font-size:11px}.guide-controls button{min-width:75px;padding:9px 7px;font-size:11px}}
+
+
+/* ClassPulse smart-install gate (8796) */
+.cp-install-overlay{position:fixed;inset:0;z-index:50000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(5,25,38,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.cp-install-overlay[hidden]{display:none!important}
+.cp-install-panel{width:min(470px,100%);padding:26px 22px;border-radius:20px;background:#fff;color:#17364a;box-shadow:0 24px 80px #00131f66;text-align:center;direction:rtl}
+.cp-install-mark{width:66px;height:66px;object-fit:contain;margin:0 auto 12px;display:block}
+.cp-install-panel h2{font-size:21px;margin:0 0 10px;color:#12364b}
+.cp-install-panel p{font-size:14px;line-height:2;margin:0 0 14px;color:#496273}
+.cp-install-primary{width:100%;min-height:52px;border:0;border-radius:12px;background:#087f59;color:#fff;font-weight:800;font-size:15px;cursor:pointer;padding:12px}
+.cp-install-secondary{width:100%;min-height:42px;margin-top:8px;border:1px solid #d5e1e8;border-radius:11px;background:#f4f8fa;color:#345366;font-weight:700;font-size:13px;cursor:pointer;padding:10px}
+.cp-install-hint{margin-top:12px!important;padding:10px;border-radius:10px;background:#f0f7fa;color:#31576a!important;font-size:12px!important;display:none}
+.cp-install-hint.show{display:block}
+
+
+#teacherDbGate{position:fixed;inset:0;z-index:25000;background:linear-gradient(145deg,#0d3448,#17647a);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Tahoma,Arial,sans-serif}
+#teacherDbGate[hidden]{display:none!important}
+.teacher-db-panel{width:min(480px,100%);background:#fff;border-radius:20px;padding:24px;box-shadow:0 20px 60px #001c2c55;text-align:center}
+.teacher-db-panel h2{color:#12465b;margin:0 0 12px;font-size:21px}
+.teacher-db-panel p{color:#536b78;line-height:2;font-size:13px;margin:8px 0 16px}
+.teacher-db-panel button{width:100%;min-height:46px;border:0;border-radius:11px;background:#087f59;color:#fff;font-weight:800;font-size:14px;padding:10px;margin-top:8px;cursor:pointer}
+.teacher-db-panel button.secondary{background:#edf4f7;color:#245267;border:1px solid #d5e2e8}
+.teacher-db-message{min-height:24px;color:#a33;font-size:12px!important;margin-bottom:0!important}
+body:not(.teacher-db-ready) main.wrap{visibility:hidden}
+</style></head><body>
+<div id="teacherDbGate" role="dialog" aria-modal="true" aria-labelledby="teacherDbTitle">
+ <section class="teacher-db-panel"><img src="./icon-192.png" alt="ClassPulse" style="width:62px;height:62px;object-fit:contain;margin-bottom:8px">
+ <h2 id="teacherDbTitle">اتصال پایگاه داده معلم</h2>
+ <p id="teacherDbIntro">برای ذخیره امن گزارش‌ها، یک پوشه روی همین دستگاه انتخاب کنید. فایل SQLite در پوشه db ساخته می‌شود و در دفعات بعد، در صورت معتبر بودن مجوز، خودکار باز خواهد شد.</p>
+ <button type="button" id="teacherDbChoose">انتخاب پوشه پایگاه داده</button>
+ <button type="button" class="secondary" id="teacherDbReconnect" hidden>اتصال به پایگاه داده قبلی</button>
+ <p class="teacher-db-message" id="teacherDbMessage"></p>
+ </section>
+</div>
+<main class="wrap">
+<header class="teacher-header"><div class="teacher-header-top"><h1 class="brand-heading"><img class="brand-icon" src="./icon-192.png" alt="ClassPulse"><span>سامانه پایش و سنجش کلاس‌های غیرحضوری دبستان شهید عادل فرزانه | ClassPulse</span></h1><span class="header-credit">Designer &amp; Developer: s.sadeqi</span></div><div class="teacher-header-context"><div id="headerClass">برنامه معلمان ClassPulse</div><h2 id="reportHeading">ثبت گزارش روزانه</h2></div><div class="help-launch-row"><button type="button" class="help-launch" id="openVisualGuide">▣ راهنمای تصویری معلم</button></div></header>
 <section class="card" id="importCard"><h2>دریافت یا بروزرسانی فایل کلاس</h2><p class="muted">فایل رمزگذاری‌شده کلاس با پسوند .class را انتخاب کنید. رمز عبور را جداگانه از مدیر دریافت کنید.</p><label>فایل بسته کلاس</label><input id="classFile" type="file" accept=".class,.clas,application/json"><label>رمز عبور بسته</label><input id="password" type="password" autocomplete="off" placeholder="رمز دریافتی از مدیر"><div class="actions"><button id="loadClass">بارگذاری فایل کلاس</button><button type="button" class="light hidden" id="cancelUpdate">انصراف</button></div><p id="loadMessage" class="muted"></p></section>
 <section class="card hidden" id="savedWelcome"><h2>کلاس ذخیره‌شده</h2><p id="savedClassInfo" class="muted">اطلاعات کلاس قبلی روی همین دستگاه ذخیره شده است.</p><div class="actions"><button type="button" class="green" id="showRoster">مشاهده لیست دانش‌آموزان</button><button type="button" class="light" id="updateRoster">بروزرسانی لیست دانش‌آموزان</button></div></section>
 <section class="card hidden" id="reportCard"><div id="archiveEditNotice" class="notice archive-edit-notice hidden"></div><span class="sr-only" id="classLabel"></span><span class="sr-only" id="teacherLabel"></span><div class="teacher-top-row"><div class="row teacher-meta"><div class="teacher-datebox"><div style="position:relative"><input id="date" readonly placeholder="انتخاب تاریخ" aria-label="تاریخ گزارش شمسی"><div id="cal" class="jalali-calendar hidden"><div class="jhead"><button id="prev" type="button">‹</button><b id="month"></b><button id="next" type="button">›</button></div><div class="jgrid" id="week"></div><div class="jgrid" id="days"></div><div style="display:flex;justify-content:space-between;margin-top:8px"><button id="today" type="button">امروز</button><button id="close" type="button">بستن</button></div></div></div><div><input id="weekday" readonly aria-label="روز هفته"></div></div><div><label>نام معلم</label><input id="teacher" autocomplete="off"></div></div><div class="actions hidden" id="teacherHeaderActions"><button class="light" type="button" id="openArchiveMenu">بایگانی گزارش‌های قبلی</button><button class="light" type="button" id="openClassPerformance">وضعیت کلی عملکرد دانش‌آموزان</button></div></div></section>
 <section class="card hidden" id="rosterCard"><div class="table"><table><thead><tr><th>نام دانش‌آموز</th><th>حاضر<br><label><input type="checkbox" id="allPresent"><span class="sr-only">همه حاضر</span></label></th><th>غایب<br><label><input type="checkbox" id="allAbsent"><span class="sr-only">همه غایب</span></label></th><th>فعالیت<br><label><input type="checkbox" id="allActive"><span class="sr-only">همه فعال</span></label></th><th>ارسال تکالیف دیروز<br><label><input type="checkbox" id="allHomework"><span class="sr-only">همه ارسال کرده</span></label></th></tr></thead><tbody id="students"></tbody></table></div><div id="studentMessage" class="empty hidden"></div></section>
 <section class="card hidden" id="reportActionsCard"><button class="green" type="button" id="makeReport">تهیه گزارش روزانه</button><p class="hint">پس از تهیه گزارش، متن را کپی کرده و در گروه شاد ارسال کنید و متن گزارش را برای مدیر ارسال کنید.</p><textarea id="result" placeholder="گزارش آماده‌شده در این قسمت نمایش داده می‌شود..."></textarea><div class="actions"><button type="button" id="copyReport">کپی متن</button></div><p id="reportMessage" class="muted"></p></section>
+
+<div class="visual-guide-overlay hidden" id="visualGuide" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+ <section class="visual-guide-panel">
+  <div class="visual-guide-head"><div><small>راهنمای سریع ClassPulse</small><h2 id="guideTitle">شروع کار با پنل معلم</h2></div><button type="button" class="light" id="closeVisualGuide" aria-label="بستن راهنما">✕</button></div>
+  <div class="guide-progress"><span id="guideProgressFill"></span></div>
+  <div class="guide-step-count" id="guideStepCount">مرحله ۱ از ۶</div>
+  <div class="guide-slide" data-guide-step="0"><div class="guide-illustration"><div class="mock-window"><div class="mock-top">نصب پنل معلم روی گوشی</div><div class="mock-field"><b>ورود اول</b><span>بازکردن لینک پنل معلمان در Chrome</span></div><div class="mock-button">Install app / افزودن به صفحه اصلی</div><div class="mock-green-button">آیکن ClassPulse روی گوشی</div><div class="guide-callout">۱</div></div></div><h3>۱. ورود اول و نصب برنامه معلم</h3><p>بار اول لینک پنل معلمان را در مرورگر گوشی، ترجیحاً Chrome، باز کنید. از پیام نصب یا منوی مرورگر گزینه «نصب برنامه» یا «افزودن به صفحه اصلی» را انتخاب کنید. پس از نصب، آیکن ClassPulse روی صفحه اصلی گوشی ظاهر می‌شود. در دفعات بعد فقط آیکن را لمس کنید و از همان برنامه وارد شوید؛ نیازی به بازکردن دوباره لینک نیست. پنل معلم برای استفاده با گوشی مناسب است.</p></div>
+  <div class="guide-slide" data-guide-step="1">
+   <div class="guide-illustration"><div class="mock-window"><div class="mock-top">ClassPulse | پنل معلم</div><div class="mock-field"><b>فایل بسته کلاس</b><span>📄 کلاس پنجم الف.class</span></div><div class="mock-field"><b>رمز عبور بسته</b><span>••••••••</span></div><div class="mock-button">بارگذاری فایل کلاس</div><div class="guide-callout">۱</div></div></div>
+   <h3>۱. دریافت و بارگذاری بسته کلاس</h3><p>در اولین اجرا، ابتدا پوشه پایگاه داده معلم را انتخاب کنید؛ در دفعات بعد اتصال خودکار انجام می‌شود. سپس فایل اختصاصی <b>.class</b> و رمز آن را از مدیر بگیرید، فایل را انتخاب کنید، رمز را بنویسید و «بارگذاری فایل کلاس» را بزنید.</p>
+  </div>
+  <div class="guide-slide hidden" data-guide-step="2">
+   <div class="guide-illustration"><div class="mock-window"><div class="mock-top">ثبت گزارش روزانه</div><div class="mock-two"><div class="mock-field"><b>تاریخ گزارش</b><span>۱۴۰۵/۱۰/۰۲　▦</span></div><div class="mock-field"><b>روز هفته</b><span>چهارشنبه</span></div></div><div class="mock-field"><b>نام معلم</b><span>نام و نام خانوادگی</span></div><div class="guide-callout">۲</div></div></div>
+   <h3>۲. تعیین تاریخ و نام معلم</h3><p>تاریخ شمسی گزارش را از تقویم انتخاب کنید و نام معلم را وارد کنید.</p>
+  </div>
+  <div class="guide-slide hidden" data-guide-step="3">
+   <div class="guide-illustration"><div class="mock-window mock-roster"><div class="mock-top">ثبت وضعیت دانش‌آموزان</div><div class="mock-table"><b>نام دانش‌آموز</b><b>حاضر</b><b>غایب</b><b>فعالیت</b><b>تکلیف</b><span>علی رضایی</span><i>✓</i><i>○</i><i>✓</i><i>✓</i><span>مریم احمدی</span><i>✓</i><i>○</i><i>○</i><i>✓</i></div><div class="guide-callout">۳</div></div></div>
+   <h3>۳. ثبت حضور و غیبت</h3><p>برای هر دانش‌آموز فقط یکی از گزینه‌های «حاضر» یا «غایب» را انتخاب کنید.</p>
+  </div>
+  <div class="guide-slide hidden" data-guide-step="4">
+   <div class="guide-illustration"><div class="mock-window mock-roster"><div class="mock-top">تکمیل وضعیت دانش‌آموزان</div><div class="mock-table"><b>نام</b><b>فعالیت</b><b>تکلیف دیروز</b><span>علی رضایی</span><i>✓</i><i>✓</i><span>مریم احمدی</span><i>○</i><i>○</i></div><div class="mock-note">✓ یعنی انجام شده　 ○ یعنی انجام نشده</div><div class="guide-callout">۴</div></div></div>
+   <h3>۴. ثبت فعالیت و تکالیف دیروز</h3><p>فعالیت دانش‌آموز و ارسال یا عدم ارسال تکالیف روز قبل را مشخص کنید.</p>
+  </div>
+  <div class="guide-slide hidden" data-guide-step="5">
+   <div class="guide-illustration"><div class="mock-window"><div class="mock-top">تهیه گزارش روزانه</div><div class="mock-green-button">تهیه گزارش روزانه</div><div class="mock-report">گزارش کلاس و تاریخ<br>حاضر: ... نفر | غایب: ... نفر<br>فعال: ... نفر | فاقد فعالیت: ... نفر</div><div class="mock-button">کپی متن</div><div class="guide-callout">۵</div></div></div>
+   <h3>۵. تهیه و ارسال گزارش</h3><p>«تهیه گزارش روزانه» و سپس «کپی متن» را بزنید؛ گزارش را برای مدیر و در گروه شاد ارسال کنید. نسخه گزارش در بایگانی همین دستگاه می‌ماند.</p>
+  </div>
+  <div class="guide-controls"><button type="button" class="light" id="guidePrev" disabled>قبلی</button><div class="guide-dots" id="guideDots"><span class="active"></span><span></span><span></span><span></span><span></span><span></span></div><button type="button" id="guideNext">مرحله بعد</button></div>
+ </section>
+</div>
+
 <div class="teacher-page-overlay hidden" id="archiveCard" role="dialog" aria-modal="true"><section class="card teacher-page-card"><div class="teacher-page-heading"><h2>بایگانی گزارش‌های قبلی</h2><button type="button" class="light" id="closeArchivePage">بازگشت</button></div><div id="archiveList"></div></section></div>
 <div class="modal-overlay hidden" id="archiveDetailModal" role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-heading"><strong id="archiveDetailTitle">جزئیات گزارش</strong><button type="button" class="light" id="closeArchiveDetail">بستن</button></div><div id="archiveDetailBody"></div><div class="actions"><button type="button" class="green" id="editArchivedReport">ویرایش</button></div></div></div>
 <div class="teacher-page-overlay hidden" id="performanceCard" role="dialog" aria-modal="true"><section class="card teacher-page-card"><div class="teacher-page-heading"><h2>وضعیت کلی عملکرد دانش‌آموزان</h2><button type="button" class="light" id="closePerformancePage">بازگشت</button></div><div id="performanceList"></div></section></div>
 <div class="modal-overlay hidden" id="studentPerformanceModal" role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-heading"><strong id="studentPerformanceTitle">گزارش عملکرد دانش‌آموز</strong><button type="button" class="light" id="closeStudentPerformance">بستن</button></div><div id="studentPerformanceBody"></div></div></div>
-<footer class="muted" style="text-align:center;padding:12px">ClassPulse — گزارش‌های روزانه در بایگانی همین دستگاه نگهداری می‌شوند.</footer></main>
+<footer class="muted" style="text-align:center;padding:12px">ClassPulse — اطلاعات کلاس و بایگانی گزارش‌ها در پایگاه داده SQLite همین دستگاه ذخیره می‌شوند.</footer></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);let config=null,students=[],lastReport=null;
-const STORAGE_KEY='ShadSchool_teacher_class_v2';
+
+let visualGuideStep=0;
+const guideSlides=[...document.querySelectorAll('[data-guide-step]')];
+function renderVisualGuide(){const total=guideSlides.length;guideSlides.forEach((slide,i)=>slide.classList.toggle('hidden',i!==visualGuideStep));$('guideStepCount').textContent='مرحله '+toFa(visualGuideStep+1)+' از '+toFa(total);$('guideProgressFill').style.width=((visualGuideStep+1)/total*100)+'%';[...$('guideDots').children].forEach((dot,i)=>dot.classList.toggle('active',i===visualGuideStep));$('guidePrev').disabled=visualGuideStep===0;$('guideNext').textContent=visualGuideStep===total-1?'پایان':'مرحله بعد'}
+function openVisualGuide(){visualGuideStep=0;renderVisualGuide();$('visualGuide').classList.remove('hidden');document.body.style.overflow='hidden'}
+function closeVisualGuide(){$('visualGuide').classList.add('hidden');document.body.style.overflow=''}
+$('openVisualGuide').onclick=openVisualGuide;$('closeVisualGuide').onclick=closeVisualGuide;
+$('guidePrev').onclick=()=>{if(visualGuideStep>0){visualGuideStep--;renderVisualGuide()}};
+$('guideNext').onclick=()=>{if(visualGuideStep<guideSlides.length-1){visualGuideStep++;renderVisualGuide()}else closeVisualGuide()};
+$('visualGuide').addEventListener('click',e=>{if(e.target===$('visualGuide'))closeVisualGuide()});
+
+let teacherDb=null,teacherDbHandle=null,teacherState={config:null,archives:[]},teacherMetaDb=null;
+const TEACHER_DB_NAME='ClassPulse-Teacher.db';
 const toFa=s=>String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);const toEn=s=>String(s).replace(/[۰-۹٠-٩]/g,d=>{let a='۰۱۲۳۴۵۶۷۸۹',b='٠١٢٣٤٥٦٧٨٩';return String(a.indexOf(d)>=0?a.indexOf(d):b.indexOf(d))});
 function todayJalali(){let p=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value;return `${g('year')}/${g('month').padStart(2,'0')}/${g('day').padStart(2,'0')}`}
 function pad(n){return String(n).padStart(2,'0')}
@@ -195,9 +283,8 @@ function bulkHomework(v){document.querySelectorAll('#students .homework').forEac
 function syncMaster(){let rows=[...document.querySelectorAll('#students tr')];if(!rows.length)return;$('allPresent').checked=rows.every(r=>r.querySelector('.present').checked);$('allAbsent').checked=rows.every(r=>r.querySelector('.absent').checked);$('allActive').checked=rows.every(r=>r.querySelector('.active').checked);$('allHomework').checked=rows.every(r=>r.querySelector('.homework').checked)}
 $('allPresent').onchange=e=>bulkPresence('present',e.target.checked);$('allAbsent').onchange=e=>bulkPresence('absent',e.target.checked);$('allActive').onchange=e=>bulkActivity(e.target.checked);$('allHomework').onchange=e=>bulkHomework(e.target.checked);
 function makeRaw(date,rows){let absent=rows.filter(x=>x.absent).map(x=>x.name),inactive=rows.filter(x=>!x.active).map(x=>x.name),hw=rows.filter(x=>!x.homework).map(x=>x.name),present=rows.length-absent.length,active=rows.filter(x=>x.active).length,home=rows.filter(x=>x.homework).length;let list=rows.map(x=>x.name+(x.present?'✅':'❌')+(x.active?'✅':'❌')+(x.homework?'✅':'❌')).join('\n'),section=(title,a)=>title+'\n'+(a.length?a.map((x,i)=>(i+1)+'. '+x).join('\n'):'موردی ثبت نشده است');return `ClassPulse | سامانه پایش و سنجش کلاس‌های غیرحضوری دبستان شهید عادل فرزانه\nکلاس: ${config.className} | تاریخ: ${date}\nتعداد دانش‌آموزان: ${rows.length}\nوضعیت هر دانش‌آموز (حضور، فعالیت، تکالیف دیروز):\n${list}\n\nحاضر: ${present} نفر | غایب: ${absent.length} نفر\nفعال: ${active} نفر | فاقد فعالیت: ${inactive.length} نفر\nتکالیف دیروز ارسال شده: ${home} نفر | ارسال نکرده: ${hw.length} نفر\n\n${section('غایبان',absent)}\n\n${section('دانش‌آموزان فاقد فعالیت',inactive)}\n\n${section('تکالیف ارسال نشده دیروز',hw)}`}
-function archiveKey(){return 'ShadSchool_teacher_archive_'+encodeURIComponent(config?.className||'unknown')}
-function readArchive(){try{return JSON.parse(localStorage.getItem(archiveKey())||'[]')}catch(e){return []}}
-function saveArchive(r){let a=readArchive().filter(x=>x.date!==r.date);a.push(r);a.sort((x,y)=>y.date.localeCompare(x.date));localStorage.setItem(archiveKey(),JSON.stringify(a));renderArchive()}
+function readArchive(){return (Array.isArray(teacherState.archives)?teacherState.archives:[]).filter(x=>x.className===(config?.className||''))}
+async function saveArchive(r){let all=Array.isArray(teacherState.archives)?teacherState.archives:[];all=all.filter(x=>!(x.className===r.className&&x.date===r.date));all.push(r);all.sort((x,y)=>y.date.localeCompare(x.date));teacherState.archives=all;await saveTeacherState();renderArchive()}
 let selectedArchivedReport=null;
 function renderArchive(){
  if(!config)return;let a=readArchive();
@@ -247,11 +334,100 @@ $('openClassPerformance').onclick=()=>{
  if(!students.length)students=(config.students||[]).map(x=>({name:String(x.name||'').trim()})).filter(x=>x.name);
  renderPerformanceList();$('performanceCard').classList.remove('hidden');
 };
-$('makeReport').onclick=()=>{let date=toEn($('date').value).replace(/-/g,'/');if(!validJalali(date)){alert('تاریخ شمسی را انتخاب کنید.');return}if(!students.length){alert('فهرست دانش‌آموزان این کلاس خالی است.');return}let rows=[...document.querySelectorAll('#students tr')].map((r,i)=>({name:students[i].name,present:!r.querySelector('.absent').checked,absent:r.querySelector('.absent').checked,active:r.querySelector('.active').checked,homework:r.querySelector('.homework').checked}));lastReport={className:config.className,teacher:$('teacher').value.trim(),date,studentStatuses:rows,raw:makeRaw(date,rows),createdAt:new Date().toISOString()};$('result').value=lastReport.raw;try{saveArchive(lastReport);$('reportMessage').textContent='گزارش تاریخ '+toFa(date)+' با موفقیت ساخته و در بایگانی ذخیره شد.';$('makeReport').textContent='تهیه گزارش روزانه';$('archiveEditNotice').classList.add('hidden');alert('گزارش تاریخ '+toFa(date)+' با موفقیت '+(selectedArchivedReport&&selectedArchivedReport.date===date?'ویرایش و ذخیره شد.':'تهیه و ذخیره شد.')) ;selectedArchivedReport=null}catch(e){$('reportMessage').textContent='گزارش ساخته شد، اما ذخیره در بایگانی ناموفق بود: '+e.message;alert('ذخیره گزارش ناموفق بود: '+e.message)}}
+$('makeReport').onclick=async()=>{let date=toEn($('date').value).replace(/-/g,'/');if(!validJalali(date)){alert('تاریخ شمسی را انتخاب کنید.');return}if(!students.length){alert('فهرست دانش‌آموزان این کلاس خالی است.');return}let rows=[...document.querySelectorAll('#students tr')].map((r,i)=>({name:students[i].name,present:!r.querySelector('.absent').checked,absent:r.querySelector('.absent').checked,active:r.querySelector('.active').checked,homework:r.querySelector('.homework').checked}));lastReport={className:config.className,teacher:$('teacher').value.trim(),date,studentStatuses:rows,raw:makeRaw(date,rows),createdAt:new Date().toISOString()};$('result').value=lastReport.raw;try{await saveArchive(lastReport);$('reportMessage').textContent='گزارش تاریخ '+toFa(date)+' با موفقیت ساخته و در بایگانی ذخیره شد.';$('makeReport').textContent='تهیه گزارش روزانه';$('archiveEditNotice').classList.add('hidden');alert('گزارش تاریخ '+toFa(date)+' با موفقیت '+(selectedArchivedReport&&selectedArchivedReport.date===date?'ویرایش و ذخیره شد.':'تهیه و ذخیره شد.')) ;selectedArchivedReport=null}catch(e){$('reportMessage').textContent='گزارش ساخته شد، اما ذخیره در بایگانی ناموفق بود: '+e.message;alert('ذخیره گزارش ناموفق بود: '+e.message)}}
 $('copyReport').onclick=async()=>{if(!$('result').value){alert('ابتدا گزارش روزانه را تهیه کنید.');return}let copied=false;try{await navigator.clipboard.writeText($('result').value);copied=true}catch(e){$('result').select();copied=document.execCommand('copy')}if(copied){$('reportMessage').textContent='متن گزارش در کلیپ‌بورد کپی شد.';alert('متن گزارش در کلیپ‌بورد کپی شد.')}else{alert('کپی گزارش انجام نشد؛ لطفاً متن را دستی انتخاب و کپی کنید.')}}
 $('showRoster').onclick=showTeacherForm;$('updateRoster').onclick=()=>{$('savedWelcome').classList.add('hidden');$('reportCard').classList.add('hidden');$('rosterCard').classList.add('hidden');$('reportActionsCard').classList.add('hidden');$('importCard').classList.remove('hidden');$('cancelUpdate').classList.remove('hidden');$('importCard').scrollIntoView({behavior:'smooth',block:'start'})};$('cancelUpdate').onclick=()=>{if(config)showSavedState();else $('importCard').classList.remove('hidden');$('cancelUpdate').classList.add('hidden');$('loadMessage').textContent=''};
-$('loadClass').onclick=async()=>{try{let f=$('classFile').files[0],pw=$('password').value;if(!f)throw Error('فایل کلاس را انتخاب کنید.');if(!pw)throw Error('رمز عبور را وارد کنید.');$('loadMessage').textContent='در حال بررسی و بارگذاری فایل کلاس...';let env=JSON.parse(await f.text()),next=await decryptPackage(env,pw,'ShadSchoolClass');if(!next.className||!Array.isArray(next.students)||!next.students.length)throw Error('اطلاعات کلاس معتبر نیست یا فهرست خالی است.');next.students=next.students.map(x=>({name:String(x.name||'').trim()})).filter(x=>x.name);if(!next.students.length)throw Error('فهرست دانش‌آموزان خالی است.');config=next;selectedArchivedReport=null;$('makeReport').textContent='تهیه گزارش روزانه';$('archiveEditNotice').classList.add('hidden');$('result').value='';localStorage.setItem(STORAGE_KEY,JSON.stringify(config));$('password').value='';$('classFile').value='';$('loadMessage').textContent='';$('headerClass').textContent='کلاس: '+config.className;showTeacherForm();$('cancelUpdate').classList.add('hidden')}catch(e){$('loadMessage').textContent=e.name==='OperationError'?'رمز عبور اشتباه است یا فایل آسیب دیده است.':e.message}}
+$('loadClass').onclick=async()=>{try{let f=$('classFile').files[0],pw=$('password').value;if(!f)throw Error('فایل کلاس را انتخاب کنید.');if(!pw)throw Error('رمز عبور را وارد کنید.');$('loadMessage').textContent='در حال بررسی و بارگذاری فایل کلاس...';let env=JSON.parse(await f.text()),next=await decryptPackage(env,pw,'ShadSchoolClass');if(!next.className||!Array.isArray(next.students)||!next.students.length)throw Error('اطلاعات کلاس معتبر نیست یا فهرست خالی است.');next.students=next.students.map(x=>({name:String(x.name||'').trim()})).filter(x=>x.name);if(!next.students.length)throw Error('فهرست دانش‌آموزان خالی است.');config=next;selectedArchivedReport=null;$('makeReport').textContent='تهیه گزارش روزانه';$('archiveEditNotice').classList.add('hidden');$('result').value='';teacherState.config=config;await saveTeacherState();$('password').value='';$('classFile').value='';$('loadMessage').textContent='';$('headerClass').textContent='کلاس: '+config.className;showTeacherForm();$('cancelUpdate').classList.add('hidden')}catch(e){$('loadMessage').textContent=e.name==='OperationError'?'رمز عبور اشتباه است یا فایل آسیب دیده است.':e.message}}
 $('openArchiveMenu').onclick=()=>{if(!config){$('loadMessage').textContent='ابتدا فایل کلاس را بارگذاری کنید.';$('importCard').scrollIntoView({behavior:'smooth'});return}$('archiveCard').classList.toggle('hidden');if(!$('archiveCard').classList.contains('hidden'))renderArchive()}
-try{let saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved&&saved.className&&Array.isArray(saved.students)&&saved.students.length){config=saved;showSavedState()}}catch(e){localStorage.removeItem(STORAGE_KEY)}
+
+// Teacher data is stored only in the selected SQLite file. IndexedDB stores the directory handle only.
+const TEACHER_META_DB='classpulse_teacher_db_meta_v1',TEACHER_META_STORE='handles',TEACHER_HANDLE_KEY='databaseDirectoryHandle';
+function openTeacherMeta(){return new Promise((resolve,reject)=>{const q=indexedDB.open(TEACHER_META_DB,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(TEACHER_META_STORE))q.result.createObjectStore(TEACHER_META_STORE)};q.onsuccess=()=>{teacherMetaDb=q.result;resolve(q.result)};q.onerror=()=>reject(q.error||new Error('حافظه مسیر دیتابیس در دسترس نیست.'))})}
+function teacherMetaGet(k){return new Promise((resolve,reject)=>{const q=teacherMetaDb.transaction(TEACHER_META_STORE,'readonly').objectStore(TEACHER_META_STORE).get(k);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
+function teacherMetaPut(v,k){return new Promise((resolve,reject)=>{const tx=teacherMetaDb.transaction(TEACHER_META_STORE,'readwrite');tx.objectStore(TEACHER_META_STORE).put(v,k);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+async function openTeacherSqlite(handle){
+ if(typeof initSqlJs!=='function')throw new Error('کتابخانه SQLite بارگذاری نشده است.');
+ const permission=await handle.queryPermission({mode:'readwrite'});if(permission!=='granted')throw new Error('مجوز دسترسی پوشه صادر نشده است.');
+ const dir=await handle.getDirectoryHandle('db',{create:true});
+ const fileHandle=await dir.getFileHandle(TEACHER_DB_NAME,{create:true});
+ if(!teacherDb){const file=await fileHandle.getFile(),bytes=new Uint8Array(await file.arrayBuffer());const SQL=await initSqlJs();teacherDb=bytes.length?new SQL.Database(bytes):new SQL.Database();}
+ teacherDb.run('CREATE TABLE IF NOT EXISTS teacher_state (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL, updated_at TEXT NOT NULL)');
+ teacherDbHandle=fileHandle;teacherDbDirectory=handle;
+ const rows=teacherDb.exec('SELECT payload FROM teacher_state WHERE id=1');
+ if(rows.length&&rows[0].values.length){const loaded=JSON.parse(rows[0].values[0][0]);teacherState={config:loaded.config||null,archives:Array.isArray(loaded.archives)?loaded.archives:[]};}
+ else teacherState={config:null,archives:[]};
+ await persistTeacherSqlite();
+}
+let teacherDbDirectory=null;
+async function persistTeacherSqlite(){if(!teacherDb||!teacherDbHandle)throw new Error('پایگاه داده معلم آماده نیست.');const bytes=teacherDb.export(),w=await teacherDbHandle.createWritable();await w.write(bytes);await w.close()}
+async function saveTeacherState(){if(!teacherDb)throw new Error('ابتدا پایگاه داده معلم را متصل کنید.');const payload=JSON.stringify(teacherState);const st=teacherDb.prepare('INSERT INTO teacher_state(id,payload,updated_at) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,updated_at=excluded.updated_at');st.run([payload,new Date().toISOString()]);st.free();await persistTeacherSqlite()}
+function showTeacherDbError(e){$('teacherDbMessage').textContent=e?.message||String(e)}
+async function finishTeacherDb(handle,saveHandle){await openTeacherSqlite(handle);if(saveHandle)await teacherMetaPut(handle,TEACHER_HANDLE_KEY);document.body.classList.add('teacher-db-ready');$('teacherDbGate').hidden=true;config=teacherState.config;if(config&&config.className&&Array.isArray(config.students)&&config.students.length)showSavedState();else $('headerClass').textContent='برنامه معلمان ClassPulse';}
+async function chooseTeacherDb(){try{if(!window.showDirectoryPicker)throw new Error('برای انتخاب پوشه از Chrome یا Edge به‌روز استفاده کنید.');const h=await window.showDirectoryPicker({mode:'readwrite'});const p=await h.requestPermission({mode:'readwrite'});if(p!=='granted')throw new Error('مجوز دسترسی به پوشه داده نشد.');await finishTeacherDb(h,true)}catch(e){if(e.name!=='AbortError')showTeacherDbError(e)}}
+async function reconnectTeacherDb(){try{if(!teacherDbDirectory)throw new Error('مسیر قبلی پیدا نشد؛ پوشه پایگاه داده را دوباره انتخاب کنید.');const p=await teacherDbDirectory.requestPermission({mode:'readwrite'});if(p!=='granted')throw new Error('مجوز دسترسی صادر نشد.');teacherDb=null;await finishTeacherDb(teacherDbDirectory,false)}catch(e){showTeacherDbError(e)}}
+async function initializeTeacherDb(){try{if(!window.indexedDB)throw new Error('مرورگر امکان نگهداری مسیر پایگاه داده را ندارد.');await openTeacherMeta();teacherDbDirectory=await teacherMetaGet(TEACHER_HANDLE_KEY);if(teacherDbDirectory){const p=await teacherDbDirectory.queryPermission({mode:'readwrite'});if(p==='granted'){await finishTeacherDb(teacherDbDirectory,false);return}$('teacherDbReconnect').hidden=false;}$('teacherDbChoose').onclick=chooseTeacherDb;$('teacherDbReconnect').onclick=reconnectTeacherDb;}catch(e){showTeacherDbError(e)}}
+$('teacherDbChoose').onclick=chooseTeacherDb;$('teacherDbReconnect').onclick=reconnectTeacherDb;
+initializeTeacherDb();
+
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
-</script></body></html>
+</script>
+<div class="cp-install-overlay" id="cpInstallGate" hidden role="dialog" aria-modal="true" aria-labelledby="cpInstallTitle">
+ <section class="cp-install-panel">
+  <img class="cp-install-mark" src="./icon-192.png" alt="ClassPulse">
+  <h2 id="cpInstallTitle">نصب برنامه روی دستگاه</h2>
+  <p id="cpInstallMessage">برای دسترسی سریع‌تر و اجرای مستقل، برنامه را روی دستگاه خود نصب کنید.</p>
+  <button type="button" class="cp-install-primary" id="cpInstallAction">نصب برنامه روی دستگاه</button>
+  <button type="button" class="cp-install-secondary" id="cpInstallManualDone" hidden>نصب را از منوی مرورگر انجام دادم</button>
+  <p class="cp-install-hint" id="cpInstallHint"></p>
+  <button type="button" class="cp-install-secondary" id="cpInstallDismiss">ادامه در مرورگر</button>
+ </section>
+</div>
+
+<script>
+(()=>{
+ const APP_KEY='classpulse_teacher_install_v1';
+ let deferredPrompt=window.__classPulseTeacherInstallPrompt||null;
+ let initialized=false;
+ const boot=()=>{
+  if(initialized)return; initialized=true;
+  const gate=document.getElementById('cpInstallGate');
+  if(!gate)return;
+  const title=document.getElementById('cpInstallTitle');
+  const message=document.getElementById('cpInstallMessage');
+  const action=document.getElementById('cpInstallAction');
+  const manualDone=document.getElementById('cpInstallManualDone');
+  const dismiss=document.getElementById('cpInstallDismiss');
+  const hint=document.getElementById('cpInstallHint');
+  const standalone=()=>window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+  const setInstalled=()=>{try{localStorage.setItem(APP_KEY,'installed')}catch(e){}};
+  const show=()=>{gate.hidden=false;gate.style.display='flex'};
+  const hide=()=>{gate.hidden=true;gate.style.removeProperty('display')};
+  const showHint=text=>{hint.textContent=text;hint.classList.add('show')};
+  if(standalone()){setInstalled();hide();return;}
+  let installed=false;
+  try{installed=localStorage.getItem(APP_KEY)==='installed'}catch(e){}
+  if(installed){
+   title.textContent='برنامه روی دستگاه شما نصب شده است';
+   message.textContent='لطفاً برای استفاده از برنامه، آن را از طریق میانبر یا آیکن ایجادشده در دستگاه خود اجرا کنید.';
+   action.hidden=true;manualDone.hidden=true;dismiss.textContent='متوجه شدم';show();
+   dismiss.addEventListener('click',hide);
+   return;
+  }
+  window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;action.textContent='نصب برنامه روی دستگاه';});
+  window.addEventListener('appinstalled',()=>{setInstalled();hide();});
+  action.addEventListener('click',async()=>{
+   if(deferredPrompt){
+    const promptEvent=deferredPrompt;deferredPrompt=null;window.__classPulseTeacherInstallPrompt=null;
+    try{await promptEvent.prompt();const choice=await promptEvent.userChoice;if(choice&&choice.outcome==='accepted'){setInstalled();hide();return;}showHint('درخواست نصب تأیید نشد. هر زمان خواستید می‌توانید دوباره از گزینه نصب مرورگر استفاده کنید.');}
+    catch(e){showHint('برای نصب، از منوی مرورگر گزینه «نصب برنامه» یا «افزودن به صفحه اصلی» را انتخاب کنید.');}
+   }else{showHint('از منوی مرورگر گزینه «نصب برنامه» یا «افزودن به صفحه اصلی» را انتخاب کنید. پس از انجام نصب، دکمه «نصب را از منوی مرورگر انجام دادم» را بزنید.');manualDone.hidden=false;}
+  });
+  manualDone.addEventListener('click',()=>{setInstalled();hide();});
+  dismiss.addEventListener('click',hide);
+  show();
+ };
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;window.__classPulseTeacherInstallPrompt=event;});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
+</script>
+</body></html>

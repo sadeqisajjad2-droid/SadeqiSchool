@@ -1,6 +1,6 @@
-const CACHE = "classpulse-teacher-v4-20261222-teacher-actions-admin-rtl-8790";
-const PREFIXES = ["shadschool-teacher-", "sadeqischool-teacher-"];
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+const CACHE = "classpulse-teacher-v7-20261224-installfix-8798";
+const PREFIXES = ["classpulse-teacher-", "shadschool-teacher-", "sadeqischool-teacher-"];
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "../vendor/sql-wasm-inline.js"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener("activate", event => event.waitUntil((async () => {
   const keys = await caches.keys();
