@@ -411,12 +411,42 @@ main{max-width:none;padding:17px 18px}
 @media (min-width:901px) and (min-height:700px){body:has(#dashboard.active){height:100dvh;overflow:hidden}.app{height:calc(100dvh - 70px);min-height:0}main{min-height:0;overflow:auto}.page#dashboard.active{height:100%;min-height:0}.dashboard-layout{height:100%;max-height:100%}}
 @media (max-width:900px){.dashboard-layout{grid-template-rows:auto auto}.dashboard-main-column{grid-template-rows:auto minmax(260px,auto) auto}.dashboard-side-column{grid-template-rows:auto auto}.dashboard-trend-card,.daily-class-card,.dashboard-performance-card{height:auto}.dashboard-trend-card .trend-svg{height:auto;min-height:180px}.daily-class-card .daily-class-grid{overflow:visible}.dashboard-performance-card .dashboard-pies{overflow:visible}}
 @media (max-width:650px){.dashboard-stats-row .stat{min-height:46px;padding:5px 7px;gap:5px}.dashboard-stats-row .stat strong{font-size:17px}.dashboard-stats-row .stat>span:last-child{font-size:9px}.dashboard-stat-icon{width:23px;height:23px;flex-basis:23px}.dashboard-stat-icon svg{width:15px;height:15px}.daily-class-card .daily-class-row{grid-template-columns:1fr;gap:5px}.daily-class-card .daily-class-row>strong{text-align:center}.daily-class-card .daily-class-pills{justify-content:center}.daily-class-card .daily-total{display:none}}
+
+/* ClassPulse smart-install gate (8796) */
+.cp-install-overlay{position:fixed;inset:0;z-index:50000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(5,25,38,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.cp-install-overlay[hidden]{display:none!important}
+.cp-install-panel{width:min(470px,100%);padding:26px 22px;border-radius:20px;background:#fff;color:#17364a;box-shadow:0 24px 80px #00131f66;text-align:center;direction:rtl}
+.cp-install-mark{width:66px;height:66px;object-fit:contain;margin:0 auto 12px;display:block}
+.cp-install-panel h2{font-size:21px;margin:0 0 10px;color:#12364b}
+.cp-install-panel p{font-size:14px;line-height:2;margin:0 0 14px;color:#496273}
+.cp-install-primary{width:100%;min-height:52px;border:0;border-radius:12px;background:#087f59;color:#fff;font-weight:800;font-size:15px;cursor:pointer;padding:12px}
+.cp-install-secondary{width:100%;min-height:42px;margin-top:8px;border:1px solid #d5e1e8;border-radius:11px;background:#f4f8fa;color:#345366;font-weight:700;font-size:13px;cursor:pointer;padding:10px}
+.cp-install-hint{margin-top:12px!important;padding:10px;border-radius:10px;background:#f0f7fa;color:#31576a!important;font-size:12px!important;display:none}
+.cp-install-hint.show{display:block}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#12465b">
 <script src="./vendor/xlsx-reader.js"></script>
 <script src="./vendor/sql-wasm-inline.js"></script>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
+
+<style>
+/* 8793 follow-up: manager visual guide and canonical teacher URL */
+.manager-guide-launch{width:100%;border:1px solid #35b5bd;background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:10px 8px;font:700 12px Tahoma,Arial,sans-serif;cursor:pointer}
+.manager-guide-launch:hover{background:rgba(255,255,255,.18)}
+.copy-teacher-link{font-size:10px!important;padding:5px 8px!important;white-space:nowrap}
+.manager-guide-overlay{position:fixed;inset:0;z-index:12000;background:rgba(7,28,40,.72);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.manager-guide-overlay.hidden{display:none!important}
+.manager-guide-panel{width:min(650px,100%);max-height:94vh;overflow:auto;background:#f8fbfd;border-radius:18px;padding:16px;box-shadow:0 20px 70px #00131f66;color:#183247}
+.manager-guide-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.manager-guide-head small{color:#16829a;font-size:11px}.manager-guide-head h2{margin:3px 0 0;font-size:17px}.manager-guide-head button{min-width:38px;padding:8px}
+.manager-guide-progress{height:6px;border-radius:9px;background:#dce9ef;margin:13px 0 6px;overflow:hidden}.manager-guide-progress span{display:block;width:12.5%;height:100%;background:#159a79;border-radius:9px;transition:width .2s}.manager-guide-count{font-size:10px;color:#6b7f8a;text-align:left}
+.manager-guide-slide h3{font-size:15px;color:#12465b;margin:12px 0 5px}.manager-guide-slide p{font-size:12px;line-height:2;color:#435965;margin:0 0 8px}.manager-guide-art{min-height:195px;background:linear-gradient(135deg,#e4f2f6,#edf2fb);border:1px solid #d5e7ee;border-radius:14px;padding:15px;display:flex;align-items:center;justify-content:center;margin-top:10px}
+.mg-window{position:relative;width:min(440px,100%);background:#fff;border:1px solid #cbdde5;border-radius:11px;padding:12px;box-shadow:0 7px 18px #12465b14}.mg-top{background:#124e66;color:white;border-radius:7px;padding:8px;text-align:center;font-size:11px;margin-bottom:9px}.mg-choice,.mg-field{border:1px solid #d8e4e9;border-radius:7px;padding:8px;margin:6px 0;text-align:right;font-size:10px;color:#315568;background:#f8fbfc}.mg-choice{font-weight:700}.mg-green{background:#e8f7ef;border-color:#a9dfbf;color:#16744c}.mg-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.mg-actions>*{flex:1;text-align:center;background:#e8f1f5;color:#24566a;border-radius:6px;padding:8px;font-size:9px}.mg-actions strong{background:#16865b;color:white}.mg-class{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0}.mg-class>*{padding:7px;background:#f2f7f9;border-radius:6px;font-size:9px}.mg-class b{grid-column:1/-1;color:#12465b}.mg-table{display:grid;grid-template-columns:1.4fr 1fr;gap:3px;margin-top:8px}.mg-table>*{padding:6px;background:#f1f6f8;border-radius:4px;font-size:9px}.mg-table b{color:#14556c}.mg-number{position:absolute;top:-9px;right:-9px;width:27px;height:27px;border-radius:50%;background:#f59e0b;color:#fff;display:grid;place-items:center;border:3px solid white;box-shadow:0 2px 8px #0002}.mg-link{direction:ltr;text-align:left;overflow-wrap:anywhere;background:#eef7fb;border:1px solid #c9e2ec;padding:9px;border-radius:7px;font:10px Arial,sans-serif;color:#075b9a}.mg-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mg-stats span,.mg-chart{padding:10px;border:1px solid #d8e4e9;border-radius:7px;background:#f4f8fa;font-size:10px;text-align:center}.mg-chart{margin-top:7px}.manager-guide-final-note{direction:ltr;text-align:left;overflow-wrap:anywhere;background:#eaf5f8;border-radius:8px;padding:8px;font:10px Arial,sans-serif;color:#075b78;margin-top:9px}
+.manager-guide-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.manager-guide-controls button{min-width:88px}.manager-guide-controls button:disabled{opacity:.4;cursor:default}.manager-guide-dots{display:flex;gap:5px;align-items:center}.manager-guide-dots span{width:7px;height:7px;border-radius:50%;background:#c5d5dc}.manager-guide-dots span.active{width:18px;border-radius:8px;background:#159a79}
+@media(max-width:550px){.manager-guide-overlay{padding:6px}.manager-guide-panel{padding:11px;border-radius:14px}.manager-guide-art{min-height:170px;padding:10px}.manager-guide-slide h3{font-size:14px}.manager-guide-slide p{font-size:11px}.manager-guide-controls button{min-width:75px;padding:9px 7px;font-size:11px}.teacher-install-heading a{font-size:9px}}
+</style>
+
 </head>
 <body>
 
@@ -438,6 +468,7 @@ main{max-width:none;padding:17px 18px}
   <div class="notice" id="setupIntro">
    اطلاعات در حافظه همین مرورگر و روی همین دستگاه ذخیره می‌شود. در صورت پشتیبانی مرورگر، می‌توانید پوشه‌ای برای فایل‌های کلاس و پشتیبان هم تعیین کنید.
   </div>
+  <button type="button" class="btn-light" id="openManagerGuideSetup" style="width:100%;margin:0 0 9px">▣ راهنمای تصویری مدیر</button>
   <button class="btn-green" id="reconnectDatabase" style="margin-top:4px;width:100%;min-height:54px;font-size:15px;font-weight:800">ادامه با پایگاه داده قبلی</button>
   <div class="actions" style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
    <button class="btn-light" id="startSetup" style="font-size:12px">انتخاب دستی مسیر پایگاه داده</button>
@@ -457,6 +488,7 @@ main{max-width:none;padding:17px 18px}
    <button data-page="absence">گزارش‌های تحلیلی</button>
    <button data-page="settings">تنظیمات و پشتیبان‌گیری</button>
   </nav>
+  <button type="button" class="manager-guide-launch" id="openManagerGuide">▣ راهنمای تصویری مدیر</button>
   <button type="button" class="sadeqi-about-trigger" id="sadeqiAboutTrigger">SadeqiSchool</button>
  </aside>
 
@@ -517,7 +549,7 @@ main{max-width:none;padding:17px 18px}
    <div class="card">
     <div class="class-package-topline">
      <div class="teacher-install-info">
-      <div class="teacher-install-heading"><strong>لینک نصب برنامه معلمان:</strong> <a href="./Teacher/" target="_blank" rel="noopener">ClassPulse/Teacher/</a></div>
+      <div class="teacher-install-heading"><strong>لینک واقعی برنامه معلمان:</strong> <a id="teacherAppLink" href="https://sadeqisajjad2-droid.github.io/SadeqiSchool/Teacher/" target="_blank" rel="noopener">https://sadeqisajjad2-droid.github.io/SadeqiSchool/Teacher/</a> <button type="button" class="btn-light copy-teacher-link" id="copyTeacherAppLink">کپی لینک</button></div>
       <p>با این لینک در ابتدا معلمان برنامه را نصب می‌کنند. و برای مشاهده لیست دانش‌آموزان باید فایل اختصاصی هر کلاس ساخته شده و در اختیار معلم قرار بگیرد.</p>
      </div>
     </div>
@@ -604,6 +636,25 @@ main{max-width:none;padding:17px 18px}
  </main>
 </div>
 
+<div class="manager-guide-overlay hidden" id="managerVisualGuide" role="dialog" aria-modal="true" aria-labelledby="managerGuideTitle">
+ <section class="manager-guide-panel">
+  <div class="manager-guide-head"><div><small>راهنمای جامع کاربردی ClassPulse</small><h2 id="managerGuideTitle">راهنمای تصویری مدیر مدرسه</h2></div><button type="button" class="btn-gray" id="closeManagerGuide" aria-label="بستن راهنما">✕</button></div>
+  <div class="manager-guide-progress"><span id="managerGuideProgress"></span></div><div class="manager-guide-count" id="managerGuideCount">مرحله ۱ از ۱۱</div>
+  <div class="manager-guide-slide" data-manager-step="0"><div class="manager-guide-art"><div class="mg-window"><div class="mg-top">ورود نخست و نصب برنامه</div><div class="mg-field">لینک پنل مدیر در Chrome یا Edge</div><div class="mg-actions"><strong>Install / نصب برنامه</strong></div><div class="mg-field">آیکن ClassPulse روی دسکتاپ</div><b class="mg-number">۱</b></div></div><h3>۱. ورود اول و نصب برنامه مدیر</h3><p>بار اول لینک پنل مدیر را در Chrome یا Edge باز کنید. از گزینه نصب برنامه در نوار نشانی یا منوی مرورگر، برنامه را نصب کنید. پس از نصب، آیکن ClassPulse در سیستم ایجاد می‌شود. در مراجعه‌های بعدی برنامه را با همان آیکن اجرا کنید؛ لازم نیست هر بار لینک را جست‌وجو کنید. برای نمایش بهتر پنل مدیر، استفاده از کامپیوتر توصیه می‌شود.</p></div>
+  <div class="manager-guide-slide hidden" data-manager-step="1"><div class="manager-guide-art"><div class="mg-window"><div class="mg-top">شروع کار با پایگاه داده</div><div class="mg-choice">ادامه با پایگاه داده قبلی</div><div class="mg-choice">انتخاب دستی مسیر پایگاه داده</div><div class="mg-choice mg-green">ایجاد پوشه جدید پایگاه داده</div><b class="mg-number">۲</b></div></div><h3>۲. ایجاد و اتصال پایگاه داده</h3><p>در نخستین اجرا «ایجاد پوشه جدید پایگاه داده» را بزنید و محل امنی روی رایانه انتخاب کنید. برنامه پوشه‌های اطلاعاتی و پایگاه داده را در آن محل ایجاد می‌کند. در اجراهای بعدی، «ادامه با پایگاه داده قبلی» را انتخاب کنید. اگر دسترسی قبلی بازیابی نشد، مسیر را دستی انتخاب کنید.</p></div>
+  <div class="manager-guide-slide hidden" data-manager-step="2"><div class="manager-guide-art"><div class="mg-window"><div class="mg-top">منوی دانش‌آموزان</div><div class="mg-actions"><span>دریافت قالب نمونه</span><strong>بارگذاری فهرست</strong></div><div class="mg-table"><b>نام و نام خانوادگی</b><b>کلاس</b><span>علی احمدی</span><span>چهارم الف</span><span>مریم رضایی</span><span>پنجم ب</span></div><b class="mg-number">۳</b></div></div><h3>۳. ورود فهرست دانش‌آموزان</h3><p>از منوی «دانش‌آموزان» قالب نمونه را دریافت کنید یا فایل Excel با پسوند XLSX یا فایل CSV را بارگذاری کنید. ستون‌های «نام و نام خانوادگی» و «کلاس» باید در فایل وجود داشته باشند. پس از ورود، فهرست را بررسی و در صورت نیاز جست‌وجو کنید.</p></div>
+  <div class="manager-guide-slide hidden" data-manager-step="3"><div class="manager-guide-art"><div class="mg-window"><div class="mg-top">مدیریت کلاس‌ها</div><div class="mg-class"><b>چهارم الف</b><span>نام معلم</span><span>رمز اختصاصی</span></div><div class="mg-class"><b>پنجم ب</b><span>نام معلم</span><span>رمز اختصاصی</span></div><div class="mg-actions"><strong>ساخت فایل کلاس‌ها</strong></div><b class="mg-number">۴</b></div></div><h3>۴. تکمیل اطلاعات و ساخت بسته کلاس</h3><p>در منوی «مدیریت کلاس‌ها» برای هر کلاس نام معلم و رمز اختصاصی حداقل ۵ کاراکتری وارد کنید. کلاس‌های موردنظر را انتخاب و گزینه «ساخت فایل کلاس‌ها» را بزنید. برای هر کلاس، بسته رمزگذاری‌شده مستقل با پسوند .class ساخته می‌شود.</p></div>
+  <div class="manager-guide-slide hidden" data-manager-step="4"><div class="manager-guide-art"><div class="mg-window"><div class="mg-top">ارسال بسته اختصاصی</div><div class="mg-link">https://sadeqisajjad2-droid.github.io/SadeqiSchool/Teacher/</div><div class="mg-field">فایل کلاس: چهارم الف.class</div><div class="mg-field">رمز: جداگانه ارسال شود</div><div class="mg-actions"><strong>دریافت فایل</strong><strong>اشتراک</strong></div><b class="mg-number">۵</b></div></div><h3>۵. ارسال فایل و لینک به معلم</h3><p>فایل .class همان کلاس را با گزینه «دریافت فایل» یا «اشتراک» در اختیار معلم بگذارید. رمز را حتماً در پیام جداگانه ارسال کنید. لینک پنل مشترک معلمان را نیز ارسال کنید. معلم در اولین مراجعه برنامه را روی گوشی نصب می‌کند و دفعات بعد از آیکن برنامه استفاده می‌کند. پنل معلم برای گوشی مناسب است.</p></div>
+  <div class="manager-guide-slide hidden" data-manager-step="5"><div class="manager-guide-art"><div class="mg-window"><div class="mg-top">گزارش روزانه معلم</div><div class="mg-field">حضور و غیبت دانش‌آموزان</div><div class="mg-field">فعالیت و تکالیف روز قبل</div><div class="mg-actions"><strong>تهیه گزارش روزانه</strong><span>کپی متن</span></div><b class="mg-number">۶</b></div></div><h3>۶. روال روزانه معلم</h3><p>معلم بسته کلاس را با رمز باز می‌کند، تاریخ شمسی و نام خود را وارد می‌کند، حضور یا غیبت، فعالیت و وضعیت تکالیف دیروز را برای دانش‌آموزان ثبت می‌کند. سپس «تهیه گزارش روزانه» و «کپی متن» را می‌زند و متن را برای مدیر می‌فرستد. گزارش‌های ساخته‌شده در بایگانی همان دستگاه معلم می‌مانند.</p></div>
+  <div class="manager-guide-slide hidden" data-manager-step="6"><div class="manager-guide-art"><div class="mg-window"><div class="mg-top">گزارش‌های دریافتی</div><div class="mg-field">کادر ورود متن گزارش معلم</div><div class="mg-actions"><strong>ثبت و پردازش گزارش</strong></div><div class="mg-table"><b>کلاس</b><b>تاریخ</b><span>چهارم الف</span><span>۱۴۰۵/۱۰/۰۲</span></div><b class="mg-number">۷</b></div></div><h3>۷. دریافت و پردازش گزارش‌ها</h3><p>متن کامل گزارش ارسالی معلم را در منوی «گزارش‌های دریافتی» وارد و «ثبت و پردازش گزارش» را انتخاب کنید. گزارش ثبت‌شده در فهرست همان صفحه نمایش داده می‌شود و می‌توانید جزئیات آن را باز کنید. در صورت وجود گزارش تکراری برای همان کلاس و تاریخ، پیام تأیید را با دقت بررسی کنید.</p></div>
+  <div class="manager-guide-slide hidden" data-manager-step="7"><div class="manager-guide-art"><div class="mg-window"><div class="mg-top">داشبورد مدیر</div><div class="mg-stats"><span>تعداد دانش‌آموزان</span><span>تعداد کلاس‌ها</span></div><div class="mg-chart">نمودارهای دایره‌ای وضعیت</div><div class="mg-chart">دریافت گزارش کلاس‌ها و تاریخ گزارش</div><b class="mg-number">۸</b></div></div><h3>۸. بررسی داشبورد و وضعیت کلاس‌ها</h3><p>در داشبورد، آمار کلی مدرسه یا کلاس انتخابی را مشاهده کنید. فیلتر کلاس به نمودارها و آمار مرتبط است. نمودارهای حضور، غیبت، فعالیت و تکالیف و کادر گزارش‌های دریافتی کلاس‌ها به شما کمک می‌کنند کلاس‌های دارای گزارش یا دارای تأخیر را شناسایی کنید. با گزینه «+» اطلاعات روزهای قبلی را نیز نمایش دهید.</p></div>
+  <div class="manager-guide-slide hidden" data-manager-step="8"><div class="manager-guide-art"><div class="mg-window"><div class="mg-top">جستجو و پرونده دانش‌آموز</div><div class="mg-field">جستجوی نام و نام خانوادگی</div><div class="mg-table"><b>تاریخ</b><b>وضعیت</b><span>۱۴۰۵/۱۰/۰۲</span><span>حاضر</span><span>۱۴۰۵/۱۰/۰۱</span><span>غایب</span></div><b class="mg-number">۹</b></div></div><h3>۹. جستجو و بررسی وضعیت دانش‌آموز</h3><p>در منوی «دانش‌آموزان» نام دانش‌آموز را جست‌وجو کنید و اطلاعات و سوابق ثبت‌شده او را بررسی کنید. از این بخش برای پیگیری غیبت‌ها، عدم فعالیت و وضعیت تکالیف افراد استفاده کنید.</p></div>
+  <div class="manager-guide-slide hidden" data-manager-step="9"><div class="manager-guide-art"><div class="mg-window"><div class="mg-top">گزارش‌های تحلیلی</div><div class="mg-field">از تاریخ　 تا تاریخ</div><div class="mg-field">انتخاب کلاس</div><div class="mg-actions"><strong>نمایش گزارش</strong></div><div class="mg-chart">مقایسه غیبت، عدم فعالیت و تکالیف</div><b class="mg-number">۱۰</b></div></div><h3>۱۰. گزارش‌های تحلیلی مدرسه</h3><p>در منوی «گزارش‌های تحلیلی» بازه زمانی و کلاس را تعیین کنید و گزارش را نمایش دهید. نتایج به شما امکان می‌دهد فراوانی غیبت، عدم فعالیت و انجام‌نشدن تکالیف را در بازه انتخابی بررسی و پیگیری کنید.</p></div>
+  <div class="manager-guide-slide hidden" data-manager-step="10"><div class="manager-guide-art"><div class="mg-window"><div class="mg-top">تنظیمات و پشتیبان‌گیری</div><div class="mg-field">محل پایگاه داده</div><div class="mg-actions"><span>تغییر مسیر ذخیره‌سازی</span></div><div class="mg-actions"><strong>تهیه پشتیبان</strong><strong>بازیابی پشتیبان</strong></div><b class="mg-number">۱۱</b></div></div><h3>۱۱. تنظیمات، پشتیبان‌گیری و نگهداری</h3><p>در «تنظیمات و پشتیبان‌گیری» محل پایگاه داده را بررسی کنید، در صورت ضرورت مسیر را تغییر دهید و به‌طور منظم پشتیبان تهیه کنید. یک نسخه پشتیبان را در محل دیگری نیز نگه دارید. برای بازگرداندن اطلاعات، گزینه بازیابی را انتخاب و فایل پشتیبان معتبر را معرفی کنید. پوشه داده را بدون داشتن پشتیبان حذف یا جابه‌جا نکنید.</p><div class="manager-guide-final-note">پنل مدیر: https://sadeqisajjad2-droid.github.io/SadeqiSchool/</div><p><b>یادآوری:</b> پنل مدیر برای کار دقیق‌تر و مشاهده بهتر نمودارها روی کامپیوتر مناسب‌تر است. پنل معلم برای ثبت گزارش روزانه با گوشی طراحی شده است.</p></div>
+  <div class="manager-guide-controls"><button type="button" class="btn-light" id="managerGuidePrev" disabled>قبلی</button><div class="manager-guide-dots" id="managerGuideDots"><span class="active"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><button type="button" id="managerGuideNext">مرحله بعد</button></div>
+ </section>
+</div>
+
 <script>
 "use strict";
 
@@ -638,6 +689,19 @@ let saveQueue=Promise.resolve();
 
 const $=id=>document.getElementById(id);
 const faNumber=n=>Number(n||0).toLocaleString("fa-IR");
+const TEACHER_APP_URL="https://sadeqisajjad2-droid.github.io/SadeqiSchool/Teacher/";
+let managerGuideStep=0;
+const managerGuideSlides=[...document.querySelectorAll("[data-manager-step]")];
+function renderManagerGuide(){const total=managerGuideSlides.length;managerGuideSlides.forEach((slide,i)=>slide.classList.toggle("hidden",i!==managerGuideStep));$("managerGuideCount").textContent="مرحله "+faNumber(managerGuideStep+1)+" از "+faNumber(total);$("managerGuideProgress").style.width=((managerGuideStep+1)/total*100)+"%";[...$("managerGuideDots").children].forEach((dot,i)=>dot.classList.toggle("active",i===managerGuideStep));$("managerGuidePrev").disabled=managerGuideStep===0;$("managerGuideNext").textContent=managerGuideStep===total-1?"پایان":"مرحله بعد";}
+function openManagerGuide(){managerGuideStep=0;renderManagerGuide();$("managerVisualGuide").classList.remove("hidden");document.body.style.overflow="hidden";}
+function closeManagerGuide(){$("managerVisualGuide").classList.add("hidden");document.body.style.overflow="";}
+$("openManagerGuide")?.addEventListener("click",()=>{openManagerGuide();__closeDrawer?.();});
+$("openManagerGuideSetup")?.addEventListener("click",openManagerGuide);
+$("closeManagerGuide").addEventListener("click",closeManagerGuide);
+$("managerGuidePrev").addEventListener("click",()=>{if(managerGuideStep>0){managerGuideStep--;renderManagerGuide();}});
+$("managerGuideNext").addEventListener("click",()=>{if(managerGuideStep<managerGuideSlides.length-1){managerGuideStep++;renderManagerGuide();}else closeManagerGuide();});
+$("managerVisualGuide").addEventListener("click",e=>{if(e.target.id==="managerVisualGuide")closeManagerGuide();});
+$("copyTeacherAppLink").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(TEACHER_APP_URL);$("copyTeacherAppLink").textContent="کپی شد";}catch(e){const input=document.createElement("textarea");input.value=TEACHER_APP_URL;document.body.appendChild(input);input.select();const ok=document.execCommand("copy");input.remove();$("copyTeacherAppLink").textContent=ok?"کپی شد":"کپی نشد";}setTimeout(()=>$("copyTeacherAppLink").textContent="کپی لینک",1800);});
 const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toEnglish=s=>String(s??"").replace(/[۰-۹٠-٩]/g,d=>{
  const a="۰۱۲۳۴۵۶۷۸۹",b="٠١٢٣٤٥٦٧٨٩";
@@ -1681,6 +1745,67 @@ datePickers.studentTo=createJalaliPicker("studentToWrap","studentTo");
 
 initialize();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(err=>console.error("Service Worker:",err)));}
+</script>
+
+<div class="cp-install-overlay" id="cpInstallGate" hidden role="dialog" aria-modal="true" aria-labelledby="cpInstallTitle">
+ <section class="cp-install-panel">
+  <img class="cp-install-mark" src="./icon-192.png" alt="ClassPulse">
+  <h2 id="cpInstallTitle">نصب برنامه روی دستگاه</h2>
+  <p id="cpInstallMessage">برای دسترسی سریع‌تر و اجرای مستقل، برنامه را روی دستگاه خود نصب کنید.</p>
+  <button type="button" class="cp-install-primary" id="cpInstallAction">نصب برنامه روی دستگاه</button>
+  <button type="button" class="cp-install-secondary" id="cpInstallManualDone" hidden>نصب را از منوی مرورگر انجام دادم</button>
+  <p class="cp-install-hint" id="cpInstallHint"></p>
+  <button type="button" class="cp-install-secondary" id="cpInstallDismiss">ادامه در مرورگر</button>
+ </section>
+</div>
+
+<script>
+(()=>{
+ const APP_KEY='classpulse_manager_install_v1';
+ const gate=document.getElementById('cpInstallGate');
+ if(!gate)return;
+ const title=document.getElementById('cpInstallTitle');
+ const message=document.getElementById('cpInstallMessage');
+ const action=document.getElementById('cpInstallAction');
+ const manualDone=document.getElementById('cpInstallManualDone');
+ const dismiss=document.getElementById('cpInstallDismiss');
+ const hint=document.getElementById('cpInstallHint');
+ let deferredPrompt=null;
+ const standalone=()=>window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+ const setInstalled=()=>{try{localStorage.setItem(APP_KEY,'installed')}catch(e){}};
+ const show=()=>{gate.hidden=false};
+ const hide=()=>{gate.hidden=true};
+ const showHint=(text)=>{hint.textContent=text;hint.classList.add('show')};
+ if(standalone()) { setInstalled(); return; }
+ let installed=false;
+ try{installed=localStorage.getItem(APP_KEY)==='installed'}catch(e){}
+ if(installed){
+  title.textContent='برنامه روی دستگاه شما نصب شده است';
+  message.textContent='لطفاً برای استفاده از برنامه، آن را از طریق میانبر یا آیکن ایجادشده در دستگاه خود اجرا کنید.';
+  action.hidden=true; manualDone.hidden=true; dismiss.textContent='متوجه شدم'; show();
+  dismiss.addEventListener('click',hide);
+  return;
+ }
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;action.textContent='نصب برنامه روی دستگاه';});
+ window.addEventListener('appinstalled',()=>{setInstalled();hide();});
+ action.addEventListener('click',async()=>{
+  if(deferredPrompt){
+   const promptEvent=deferredPrompt; deferredPrompt=null;
+   try{
+    await promptEvent.prompt();
+    const choice=await promptEvent.userChoice;
+    if(choice && choice.outcome==='accepted'){setInstalled();hide();return;}
+    showHint('درخواست نصب تأیید نشد. هر زمان خواستید می‌توانید دوباره از گزینه نصب مرورگر استفاده کنید.');
+   }catch(e){showHint('برای نصب، از منوی مرورگر گزینه «نصب برنامه» یا «افزودن به صفحه اصلی» را انتخاب کنید.');}
+  }else{
+   showHint('از منوی مرورگر گزینه «نصب برنامه» یا «افزودن به صفحه اصلی» را انتخاب کنید. پس از انجام نصب، دکمه «نصب را از منوی مرورگر انجام دادم» را بزنید.');
+   manualDone.hidden=false;
+  }
+ });
+ manualDone.addEventListener('click',()=>{setInstalled();hide();});
+ dismiss.addEventListener('click',hide);
+ show();
+})();
 </script>
 </body>
 </html>

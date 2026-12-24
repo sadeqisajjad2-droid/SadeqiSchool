@@ -1,4 +1,4 @@
-const CACHE_NAME = "classpulse-manager-v1-20261222-teacher-actions-admin-rtl-8790";
+const CACHE_NAME = "classpulse-manager-v1-20261223-smart-install-8796";
 const PREFIXES = ["shadschool-manager-", "sadeqischool-manager-", "sadeqischool-"];
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./vendor/xlsx-reader.js", "./vendor/sql-wasm-inline.js"];
 self.addEventListener("install", event => event.waitUntil((async () => {
