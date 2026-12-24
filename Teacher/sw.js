@@ -1,4 +1,4 @@
-const CACHE = "classpulse-teacher-v7-20261224-installfix-8798";
+const CACHE = "classpulse-teacher-v9-20261224-distinct-icons-8800";
 const PREFIXES = ["classpulse-teacher-", "shadschool-teacher-", "sadeqischool-teacher-"];
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "../vendor/sql-wasm-inline.js"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting())));

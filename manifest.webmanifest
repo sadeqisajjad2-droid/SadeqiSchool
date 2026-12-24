@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "ClassPulse",
-  "short_name": "ClassPulse",
-  "description": "سامانه پایش حضور، فعالیت و عملکرد کلاس‌های غیرحضوری",
+  "name": "ClassPulse - مدیر",
+  "short_name": "مدیر ClassPulse",
+  "description": "نسخه مدیر سامانه ClassPulse",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",

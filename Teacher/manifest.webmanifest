@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "ClassPulse",
-  "short_name": "ClassPulse",
-  "description": "سامانه پایش حضور، فعالیت و عملکرد کلاس‌های غیرحضوری",
+  "name": "ClassPulse - معلم",
+  "short_name": "معلم ClassPulse",
+  "description": "نسخه معلم سامانه ClassPulse",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3fbf6",
-  "theme_color": "#079447",
+  "theme_color": "#2855c5",
   "icons": [
     {
       "src": "./icon-192.png",
